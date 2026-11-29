@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="herdr-glass" data-theme="herdr-glass">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tung Ho — climate finance &amp; agentic systems</title>
+  <meta name="description" content="Tung Ho — Vietnam Country Director at Allotrope Partners. Climate finance, DPPA/BESS structuring, city GHG inventories, and malleable agentic software.">
+  <meta property="og:title" content="Tung Ho — climate finance &amp; agentic systems">
+  <meta property="og:description" content="Vietnam clean energy finance, DPPA/BESS structuring, city GHG inventories, and malleable multi-agent workflows.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2027'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%2381a2be' stroke-width='3'/%3E%3Cpath d='M16 22l12 10-12 10' fill='none' stroke='%238cc27d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='32' y1='42' x2='48' y2='42' stroke='%23f0c674' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Base tokens & paired themes (Herdr themes/*.json) */
+    :root, :root[data-theme="herdr-glass"] {
+      --canvas: radial-gradient(circle at 20% 20%, #3b4252 0%, #1d2027 55%, #111319 100%);
+      --shell: rgba(21, 23, 29, 0.56); --stage: rgba(33, 37, 43, 0.86); --raised: rgba(255, 255, 255, 0.08);
+      --ink: #d2d4d8; --muted: rgba(255, 255, 255, 0.68); --line: rgba(255, 255, 255, 0.16);
+      --accent: #81a2be; --accent-ink: #0a0f14; --accent-soft: rgba(129, 162, 190, 0.18);
+      --done: #8cc27d; --amber: #f0c674;
+      --radius: 16px; --bw: 1px; --blur: blur(14px);
+      --f-sans: "Inter", system-ui, sans-serif; --f-mono: "JetBrains Mono", ui-monospace, monospace;
+      color-scheme: dark;
+    }
+    :root[data-theme="matrix"] {
+      --canvas: #050103; --shell: #0D0208; --stage: #0D0208; --raised: #081c0d;
+      --ink: #8CEBA2; --muted: #4da862; --line: #0B4F1D;
+      --accent: #00FF41; --accent-ink: #050103; --accent-soft: rgba(0, 255, 65, 0.14);
+      --done: #00FF41; --amber: #B8E62E; color-scheme: dark;
+    }
+    :root[data-theme="pokedex"] {
+      --canvas: #812535; --shell: #9b293a; --stage: #17251f; --raised: #1f332a;
+      --ink: #e5f4ec; --muted: #9eb7aa; --line: #641b2b;
+      --accent: #71d5df; --accent-ink: #0e1c1a; --accent-soft: rgba(113, 213, 223, 0.16);
+      --done: #8ee06a; --amber: #ffd07a; color-scheme: dark;
+    }
+    :root[data-theme="tokyo-night"] {
+      --canvas: #16161e; --shell: #1a1b26; --stage: #1f2335; --raised: #24283b;
+      --ink: #a9b1d6; --muted: #787c99; --line: #292e42;
+      --accent: #7aa2f7; --accent-ink: #16161e; --accent-soft: rgba(122, 162, 247, 0.16);
+      --done: #9ece6a; --amber: #e0af68; color-scheme: dark;
+    }
+    :root[data-theme="win98"] {
+      --canvas: #008080; --shell: #c0c0c0; --stage: #c0c0c0; --raised: #dfdfdf;
+      --ink: #111111; --muted: #333333; --line: #808080;
+      --accent: #000080; --accent-ink: #ffffff; --accent-soft: rgba(0, 0, 128, 0.14);
+      --done: #006600; --amber: #804000; color-scheme: light;
+    }
+    :root[data-theme="codecraft"] {
+      /* Source: themes/World-of-Codecraft.json + layouts/World-of-Codecraft.json */
+      --canvas: #120c0e; --shell: #1d1410; --stage: #1a120e; --raised: #2c2232;
+      --ink: #f6ead0; --muted: #cdb98f; --line: #8a6334;
+      --accent: #f2c25a; --accent-ink: #1a0f0a; --accent-soft: rgba(242, 194, 90, 0.16);
+      --done: #6fdc78; --amber: #f6c24a; color-scheme: dark;
+    }
+    :root[data-theme="flexoki-light"] {
+      --canvas: #F2F0E5; --shell: #E6E4D9; --stage: #FFFCF0; --raised: #F2F0E5;
+      --ink: #100F0F; --muted: #575653; --line: #CECDC3;
+      --accent: #205EA6; --accent-ink: #FFFCF0; --accent-soft: rgba(32, 94, 166, 0.12);
+      --done: #66800B; --amber: #AD8301; color-scheme: light;
+    }
+
+    /* Layout geometry tokens */
+    :root[data-layout="herdr-glass"] { --radius: 16px; --bw: 1px; --blur: blur(14px); }
+    :root[data-layout="tui"] { --radius: 0px; --bw: 1px; --blur: none; --f-sans: "JetBrains Mono", ui-monospace, monospace; }
+    :root[data-layout="pokedex"] { --radius: 8px; --bw: 2px; --blur: none; }
+    :root[data-layout="omarchy"] { --radius: 0px; --bw: 2px; --blur: none; }
+    :root[data-layout="win98"] { --radius: 0px; --bw: 2px; --blur: none; }
+    :root[data-layout="codecraft"] { --radius: 0px; --bw: 2px; --blur: none; --f-sans: "Alegreya Sans", system-ui, sans-serif; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--canvas); color: var(--ink);
+      font-family: var(--f-sans); font-size: 15px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    code { font-family: var(--f-mono); font-size: 0.88em; }
+
+    /* Top chrome */
+    .top-chrome {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--shell); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      border-bottom: var(--bw) solid var(--line);
+    }
+    .top-inner {
+      max-width: 1180px; margin: 0 auto; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--f-mono); font-size: 0.74rem;
+    }
+    .dots { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--done); flex: none; }
+    .title-txt { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ctl-row { display: flex; align-items: center; gap: 6px; flex: none; }
+    .btn {
+      font-family: var(--f-mono); font-size: 0.71rem; background: var(--raised); color: var(--ink);
+      border: var(--bw) solid var(--line); border-radius: calc(var(--radius) * 0.45);
+      padding: 5px 8px; min-height: 32px; cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover, .btn[aria-expanded="true"], .btn[aria-pressed="true"] {
+      border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+
+    /* Drawer */
+    .drawer { background: var(--shell); backdrop-filter: var(--blur); border-bottom: var(--bw) solid var(--line); }
+    .drawer[hidden] { display: none; }
+    .drawer-inner { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: grid; gap: 10px; }
+    .drow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .dlabel { font-family: var(--f-mono); font-size: 0.67rem; text-transform: uppercase; color: var(--muted); min-width: 64px; }
+    .chip {
+      font-family: var(--f-mono); font-size: 0.7rem; background: var(--stage); color: var(--ink);
+      border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.4);
+      padding: 4px 8px; min-height: 30px; cursor: pointer;
+    }
+    .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .receipt {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--stage); border: 1px dashed var(--line); border-radius: calc(var(--radius) * 0.5);
+      padding: 8px 10px; font-family: var(--f-mono); font-size: 0.72rem;
+    }
+    .receipt code { color: var(--ink); word-break: break-word; flex: 1 1 200px; }
+
+    /* Shell frame */
+    .shell-wrap {
+      max-width: 1180px; margin: 0 auto; padding: 10px 16px 28px;
+      display: grid; gap: 10px;
+    }
+    @media (min-width: 920px) {
+      .shell-wrap { grid-template-columns: 236px 1fr; align-items: start; }
+    }
+    .panel-box {
+      background: var(--shell); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      border: var(--bw) solid var(--line); border-radius: var(--radius); overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar { display: none; padding: 12px; gap: 12px; }
+    @media (min-width: 920px) { .sidebar { display: grid; } }
+    .side-sec-h {
+      font-family: var(--f-mono); font-size: 0.67rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin: 0 0 6px;
+    }
+    .nav-list { display: grid; gap: 4px; }
+    .nav-btn {
+      text-align: left; font-family: var(--f-mono); font-size: 0.75rem;
+      background: transparent; color: var(--ink); border: 1px solid transparent;
+      border-radius: calc(var(--radius) * 0.45); padding: 7px 9px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-btn:hover { background: var(--raised); }
+    .nav-btn[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .agent-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--f-mono); font-size: 0.72rem; padding: 4px 6px; color: var(--muted);
+    }
+    .agent-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--done); display: inline-block; margin-right: 6px; }
+
+    /* Work column */
+    .work-col { display: grid; gap: 10px; min-width: 0; position: relative; }
+    .tab-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      padding: 8px; background: var(--shell); border: var(--bw) solid var(--line); border-radius: var(--radius);
+    }
+    .tab-btn {
+      font-family: var(--f-mono); font-size: 0.71rem; background: transparent; color: var(--muted);
+      border: 1px solid transparent; border-radius: calc(var(--radius) * 0.45);
+      padding: 7px 4px; min-height: 38px; cursor: pointer; text-align: center;
+    }
+    .tab-btn[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .stage-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 12px; background: var(--shell); border: var(--bw) solid var(--line);
+      border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.71rem; color: var(--muted);
+    }
+    .stage-grid { display: grid; grid-template-columns: 1fr; gap: 10px; position: relative; }
+    @media (min-width: 820px) {
+      .stage-grid[data-has-split="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
+    .pane {
+      background: var(--stage); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      border: var(--bw) solid var(--line); border-radius: var(--radius); overflow: hidden;
+      position: relative;
+    }
+    .pane[hidden] { display: none; }
+    .pane-head {
+      background: var(--raised); border-bottom: var(--bw) solid var(--line);
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--f-mono); font-size: 0.73rem;
+    }
+    .pane-head-r { display: flex; align-items: center; gap: 6px; flex: none; }
+    .pane-body { padding: 14px; }
+
+    /* Content */
+    .hero-h { font-size: 1.38rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .muted { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .fchip {
+      font-family: var(--f-mono); font-size: 0.7rem; background: var(--raised); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; min-height: 28px; cursor: pointer;
+    }
+    .fchip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .cards { display: grid; gap: 8px; }
+    .card {
+      background: var(--raised); border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.5);
+      padding: 10px 12px;
+    }
+    .card[hidden] { display: none; }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 3px; }
+    .card-title { font-weight: 600; font-size: 0.92rem; }
+    .card-tag { font-family: var(--f-mono); font-size: 0.67rem; color: var(--accent); flex: none; }
+    .card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    .search {
+      width: 100%; font-family: var(--f-mono); font-size: 0.76rem; background: var(--raised);
+      color: var(--ink); border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.45);
+      padding: 8px 10px; margin: 10px 0;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill { font-family: var(--f-mono); font-size: 0.71rem; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; }
+    .pill[hidden] { display: none; }
+
+    .log { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+    .log li { display: grid; grid-template-columns: 82px 1fr; gap: 8px; font-size: 0.84rem; border-top: 1px solid var(--line); padding-top: 8px; }
+    .log-d { font-family: var(--f-mono); font-size: 0.71rem; color: var(--amber); font-weight: 600; }
+
+    .status-foot {
+      padding: 8px 12px; background: var(--shell); border: var(--bw) solid var(--line);
+      border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.71rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    .status-foot .links { display: flex; gap: 12px; }
+
+    /* Command Palette */
+    .pal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.58); display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px 16px; }
+    .pal-bg[hidden] { display: none; }
+    .pal { width: 100%; max-width: 480px; background: var(--stage); border: var(--bw) solid var(--accent); border-radius: var(--radius); overflow: hidden; }
+    .pal input { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: var(--raised); color: var(--ink); font-family: var(--f-mono); font-size: 0.84rem; padding: 12px 14px; outline: none; }
+    .pal-list { max-height: 280px; overflow-y: auto; display: grid; }
+    .pal-item { text-align: left; background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; font-family: var(--f-mono); font-size: 0.76rem; cursor: pointer; display: flex; justify-content: space-between; }
+    .pal-item:hover { background: var(--accent-soft); color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="assets/art.css">
+</head>
+<body>
+  <header class="top-chrome">
+    <div class="top-inner">
+      <div class="dots">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="title-txt">herdr-app :: tukucorp</span>
+      </div>
+      <div class="ctl-row">
+        <button class="btn btn-accent" id="reshapeBtn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n="btnReshape">Reshape</button>
+        <button class="btn" id="cmdBtn" type="button">⌘K</button>
+        <button class="btn" id="langBtn" type="button">VI</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="drawer" id="drawer" hidden aria-label="Reshape shell">
+    <div class="drawer-inner">
+      <div class="drow">
+        <span class="dlabel" data-i18n="lblLayout">Layout</span>
+        <button class="chip" type="button" data-set-layout="herdr-glass">herdr-glass</button>
+        <button class="chip" type="button" data-set-layout="tui">tui</button>
+        <button class="chip" type="button" data-set-layout="pokedex">pokedex</button>
+        <button class="chip" type="button" data-set-layout="omarchy">omarchy</button>
+        <button class="chip" type="button" data-set-layout="win98">win98</button>
+        <button class="chip" type="button" data-set-layout="codecraft">codecraft</button>
+      </div>
+      <div class="drow">
+        <span class="dlabel" data-i18n="lblTheme">Theme</span>
+        <button class="chip" type="button" data-set-theme="herdr-glass">herdr-glass</button>
+        <button class="chip" type="button" data-set-theme="matrix">matrix</button>
+        <button class="chip" type="button" data-set-theme="pokedex">pokedex</button>
+        <button class="chip" type="button" data-set-theme="tokyo-night">tokyo-night</button>
+        <button class="chip" type="button" data-set-theme="win98">win98</button>
+        <button class="chip" type="button" data-set-theme="codecraft">codecraft</button>
+        <button class="chip" type="button" data-set-theme="flexoki-light">flexoki-light</button>
+      </div>
+      <div class="receipt">
+        <code id="promptOut"></code>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="copyBtn" type="button" data-i18n="btnCopy">Copy prompt</button>
+          <button class="btn" id="resetBtn" type="button" data-i18n="btnReset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout-only art: Pokedex handheld top bezel & hinge -->
+  <div class="art-only art-pokedex-top" aria-hidden="true">
+    <div class="dex-lens-row">
+      <svg class="dex-lens-svg" viewBox="0 0 180 42" width="180" height="42">
+        <circle cx="22" cy="21" r="18" fill="#e5f4ec" stroke="#4d1220" stroke-width="2.5"/>
+        <circle cx="22" cy="21" r="13" fill="#2396a8"/>
+        <circle cx="17" cy="16" r="4.5" fill="#bdf4fb" opacity="0.9"/>
+        <circle cx="56" cy="14" r="5" fill="#ff5f6d" stroke="#4d1220" stroke-width="1.5"/>
+        <circle cx="72" cy="14" r="5" fill="#ffd07a" stroke="#4d1220" stroke-width="1.5"/>
+        <circle cx="88" cy="14" r="5" fill="#8ee06a" stroke="#4d1220" stroke-width="1.5"/>
+        <rect x="52" y="26" width="118" height="4" rx="2" fill="#641b2b"/>
+      </svg>
+      <span class="dex-serial">DEX-04 // VN</span>
+    </div>
+    <svg class="dex-hinge-svg" viewBox="0 0 400 14" preserveAspectRatio="none">
+      <path d="M0 12 L135 12 L160 2 L400 2" fill="none" stroke="#4d1220" stroke-width="3"/>
+      <path d="M0 10 L134 10 L159 0 L400 0" fill="none" stroke="#c94b5d" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="shell-wrap">
+    <aside class="panel-box sidebar" aria-label="Herdr spaces and agents">
+      <!-- Layout-only art: Win98 desktop shortcuts inside left column on desktop -->
+      <div class="art-only art-win98-icons" aria-label="Desktop shortcuts">
+        <button class="w98-ico" type="button" data-open="work">
+          <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><rect x="3" y="5" width="22" height="16" fill="#fff" stroke="#111" stroke-width="2"/><rect x="5" y="7" width="18" height="10" fill="#008080"/><rect x="9" y="21" width="10" height="3" fill="#808080"/></svg>
+          <span>Work</span>
+        </button>
+        <button class="w98-ico" type="button" data-open="agents">
+          <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><rect x="4" y="4" width="20" height="20" fill="#111" stroke="#808080" stroke-width="2"/><path d="M8 10l5 4-5 4M15 18h5" stroke="#00ff41" stroke-width="2" fill="none"/></svg>
+          <span>Agents</span>
+        </button>
+        <button class="w98-ico" type="button" data-open="builds">
+          <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M3 8h9l2 3h11v12H3z" fill="#f0c674" stroke="#111" stroke-width="1.8"/></svg>
+          <span>Builds</span>
+        </button>
+        <button class="w98-ico" type="button" data-open="system">
+          <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><rect x="6" y="3" width="16" height="22" fill="#fff" stroke="#111" stroke-width="1.8"/><line x1="9" y1="9" x2="19" y2="9" stroke="#000080" stroke-width="2"/><line x1="9" y1="14" x2="19" y2="14" stroke="#808080" stroke-width="2"/><line x1="9" y1="19" x2="15" y2="19" stroke="#808080" stroke-width="2"/></svg>
+          <span>System</span>
+        </button>
+      </div>
+
+      <div>
+        <div class="side-sec-h" data-i18n="sideSpaces">Spaces</div>
+        <div class="nav-list">
+          <button class="nav-btn" type="button" data-open="work" aria-current="true"><span data-i18n="tWork">01 Work</span><span>VN</span></button>
+          <button class="nav-btn" type="button" data-open="agents"><span data-i18n="tAgents">02 Agents</span><span>5</span></button>
+          <button class="nav-btn" type="button" data-open="builds"><span data-i18n="tBuilds">03 Builds</span><span>4</span></button>
+          <button class="nav-btn" type="button" data-open="system"><span data-i18n="tSystem">04 System</span><span>git</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="side-sec-h" data-i18n="sideAgents">Agents</div>
+        <div class="agent-row"><span><span class="agent-dot"></span>claude-code</span><span>driver</span></div>
+        <div class="agent-row"><span><span class="agent-dot"></span>agy</span><span>coop</span></div>
+        <div class="agent-row"><span><span class="agent-dot"></span>codex</span><span>necro</span></div>
+        <div class="agent-row"><span><span class="agent-dot"></span>hermes</span><span>cron</span></div>
+      </div>
+      <div>
+        <div class="side-sec-h" data-i18n="sideQuick">Quick Skin</div>
+        <div class="drow">
+          <button class="chip" type="button" data-set-layout="herdr-glass">herdr-glass</button>
+          <button class="chip" type="button" data-set-layout="tui">tui</button>
+          <button class="chip" type="button" data-set-layout="pokedex">pokedex</button>
+          <button class="chip" type="button" data-set-layout="omarchy">omarchy</button>
+          <button class="chip" type="button" data-set-layout="win98">win98</button>
+          <button class="chip" type="button" data-set-layout="codecraft">codecraft</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="work-col">
+      <!-- Layout-only art: Codecraft top gilded filigree rail -->
+      <div class="art-only art-cc-rail" aria-hidden="true">
+        <svg viewBox="0 0 600 18" preserveAspectRatio="none" width="100%" height="18">
+          <rect x="0" y="7" width="600" height="4" fill="#8a6334"/>
+          <rect x="0" y="8" width="600" height="1.5" fill="#f2c25a" opacity="0.7"/>
+          <polygon points="300,1 312,9 300,17 288,9" fill="#f2c25a" stroke="#1a0f0a" stroke-width="1.5"/>
+          <circle cx="14" cy="9" r="5" fill="#b47a22" stroke="#f2c25a" stroke-width="1.5"/>
+          <circle cx="586" cy="9" r="5" fill="#b47a22" stroke="#f2c25a" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <nav class="tab-strip" role="tablist" aria-label="Stage tabs">
+        <button class="tab-btn" type="button" role="tab" data-open="work" aria-selected="true" data-i18n="tWork">01 Work</button>
+        <button class="tab-btn" type="button" role="tab" data-open="agents" aria-selected="false" data-i18n="tAgents">02 Agents</button>
+        <button class="tab-btn" type="button" role="tab" data-open="builds" aria-selected="false" data-i18n="tBuilds">03 Builds</button>
+        <button class="tab-btn" type="button" role="tab" data-open="system" aria-selected="false" data-i18n="tSystem">04 System</button>
+      </nav>
+
+      <div class="stage-bar">
+        <span id="stageStatus">herdr-glass · herdr-glass · work</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="splitToggleBtn" type="button" data-i18n="btnAddSplit">+ Split pane</button>
+          <button class="btn" id="swapBtn" type="button" hidden data-i18n="btnSwap">⇄ Swap</button>
+        </div>
+      </div>
+
+      <main class="stage-grid" id="stageGrid" data-has-split="false">
+        <!-- Layout-only art: Codecraft ornate corner brackets -->
+        <svg class="art-only cc-corner cc-tl" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M2 26V2h24" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M7 22V7h15" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="7" cy="7" r="2.5" fill="#f2c25a"/></svg>
+        <svg class="art-only cc-corner cc-tr" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M26 26V2H2" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M21 22V7H6" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="21" cy="7" r="2.5" fill="#f2c25a"/></svg>
+        <svg class="art-only cc-corner cc-bl" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M2 2v24h24" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M7 6v15h15" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="7" cy="21" r="2.5" fill="#f2c25a"/></svg>
+        <svg class="art-only cc-corner cc-br" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M26 2v24H2" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M21 6v15H6" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="21" cy="21" r="2.5" fill="#f2c25a"/></svg>
+
+        <section class="pane" id="pane-work">
+          <div class="pane-head">
+            <span data-i18n="p1Head">01 :: work / climate-finance</span>
+            <div class="pane-head-r">
+              <span style="color:var(--done)">HCMC</span>
+              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+            </div>
+          </div>
+          <div class="pane-body">
+            <h1 class="hero-h" data-i18n="heroName">Tung Ho</h1>
+            <p class="muted" data-i18n="heroBio">Vietnam Country Director at Allotrope Partners. Imperial College alumnus (Chevening). Clean energy finance, DPPA/BESS structuring, city GHG inventories, and malleable agentic software.</p>
+            <div class="filter-row" role="group" aria-label="Filter work">
+              <button class="fchip" type="button" data-wf="all" aria-pressed="true" data-i18n="fAll">All</button>
+              <button class="fchip" type="button" data-wf="finance" aria-pressed="false" data-i18n="fFin">Finance</button>
+              <button class="fchip" type="button" data-wf="policy" aria-pressed="false" data-i18n="fPol">Policy</button>
+              <button class="fchip" type="button" data-wf="data" aria-pressed="false" data-i18n="fData">Data</button>
+            </div>
+            <div class="cards">
+              <article class="card" data-cat="finance">
+                <div class="card-top"><span class="card-title">VIDA (CPI Lab)</span><span class="card-tag" data-i18n="cFin">finance</span></div>
+                <p data-i18n="wVida">Leading the VIDA fund vehicle under CPI's Lab for distributed clean energy deployment in Vietnam.</p>
+              </article>
+              <article class="card" data-cat="policy">
+                <div class="card-top"><span class="card-title">CEBA Vietnam</span><span class="card-tag" data-i18n="cPol">policy</span></div>
+                <p data-i18n="wCeba">Policy briefings, RE-Fit / DPPA calculators, PV/BESS sizing sessions, and industrial EE decks.</p>
+              </article>
+              <article class="card" data-cat="finance">
+                <div class="card-top"><span class="card-title" data-i18n="nHeat">Apparel Clean Heat &amp; EE</span><span class="card-tag">VN + ID</span></div>
+                <p data-i18n="wHeat">Supplier decarbonisation: facility prioritisation, technical verification, and financing pathways.</p>
+              </article>
+              <article class="card" data-cat="data">
+                <div class="card-top"><span class="card-title" data-i18n="nCity">Hai Phong GHG &amp; BAU</span><span class="card-tag">GPC BASIC+</span></div>
+                <p data-i18n="wCity">Inventory and 2026–2030 BAU benchmarks cross-checked across GACMO, CURB, PyPSA, CIRIS, and IPCC Tier 1.</p>
+              </article>
+              <article class="card" data-cat="data">
+                <div class="card-top"><span class="card-title">PACTA / TRISK · REopt · PDD Auto</span><span class="card-tag">R + Python</span></div>
+                <p data-i18n="wRisk">Bank transition-risk stress-testing, PCAF crosswalks, DPPA economics, and automated carbon PDD validation.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-agents" hidden>
+          <div class="pane-head">
+            <span data-i18n="p2Head">02 :: agents / herdr-stack</span>
+            <div class="pane-head-r">
+              <span style="color:var(--accent)">tstack</span>
+              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+            </div>
+          </div>
+          <div class="pane-body">
+            <p class="muted" data-i18n="aDesc">Multi-harness setup managed in Herdr panes: Claude Code, Codex, agy, Opencode, and Hermes sharing one personal wiki (<code>~/wiki</code>) and mirrored skill library.</p>
+            <div class="cards">
+              <article class="card"><div class="card-top"><span class="card-title">coop + necro</span><span class="card-tag">orchestration</span></div><p data-i18n="aCoop">Split-pane paired runs with file handoffs (zero polling) and parallel research swarms.</p></article>
+              <article class="card"><div class="card-top"><span class="card-title">~/wiki + TukuCorp/tstack</span><span class="card-tag">memory</span></div><p data-i18n="aWiki">Daily automated ingest across harnesses, shared <code>events.log</code>, regex recall, and 1000-line file caps.</p></article>
+            </div>
+            <input class="search" id="skillSearch" type="search" placeholder="filter ~/.claude/skills/..." aria-label="Filter skills">
+            <div class="pills" id="skillGrid">
+              <span class="pill">brainstorm</span><span class="pill">browse</span><span class="pill">codebase-design</span><span class="pill">coop</span><span class="pill">design</span><span class="pill">domain-modeling</span><span class="pill">excel-automation</span><span class="pill">explain</span><span class="pill">gloop</span><span class="pill">grill-with-ui</span><span class="pill">herdr</span><span class="pill">necro</span><span class="pill">officeaudit</span><span class="pill">officecli</span><span class="pill">present</span><span class="pill">reflect</span><span class="pill">research</span><span class="pill">teach</span><span class="pill">unslop</span><span class="pill">verify</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-builds" hidden>
+          <div class="pane-head">
+            <span data-i18n="p3Head">03 :: builds / side-projects</span>
+            <div class="pane-head-r">
+              <span style="color:var(--amber)">MIT / open</span>
+              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+            </div>
+          </div>
+          <div class="pane-body">
+            <div class="cards">
+              <article class="card"><div class="card-top"><span class="card-title">gta-2050 (green-transition-anything)</span><span class="card-tag">MCP</span></div><p data-i18n="bGta">One MCP hub letting AI agents run PACTA, TRISK, REopt, PySAM, and OpenDSS with full provenance.</p></article>
+              <article class="card"><div class="card-top"><span class="card-title" data-i18n="nPdp8">PDP8 Backer Map</span><span class="card-tag">HTML/JS</span></div><p data-i18n="bPdp8">Interactive spatial map of Vietnam's Power Development Plan VIII projects and backers, bilingual.</p></article>
+              <article class="card"><div class="card-top"><span class="card-title" data-i18n="nEts">Emissions-Trading Simulator</span><span class="card-tag">.NET 9</span></div><p data-i18n="bEts">Blazor InteractiveServer cap-and-trade training simulator with compliance bots and Vietnamese UI.</p></article>
+              <article class="card"><div class="card-top"><span class="card-title">agentic-degrees · viet-stonk · rom-hack</span><span class="card-tag">lab</span></div><p data-i18n="bLab">12–14 h/wk MIT OCW EE+SE self-study, Vietnam ETF/equities notes, and a GBA decomp browser demo.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-system" hidden>
+          <div class="pane-head">
+            <span data-i18n="p4Head">04 :: system / malleable-web</span>
+            <div class="pane-head-r">
+              <span style="color:var(--done)">versioned</span>
+              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+            </div>
+          </div>
+          <div class="pane-body">
+            <p class="muted" data-i18n="sThesis">Software and sites should stay malleable: reshaped by talking to agents, diffed in git, checked with <code>shot.py</code> and privacy greps, and forkable by any viewer.</p>
+            <ul class="log">
+              <li><span class="log-d">2026-11-30</span><div data-i18n="l1"><strong>tukucorp.github.io</strong> — Launched <code>tukucorp.github.io</code>.</div></li>
+              <li><span class="log-d">2026-11-30</span><div data-i18n="l2"><strong>viet-stonk /necro</strong> — Audited 12 domestic + 6 offshore Vietnam ETFs and 8 index rules.</div></li>
+              <li><span class="log-d">2026-11-29</span><div data-i18n="l3"><strong>reflect 3-tier evals</strong> — Upgraded skill auditor across 5 mirrors, synced to <code>tstack</code>.</div></li>
+              <li><span class="log-d">2026-11-29</span><div data-i18n="l4"><strong>gta-2050 M5 review</strong> — Verified <code>opendss-hca</code> hosting-capacity checks via Codex.</div></li>
+              <li><span class="log-d">2026-11-12</span><div data-i18n="l5"><strong>Verification gate</strong> — Standardised runnable checks and phone <code>shot.py</code>.</div></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- Layout-only art: Pokedex handheld bottom controls (D-pad, A/B, speaker grille) -->
+      <div class="art-only art-pokedex-bot" aria-label="Handheld controls">
+        <div class="dex-dpad">
+          <button class="dex-d-btn" type="button" data-dex-step="-1" aria-label="Previous pane">◀</button>
+          <span class="dex-d-mid" aria-hidden="true"></span>
+          <button class="dex-d-btn" type="button" data-dex-step="1" aria-label="Next pane">▶</button>
+        </div>
+        <div class="dex-ab">
+          <button class="dex-round dex-b" type="button" data-dex-act="reshape" aria-label="Toggle reshape">B</button>
+          <button class="dex-round dex-a" type="button" data-dex-act="split" aria-label="Toggle split">A</button>
+        </div>
+        <svg class="dex-grille" viewBox="0 0 64 26" width="64" height="26" aria-hidden="true">
+          <line x1="8" y1="22" x2="20" y2="4" stroke="#4d1220" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="20" y1="22" x2="32" y2="4" stroke="#4d1220" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="32" y1="22" x2="44" y2="4" stroke="#4d1220" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="44" y1="22" x2="56" y2="4" stroke="#4d1220" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Layout-only art: Codecraft action bar & XP progress bar -->
+      <div class="art-only art-cc-hud" aria-label="Action bar">
+        <div class="cc-slots">
+          <button class="cc-slot" type="button" data-open="work" aria-label="Slot 1 Work">
+            <span class="cc-key">1</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cc-lbl">Work</span>
+          </button>
+          <button class="cc-slot" type="button" data-open="agents" aria-label="Slot 2 Agents">
+            <span class="cc-key">2</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polygon points="12,3 15,9 21,12 15,15 12,21 9,15 3,12 9,9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cc-lbl">Agents</span>
+          </button>
+          <button class="cc-slot" type="button" data-open="builds" aria-label="Slot 3 Builds">
+            <span class="cc-key">3</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 17l6-6m2-2l4-4 4 4-4 4m-6 2l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="cc-lbl">Builds</span>
+          </button>
+          <button class="cc-slot" type="button" data-open="system" aria-label="Slot 4 System">
+            <span class="cc-key">4</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><line x1="8" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="2"/><line x1="8" y1="14" x2="14" y2="14" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cc-lbl">System</span>
+          </button>
+          <button class="cc-slot" type="button" data-cc-act="split" aria-label="Slot 5 Split">
+            <span class="cc-key">5</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cc-lbl">Split</span>
+          </button>
+          <button class="cc-slot" type="button" data-cc-act="cmd" aria-label="Slot 6 Palette">
+            <span class="cc-key">6</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="cc-lbl">⌘K</span>
+          </button>
+        </div>
+        <div class="cc-xp" aria-hidden="true">
+          <div class="cc-xp-fill" style="width:76%"></div>
+          <span class="cc-xp-txt">HERDR GUILD · 20 SKILLS · 5 HARNESSES</span>
+        </div>
+      </div>
+
+      <footer class="status-foot">
+        <span data-i18n="footLoc">Tung Ho · Ho Chi Minh City</span>
+        <div class="links">
+          <a href="https://github.com/TukuCorp" rel="noopener">TukuCorp</a>
+          <a href="https://github.com/tukumalu" rel="noopener">tukumalu</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Layout-only art: Win98 beveled taskbar -->
+  <div class="art-only art-win98-taskbar" aria-label="Taskbar">
+    <button class="w98-start" type="button" id="w98StartBtn">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" fill="#c0392b"/>
+        <rect x="9" y="1" width="6" height="6" fill="#27ae60"/>
+        <rect x="1" y="9" width="6" height="6" fill="#2980b9"/>
+        <rect x="9" y="9" width="6" height="6" fill="#f1c40f"/>
+      </svg>
+      <span>Menu</span>
+    </button>
+    <div class="w98-task-active" id="w98TaskLbl">01 Work</div>
+    <div class="w98-tray" id="w98Clock">09:00</div>
+  </div>
+
+  <div class="pal-bg" id="palBg" hidden>
+    <div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input id="palInput" type="search" placeholder="> layout:codecraft, theme:flexoki-light, split, vi/en, copy..." autocomplete="off">
+      <div class="pal-list" id="palList"></div>
+    </div>
+  </div>
+
+  <script src="assets/art.js"></script>
+</body>
+</html>

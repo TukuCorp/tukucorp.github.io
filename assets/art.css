@@ -1,0 +1,326 @@
+/* Layout-specific art & chrome for tukucorp.github.io
+   Every .art-only element is hidden unless its owning layout is active. */
+.art-only { display: none; }
+
+/* ---------------- TUI & OMARCHY subtle framing ---------------- */
+:root[data-layout="tui"] .pane { box-shadow: none; }
+:root[data-layout="omarchy"] .pane { box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
+
+/* ---------------- POKEDEX HANDHELD ART ---------------- */
+:root[data-layout="pokedex"] .art-pokedex-top {
+  display: block;
+  max-width: 1180px;
+  margin: 8px auto 0;
+  padding: 0 16px;
+}
+:root[data-layout="pokedex"] .dex-lens-row {
+  background: var(--shell);
+  border: 2px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  padding: 6px 12px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+:root[data-layout="pokedex"] .dex-lens-svg { display: block; height: 34px; width: auto; max-width: 150px; }
+:root[data-layout="pokedex"] .dex-serial {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: #ffd07a;
+  letter-spacing: 0.08em;
+}
+:root[data-layout="pokedex"] .dex-hinge-svg {
+  display: block;
+  width: 100%;
+  height: 12px;
+  background: var(--shell);
+  border-left: 2px solid var(--line);
+  border-right: 2px solid var(--line);
+}
+:root[data-layout="pokedex"] .stage-grid {
+  padding: 8px;
+  background: #2b3530;
+  border: 3px solid #d5ded8;
+  border-radius: 8px 8px 8px 22px;
+  box-shadow: inset 0 0 0 2px #101915;
+}
+:root[data-layout="pokedex"] .pane {
+  background-image: linear-gradient(rgba(113, 213, 223, 0.03) 50%, transparent 50%);
+  background-size: 100% 4px;
+}
+:root[data-layout="pokedex"] .art-pokedex-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--shell);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14);
+}
+:root[data-layout="pokedex"] .dex-dpad {
+  display: inline-flex;
+  align-items: center;
+  background: #262b30;
+  border: 2px solid #121518;
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+:root[data-layout="pokedex"] .dex-d-btn {
+  width: 30px;
+  height: 28px;
+  border: 0;
+  background: #363d44;
+  color: #e5f4ec;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+:root[data-layout="pokedex"] .dex-d-btn:hover { background: var(--accent); color: #0e1c1a; }
+:root[data-layout="pokedex"] .dex-d-mid { width: 10px; height: 10px; border-radius: 50%; background: #191d20; }
+:root[data-layout="pokedex"] .dex-ab { display: flex; gap: 8px; align-items: center; }
+:root[data-layout="pokedex"] .dex-round {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #16221c;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+:root[data-layout="pokedex"] .dex-a { background: #8ee06a; color: #102016; }
+:root[data-layout="pokedex"] .dex-b { background: #ffd07a; color: #241908; }
+:root[data-layout="pokedex"] .dex-grille { display: block; flex: none; }
+
+@media (max-width: 400px) {
+  :root[data-layout="pokedex"] .dex-grille { display: none; }
+  :root[data-layout="pokedex"] .dex-serial { display: none; }
+}
+
+/* ---------------- WIN98 DESKTOP & TASKBAR ART ---------------- */
+:root[data-layout="win98"] body { padding-bottom: 46px; }
+:root[data-layout="win98"] .panel-box,
+:root[data-layout="win98"] .pane,
+:root[data-layout="win98"] .tab-strip,
+:root[data-layout="win98"] .stage-bar,
+:root[data-layout="win98"] .status-foot {
+  box-shadow: inset -2px -2px 0 #404040, inset 2px 2px 0 #ffffff, inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+}
+:root[data-layout="win98"] .btn,
+:root[data-layout="win98"] .chip,
+:root[data-layout="win98"] .tab-btn {
+  border-radius: 0;
+  box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #ffffff;
+}
+:root[data-layout="win98"] .pane-head {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 5px 8px;
+}
+:root[data-layout="win98"] .pane-head-r > span:first-child {
+  color: #e8f4ff !important;
+}
+:root[data-layout="win98"] .w98-winbtns {
+  display: inline-flex;
+  gap: 2px;
+}
+:root[data-layout="win98"] .w98-wb {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 16px;
+  background: #c0c0c0;
+  color: #111111;
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #ffffff;
+}
+:root[data-layout="win98"] .art-win98-icons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  background: #008080;
+  border: 2px solid #808080;
+  box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #ffffff;
+}
+:root[data-layout="win98"] .w98-ico {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  background: transparent;
+  border: 1px dotted transparent;
+  color: #ffffff;
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+:root[data-layout="win98"] .w98-ico:hover {
+  background: rgba(0, 0, 128, 0.55);
+  border-color: #ffffff;
+}
+:root[data-layout="win98"] .art-win98-taskbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: 36px;
+  padding: 3px 8px;
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: #111111;
+}
+:root[data-layout="win98"] .w98-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  height: 26px;
+  background: #c0c0c0;
+  color: #111111;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  border: 0;
+  box-shadow: inset -2px -2px 0 #404040, inset 2px 2px 0 #ffffff;
+  cursor: pointer;
+  flex: none;
+}
+:root[data-layout="win98"] .w98-task-active {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 220px;
+  height: 26px;
+  line-height: 24px;
+  padding: 0 8px;
+  background: #dfdfdf;
+  box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root[data-layout="win98"] .w98-tray {
+  margin-left: auto;
+  height: 26px;
+  line-height: 24px;
+  padding: 0 8px;
+  background: #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #ffffff;
+  flex: none;
+}
+
+/* ---------------- CODECRAFT FANTASY-MMO HUD ART ---------------- */
+:root[data-layout="codecraft"] .art-cc-rail {
+  display: block;
+  line-height: 0;
+}
+:root[data-layout="codecraft"] .pane {
+  border: 2px solid #8a6334;
+  box-shadow: inset 0 0 0 1px #0b080c, 0 0 0 1px #0b080c;
+}
+:root[data-layout="codecraft"] .pane-head {
+  background: linear-gradient(180deg, #2c2232 0%, #1d1410 100%);
+  border-bottom: 2px solid #8a6334;
+  color: #f2c25a;
+}
+:root[data-layout="codecraft"] .cc-corner {
+  display: block;
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+:root[data-layout="codecraft"] .cc-tl { top: -4px; left: -4px; }
+:root[data-layout="codecraft"] .cc-tr { top: -4px; right: -4px; }
+:root[data-layout="codecraft"] .cc-bl { bottom: -4px; left: -4px; }
+:root[data-layout="codecraft"] .cc-br { bottom: -4px; right: -4px; }
+
+:root[data-layout="codecraft"] .art-cc-hud {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #1d1410;
+  border: 2px solid #8a6334;
+  box-shadow: inset 0 0 0 1px #0b080c;
+}
+:root[data-layout="codecraft"] .cc-slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+:root[data-layout="codecraft"] .cc-slot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 2px 5px;
+  background: linear-gradient(180deg, #2c2232 0%, #1a120e 100%);
+  border: 2px solid #8a6334;
+  color: #ecdfc0;
+  font-family: var(--f-mono);
+  font-size: 0.64rem;
+  cursor: pointer;
+  min-width: 0;
+}
+:root[data-layout="codecraft"] .cc-slot:hover,
+:root[data-layout="codecraft"] .cc-slot[aria-current="true"] {
+  border-color: #f2c25a;
+  color: #f2c25a;
+  background: #352a3c;
+}
+:root[data-layout="codecraft"] .cc-key {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.58rem;
+  color: #cdb98f;
+}
+:root[data-layout="codecraft"] .cc-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+:root[data-layout="codecraft"] .cc-xp {
+  position: relative;
+  height: 16px;
+  background: #120c0e;
+  border: 1px solid #8a6334;
+  overflow: hidden;
+}
+:root[data-layout="codecraft"] .cc-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5d3689 0%, #9b64cc 65%, #bc8ee2 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+:root[data-layout="codecraft"] .cc-xp-txt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: #fbf3de;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px #0b080c;
+}
+
+@media (max-width: 400px) {
+  :root[data-layout="codecraft"] .cc-corner { display: none; }
+  :root[data-layout="codecraft"] .cc-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :root[data-layout="codecraft"] .cc-slot[data-cc-act] { display: none; }
+}
