@@ -41,6 +41,7 @@
       l4: '<strong>gta-2050 M5 review</strong> — Verified <code>opendss-hca</code> hosting-capacity checks via Codex.',
       l5: '<strong>Verification gate</strong> — Standardised runnable checks and phone <code>shot.py</code>.',
       footLoc: 'Tung Ho · Ho Chi Minh City',
+      ccHudMeta: '5 harnesses · 20 skills',
       searchPh: 'filter ~/.claude/skills/...',
       palPh: '> layout:codecraft, theme:flexoki-light, split, vi/en, copy...'
     },
@@ -72,6 +73,7 @@
       l4: '<strong>Soát xét gta-2050 M5</strong> — Kiểm chứng <code>opendss-hca</code> bằng Codex chỉ-đọc.',
       l5: '<strong>Cổng kiểm chứng verify</strong> — Chuẩn hóa kiểm tra chạy được và ảnh chụp di động <code>shot.py</code>.',
       footLoc: 'Hồ Anh Tùng · TP. Hồ Chí Minh',
+      ccHudMeta: '5 tác tử · 20 kỹ năng',
       searchPh: 'lọc ~/.claude/skills/...',
       palPh: '> layout:codecraft, theme:flexoki-light, split, vi/en, copy...'
     }
@@ -90,9 +92,16 @@
     var qLang = p.get('lang');
     if (qLang === 'vi' || qLang === 'en') s.lang = qLang;
     var qLayout = p.get('layout');
-    if (qLayout && LAYOUTS.indexOf(qLayout) !== -1) {
-      s.layout = qLayout;
-      s.theme = LAYOUT_THEME[qLayout];
+    if (qLayout) {
+      var lp = qLayout.split(':');
+      if (lp.length === 2 && (lp[1] === 'vi' || lp[1] === 'en')) {
+        qLayout = lp[0];
+        s.lang = lp[1];
+      }
+      if (LAYOUTS.indexOf(qLayout) !== -1) {
+        s.layout = qLayout;
+        s.theme = LAYOUT_THEME[qLayout];
+      }
     }
     var qTheme = p.get('theme');
     if (qTheme && THEMES.indexOf(qTheme) !== -1) s.theme = qTheme;
@@ -164,6 +173,9 @@
     });
     document.getElementById('langBtn').textContent = state.lang === 'en' ? 'VI' : 'EN';
     document.getElementById('splitToggleBtn').textContent = state.secondary ? dict.btnCloseSplit : dict.btnAddSplit;
+    document.querySelectorAll('[data-cc-act="split"]').forEach(function (b) {
+      b.setAttribute('aria-pressed', state.secondary ? 'true' : 'false');
+    });
     document.getElementById('swapBtn').hidden = !state.secondary;
     document.getElementById('stageStatus').textContent =
       state.layout + ' · ' + state.theme + ' · ' + (state.secondary ? (state.primary + ' | ' + state.secondary) : state.primary);

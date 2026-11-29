@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2027'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%2381a2be' stroke-width='3'/%3E%3Cpath d='M16 22l12 10-12 10' fill='none' stroke='%238cc27d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='32' y1='42' x2='48' y2='42' stroke='%23f0c674' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     /* Base tokens & paired themes (Herdr themes/*.json) */
     :root, :root[data-theme="herdr-glass"] {
@@ -49,11 +49,11 @@
       --done: #006600; --amber: #804000; color-scheme: light;
     }
     :root[data-theme="codecraft"] {
-      /* Source: themes/World-of-Codecraft.json + layouts/World-of-Codecraft.json */
-      --canvas: #120c0e; --shell: #1d1410; --stage: #1a120e; --raised: #2c2232;
-      --ink: #f6ead0; --muted: #cdb98f; --line: #8a6334;
-      --accent: #f2c25a; --accent-ink: #1a0f0a; --accent-soft: rgba(242, 194, 90, 0.16);
-      --done: #6fdc78; --amber: #f6c24a; color-scheme: dark;
+      --canvas: radial-gradient(ellipse at 50% 0%, #241812 0%, #111114 48%, #070709 100%);
+      --shell: #141417; --stage: #101013; --raised: #1a191e;
+      --ink: #e4dfd3; --muted: #9e988e; --line: #4d484a;
+      --accent: #c7b377; --accent-ink: #0c0b0d; --accent-soft: rgba(199, 179, 119, 0.14);
+      --done: #48c758; --amber: #d88c3a; color-scheme: dark;
     }
     :root[data-theme="flexoki-light"] {
       --canvas: #F2F0E5; --shell: #E6E4D9; --stage: #FFFCF0; --raised: #F2F0E5;
@@ -68,7 +68,7 @@
     :root[data-layout="pokedex"] { --radius: 8px; --bw: 2px; --blur: none; }
     :root[data-layout="omarchy"] { --radius: 0px; --bw: 2px; --blur: none; }
     :root[data-layout="win98"] { --radius: 0px; --bw: 2px; --blur: none; }
-    :root[data-layout="codecraft"] { --radius: 0px; --bw: 2px; --blur: none; --f-sans: "Alegreya Sans", system-ui, sans-serif; }
+    :root[data-layout="codecraft"] { --radius: 0px; --bw: 2px; --blur: none; --f-sans: "Alegreya", Georgia, serif; --f-display: "Cinzel", "Alegreya", Georgia, serif; }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body { max-width: 100%; overflow-x: clip; }
@@ -255,7 +255,7 @@
       </div>
       <div class="ctl-row">
         <button class="btn btn-accent" id="reshapeBtn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n="btnReshape">Reshape</button>
-        <button class="btn" id="cmdBtn" type="button">⌘K</button>
+        <button class="btn" id="cmdBtn" type="button" aria-label="Command palette (Ctrl K)">Ctrl K</button>
         <button class="btn" id="langBtn" type="button">VI</button>
       </div>
     </div>
@@ -364,17 +364,6 @@
     </aside>
 
     <div class="work-col">
-      <!-- Layout-only art: Codecraft top gilded filigree rail -->
-      <div class="art-only art-cc-rail" aria-hidden="true">
-        <svg viewBox="0 0 600 18" preserveAspectRatio="none" width="100%" height="18">
-          <rect x="0" y="7" width="600" height="4" fill="#8a6334"/>
-          <rect x="0" y="8" width="600" height="1.5" fill="#f2c25a" opacity="0.7"/>
-          <polygon points="300,1 312,9 300,17 288,9" fill="#f2c25a" stroke="#1a0f0a" stroke-width="1.5"/>
-          <circle cx="14" cy="9" r="5" fill="#b47a22" stroke="#f2c25a" stroke-width="1.5"/>
-          <circle cx="586" cy="9" r="5" fill="#b47a22" stroke="#f2c25a" stroke-width="1.5"/>
-        </svg>
-      </div>
-
       <nav class="tab-strip" role="tablist" aria-label="Stage tabs">
         <button class="tab-btn" type="button" role="tab" data-open="work" aria-selected="true" data-i18n="tWork">01 Work</button>
         <button class="tab-btn" type="button" role="tab" data-open="agents" aria-selected="false" data-i18n="tAgents">02 Agents</button>
@@ -391,12 +380,6 @@
       </div>
 
       <main class="stage-grid" id="stageGrid" data-has-split="false">
-        <!-- Layout-only art: Codecraft ornate corner brackets -->
-        <svg class="art-only cc-corner cc-tl" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M2 26V2h24" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M7 22V7h15" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="7" cy="7" r="2.5" fill="#f2c25a"/></svg>
-        <svg class="art-only cc-corner cc-tr" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M26 26V2H2" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M21 22V7H6" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="21" cy="7" r="2.5" fill="#f2c25a"/></svg>
-        <svg class="art-only cc-corner cc-bl" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M2 2v24h24" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M7 6v15h15" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="7" cy="21" r="2.5" fill="#f2c25a"/></svg>
-        <svg class="art-only cc-corner cc-br" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M26 2v24H2" fill="none" stroke="#f2c25a" stroke-width="3"/><path d="M21 6v15H6" fill="none" stroke="#8a6334" stroke-width="1.5"/><circle cx="21" cy="21" r="2.5" fill="#f2c25a"/></svg>
-
         <section class="pane" id="pane-work">
           <div class="pane-head">
             <span data-i18n="p1Head">01 :: work / climate-finance</span>
@@ -518,46 +501,6 @@
         </svg>
       </div>
 
-      <!-- Layout-only art: Codecraft action bar & XP progress bar -->
-      <div class="art-only art-cc-hud" aria-label="Action bar">
-        <div class="cc-slots">
-          <button class="cc-slot" type="button" data-open="work" aria-label="Slot 1 Work">
-            <span class="cc-key">1</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2"/></svg>
-            <span class="cc-lbl">Work</span>
-          </button>
-          <button class="cc-slot" type="button" data-open="agents" aria-label="Slot 2 Agents">
-            <span class="cc-key">2</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polygon points="12,3 15,9 21,12 15,15 12,21 9,15 3,12 9,9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <span class="cc-lbl">Agents</span>
-          </button>
-          <button class="cc-slot" type="button" data-open="builds" aria-label="Slot 3 Builds">
-            <span class="cc-key">3</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 17l6-6m2-2l4-4 4 4-4 4m-6 2l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span class="cc-lbl">Builds</span>
-          </button>
-          <button class="cc-slot" type="button" data-open="system" aria-label="Slot 4 System">
-            <span class="cc-key">4</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><line x1="8" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="2"/><line x1="8" y1="14" x2="14" y2="14" stroke="currentColor" stroke-width="2"/></svg>
-            <span class="cc-lbl">System</span>
-          </button>
-          <button class="cc-slot" type="button" data-cc-act="split" aria-label="Slot 5 Split">
-            <span class="cc-key">5</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2"/></svg>
-            <span class="cc-lbl">Split</span>
-          </button>
-          <button class="cc-slot" type="button" data-cc-act="cmd" aria-label="Slot 6 Palette">
-            <span class="cc-key">6</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
-            <span class="cc-lbl">⌘K</span>
-          </button>
-        </div>
-        <div class="cc-xp" aria-hidden="true">
-          <div class="cc-xp-fill" style="width:76%"></div>
-          <span class="cc-xp-txt">HERDR GUILD · 20 SKILLS · 5 HARNESSES</span>
-        </div>
-      </div>
-
       <footer class="status-foot">
         <span data-i18n="footLoc">Tung Ho · Ho Chi Minh City</span>
         <div class="links">
@@ -581,6 +524,99 @@
     </button>
     <div class="w98-task-active" id="w98TaskLbl">01 Work</div>
     <div class="w98-tray" id="w98Clock">09:00</div>
+  </div>
+
+  <!-- Layout-only art: Codecraft gothic action-RPG bottom HUD (life orb, belt, mana orb) -->
+  <div class="art-only art-cc-hud" aria-label="Action belt">
+    <div class="cc-hud-inner">
+      <div class="cc-orb cc-orb-life" aria-hidden="true">
+        <svg viewBox="0 0 76 76" width="68" height="68">
+          <defs>
+            <radialGradient id="ccLifeGrad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#e03a28"/>
+              <stop offset="48%" stop-color="#9b1714"/>
+              <stop offset="85%" stop-color="#4e0809"/>
+              <stop offset="100%" stop-color="#1f0304"/>
+            </radialGradient>
+            <clipPath id="ccLifeClip"><circle cx="38" cy="38" r="29"/></clipPath>
+          </defs>
+          <circle cx="38" cy="38" r="35" fill="#18171a" stroke="#5b5450" stroke-width="2.5"/>
+          <circle cx="38" cy="38" r="31.5" fill="#09080a" stroke="#2c282a" stroke-width="1.5"/>
+          <g clip-path="url(#ccLifeClip)">
+            <rect x="8" y="8" width="60" height="60" fill="#170607"/>
+            <path class="cc-orb-liquid" d="M6 25 Q22 21 38 25 T70 25 L70 70 L6 70 Z" fill="url(#ccLifeGrad)"/>
+            <path class="cc-orb-wave" d="M6 25 Q22 29 38 25 T70 25 L70 30 Q54 33 38 29 T6 30 Z" fill="#f05a3a" opacity="0.32"/>
+            <ellipse cx="29" cy="24" rx="10" ry="6" transform="rotate(-24 29 24)" fill="#ffd8c4" opacity="0.26"/>
+            <circle cx="24" cy="21" r="2.5" fill="#fff0e6" opacity="0.45"/>
+          </g>
+          <circle cx="38" cy="38" r="29.5" fill="none" stroke="#857766" stroke-width="1.2" opacity="0.65"/>
+          <circle cx="38" cy="4.5" r="2" fill="#8f867c"/><circle cx="38" cy="71.5" r="2" fill="#8f867c"/>
+          <circle cx="4.5" cy="38" r="2" fill="#8f867c"/><circle cx="71.5" cy="38" r="2" fill="#8f867c"/>
+        </svg>
+      </div>
+
+      <div class="cc-belt-wrap">
+        <div class="cc-hud-meta" data-i18n="ccHudMeta">5 harnesses · 20 skills</div>
+        <div class="cc-slots">
+          <button class="cc-slot" type="button" data-open="work" title="1 · Work" aria-label="Slot 1 Work">
+            <span class="cc-key">1</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span class="cc-lbl">Work</span>
+          </button>
+          <button class="cc-slot" type="button" data-open="agents" title="2 · Agents" aria-label="Slot 2 Agents">
+            <span class="cc-key">2</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><polygon points="12,3 15,9 21,12 15,15 12,21 9,15 3,12 9,9" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span class="cc-lbl">Agents</span>
+          </button>
+          <button class="cc-slot" type="button" data-open="builds" title="3 · Builds" aria-label="Slot 3 Builds">
+            <span class="cc-key">3</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 17l6-6m2-2l4-4 4 4-4 4m-6 2l-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span class="cc-lbl">Builds</span>
+          </button>
+          <button class="cc-slot" type="button" data-open="system" title="4 · System" aria-label="Slot 4 System">
+            <span class="cc-key">4</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="8" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.9"/><line x1="8" y1="14" x2="14" y2="14" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span class="cc-lbl">System</span>
+          </button>
+          <button class="cc-slot" type="button" data-cc-act="split" title="5 · Split" aria-label="Slot 5 Split">
+            <span class="cc-key">5</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span class="cc-lbl">Split</span>
+          </button>
+          <button class="cc-slot" type="button" data-cc-act="cmd" title="6 · Ctrl K" aria-label="Slot 6 Ctrl K">
+            <span class="cc-key">6</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span class="cc-lbl">Ctrl K</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cc-orb cc-orb-mana" aria-hidden="true">
+        <svg viewBox="0 0 76 76" width="68" height="68">
+          <defs>
+            <radialGradient id="ccManaGrad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#5a82ff"/>
+              <stop offset="48%" stop-color="#2244b5"/>
+              <stop offset="85%" stop-color="#0d1b5c"/>
+              <stop offset="100%" stop-color="#060b26"/>
+            </radialGradient>
+            <clipPath id="ccManaClip"><circle cx="38" cy="38" r="29"/></clipPath>
+          </defs>
+          <circle cx="38" cy="38" r="35" fill="#18171a" stroke="#5b5450" stroke-width="2.5"/>
+          <circle cx="38" cy="38" r="31.5" fill="#09080a" stroke="#2c282a" stroke-width="1.5"/>
+          <g clip-path="url(#ccManaClip)">
+            <rect x="8" y="8" width="60" height="60" fill="#060b1d"/>
+            <path class="cc-orb-liquid" d="M6 27 Q22 23 38 27 T70 27 L70 70 L6 70 Z" fill="url(#ccManaGrad)"/>
+            <path class="cc-orb-wave" d="M6 27 Q22 31 38 27 T70 27 L70 32 Q54 35 38 31 T6 32 Z" fill="#82a8ff" opacity="0.34"/>
+            <ellipse cx="29" cy="24" rx="10" ry="6" transform="rotate(-24 29 24)" fill="#d6e4ff" opacity="0.28"/>
+            <circle cx="24" cy="21" r="2.5" fill="#eef4ff" opacity="0.48"/>
+          </g>
+          <circle cx="38" cy="38" r="29.5" fill="none" stroke="#857766" stroke-width="1.2" opacity="0.65"/>
+          <circle cx="38" cy="4.5" r="2" fill="#8f867c"/><circle cx="38" cy="71.5" r="2" fill="#8f867c"/>
+          <circle cx="4.5" cy="38" r="2" fill="#8f867c"/><circle cx="71.5" cy="38" r="2" fill="#8f867c"/>
+        </svg>
+      </div>
+    </div>
   </div>
 
   <div class="pal-bg" id="palBg" hidden>
