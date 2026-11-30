@@ -18,13 +18,15 @@
   <link rel="stylesheet" href="assets/glass.css">
   <link rel="stylesheet" href="assets/panes.css">
   <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/reel.css">
 </head>
 <body>
   <header class="top-chrome">
     <div class="top-inner">
       <div class="dots">
         <span class="dot" aria-hidden="true"></span>
-        <span class="title-txt">herdr-app :: tukucorp</span>
+        <span class="title-txt"><span class="title-app">herdr-app :: </span>tukucorp</span>
+        <h1 class="title-name" data-i18n="name">Tung Ho</h1>
       </div>
       <div class="config" id="configRow">
         <select class="pick" id="spaceSelect" aria-label="Space"></select>
@@ -50,33 +52,11 @@
         </div>
       </div>
       <div class="ctl-row">
-        <button class="btn btn-accent" id="reshapeBtn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n="btnReshape">Reshape</button>
-        <button class="btn" id="cmdBtn" type="button" aria-label="Command palette (Ctrl K)">Ctrl K</button>
+        <button class="btn btn-accent" id="reshapeBtn" type="button" data-i18n="btnReshape">Reshape</button>
         <button class="btn" id="langBtn" type="button">VI</button>
       </div>
     </div>
   </header>
-
-  <section class="drawer" id="drawer" hidden aria-label="Reshape shell">
-    <div class="drawer-inner">
-      <div class="drow">
-        <span class="dlabel" data-i18n="lblTheme">Theme</span>
-        <button class="chip" type="button" data-set-theme="herdr-glass">herdr-glass</button>
-        <button class="chip" type="button" data-set-theme="matrix">matrix</button>
-        <button class="chip" type="button" data-set-theme="pokedex">pokedex</button>
-        <button class="chip" type="button" data-set-theme="tokyo-night">tokyo-night</button>
-        <button class="chip" type="button" data-set-theme="win98">win98</button>
-        <button class="chip" type="button" data-set-theme="codecraft">codecraft</button>
-      </div>
-      <div class="receipt">
-        <code id="promptOut"></code>
-        <div style="display:flex;gap:6px">
-          <button class="btn" id="copyBtn" type="button" data-i18n="btnCopy">Copy prompt</button>
-          <button class="btn" id="resetBtn" type="button" data-i18n="btnReset">Reset</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Layout-only art: Pokedex handheld top bezel & hinge -->
   <div class="art-only art-pokedex-top" aria-hidden="true">
@@ -139,7 +119,7 @@
           <button class="dex-d-btn" type="button" data-dex-step="1" aria-label="Next space">▶</button>
         </div>
         <div class="dex-ab">
-          <button class="dex-round dex-b" type="button" data-dex-act="reshape" aria-label="Toggle reshape">B</button>
+          <button class="dex-round dex-b" type="button" data-dex-act="reshape" aria-label="Reshape">B</button>
           <button class="dex-round dex-a" type="button" data-dex-act="split" aria-label="Split pane">A</button>
         </div>
         <svg class="dex-grille" viewBox="0 0 64 26" width="64" height="26" aria-hidden="true">
@@ -170,7 +150,7 @@
         <rect x="1" y="9" width="6" height="6" fill="#2980b9"/>
         <rect x="9" y="9" width="6" height="6" fill="#f1c40f"/>
       </svg>
-      <span>Menu</span>
+      <span data-i18n="btnReshape">Reshape</span>
     </button>
     <div class="w98-task-active" id="w98TaskLbl">Allotrope</div>
     <div class="w98-tray" id="w98Clock">09:00</div>
@@ -233,10 +213,10 @@
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.9"/></svg>
             <span class="cc-lbl">Split</span>
           </button>
-          <button class="cc-slot" type="button" data-cc-act="cmd" title="6 · Ctrl K" aria-label="Slot 6 Ctrl K">
+          <button class="cc-slot" type="button" data-cc-act="reshape" title="6 · Reshape" aria-label="Slot 6 Reshape">
             <span class="cc-key">6</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.9"/></svg>
-            <span class="cc-lbl">Ctrl K</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 4h18v16H3zM12 4v16M12 11h9" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span class="cc-lbl">Reshape</span>
           </button>
         </div>
       </div>
@@ -269,17 +249,14 @@
     </div>
   </div>
 
-  <div class="pal-bg" id="palBg" hidden>
-    <div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
-      <input id="palInput" type="search" placeholder="> space, layout:codecraft, mode, split right/down, vi/en, copy..." autocomplete="off">
-      <div class="pal-list" id="palList"></div>
-    </div>
-  </div>
-
   <script src="assets/panes.js"></script>
+  <script src="assets/arrange.js"></script>
   <script src="assets/data.js"></script>
   <script src="assets/visuals.js"></script>
   <script src="assets/charts3d.js"></script>
+  <script src="assets/charts-allotrope.js"></script>
+  <script src="assets/reel.js"></script>
+  <script src="assets/allotrope.js"></script>
   <script src="assets/content.js"></script>
   <script src="assets/app.js"></script>
 </body>

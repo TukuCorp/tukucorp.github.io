@@ -39,8 +39,8 @@ window.Visuals = (function () {
   /* ---------------- Allotrope ---------------- */
   function aggregate(t) {
     var b = '';
-    for (var i = 0; i < 10; i++) b += factory(12 + (i % 5) * 30, 18 + Math.floor(i / 5) * 32);
-    b += text(85, 98, t('10 facilities · 3 brands', '10 nhà máy · 3 thương hiệu'), 'v-muted');
+    for (var i = 0; i < 9; i++) b += factory(12 + (i % 5) * 30, 18 + Math.floor(i / 5) * 32);
+    b += text(85, 98, t('9 suppliers · 6 brands', '9 đối tác · 6 thương hiệu'), 'v-muted');
     b += arrow(165, 50, 192, 50) + box(196, 26, 74, 48, [t('One', 'Một đợt'), t('tender', 'đấu thầu')], 'v-box-accent');
     b += arrow(272, 50, 296, 50) + panel(302, 30, 1.6) + text(322, 80, t('suppliers', 'nhà cung cấp'), 'v-muted');
     b += path('M12 112H348', 'v-grid') + text(14, 128, 'DPPA', 'v-amber', 'start', 12);
@@ -267,6 +267,7 @@ window.Visuals = (function () {
     aggregate: aggregate, battery: battery, banks: banks, funnel: funnel, converge: converge, tiles: tiles,
     portfolio: portfolio, clientProjects: clientProjects, stages: stages, clients: clients,
     dueDiligence: dueDiligence, maps: maps, scope: scope,
-    pipeline: pipeline, coverage: coverage, codes: codes, replication: replication, themeNames: themeNames
+    pipeline: pipeline, coverage: coverage, codes: codes, replication: replication, themeNames: themeNames,
+    kit: { svg: svg, text: text, rect: rect, path: path, dot: dot, arrow: arrow, box: box, factory: factory }
   };
 })();

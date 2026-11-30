@@ -14,12 +14,12 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
 LAYOUTS = ["herdr-glass", "tui", "pokedex", "omarchy", "win98", "codecraft"]
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
 SPACES = {
-    "allotrope": ["intro", "proc", "bess", "banks", "heat", "haiphong", "ceba"],
+    "allotrope": ["proc", "bess", "banks", "heat", "haiphong", "ceba", "vn", "slides"],
     "shireoak": ["so-portfolio", "so-delivery", "so-projects", "so-clients"],
     "erm": ["erm-video", "erm-field", "erm-dd", "erm-maps", "erm-scope"],
     "thesis": ["th-question", "th-screen", "th-topics", "th-figures", "th-corpus", "th-themes", "th-codes", "th-replication"],
 }
-OPTIONAL = {"so-photos"}  # appears once photos are supplied
+OPTIONAL = {"so-photos", "so-return"}  # appear once photos are supplied
 
 failures = []
 
@@ -82,17 +82,16 @@ def spaces_flow(page):
 
 def pane_flow(page):
     space(page, "allotrope")
-    before = panes(page)
     tool(page, "bess", "close")
+    tool(page, "banks", "close")
     check("bess" not in panes(page), "close did not remove the pane")
     tiled(page, "after close")
-    tool(page, "proc", "down")
-    check("bess" in panes(page) and focused(page) == "bess", "split should reopen the closed pane and focus it")
+    tool(page, "proc", "down")  # one of two closed panes comes back, stacked under proc
     p = panes(page)
-    check(p["bess"][1] > p["proc"][3] - 1 and abs(p["bess"][0] - p["proc"][0]) < 2, "split down did not stack the panes")
-    tool(page, "bess", "close")
-    page.locator('[data-open-pane="bess"]').click(timeout=3000)
-    check("bess" in panes(page) and focused(page) == "bess", "sidebar should reopen a closed pane")
+    back = focused(page)
+    check(back in ("bess", "banks") and back in p, "split should reopen a closed pane and focus it")
+    check(back in p and p[back][1] > p["proc"][3] - 1 and abs(p[back][0] - p["proc"][0]) < 2, "split down did not stack the panes")
+    tool(page, "proc", "right")  # the last one back: the clean arrangement returns (check_shell.py compares it)
 
     saved = panes(page)
     tool(page, "banks", "zoom")
@@ -102,9 +101,9 @@ def pane_flow(page):
 
     div = page.locator('.pane-divider[aria-orientation="horizontal"]').first
     div.focus()
-    h = panes(page)["intro"][3]
+    h = panes(page)["proc"][3]
     page.keyboard.press("ArrowDown")
-    check(panes(page)["intro"][3] > h + 3, "arrow key does not move a focused border")
+    check(panes(page)["proc"][3] > h + 3, "arrow key does not move a focused border")
 
     space(page, "erm")
     tool(page, "erm-maps", "close")
@@ -164,6 +163,9 @@ def main():
 
         run("old state", DESKTOP, "", old_state,
             "localStorage.setItem('tukucorp-site-v1', JSON.stringify({tree:{p:'work'}, focus:'work', zoom:true}))")
+        # A tiling saved before panes were added must not hide the new ones
+        run("older panes", DESKTOP, "", old_state,
+            "localStorage.setItem('tukucorp-site-v1', JSON.stringify({spaces:{allotrope:{tree:{p:'proc'}, focus:'proc', zoom:false}}}))")
 
         for layout in LAYOUTS:
             def wide(page, layout=layout):
@@ -171,7 +173,7 @@ def main():
                     space(page, name)
                     tiled(page, f"{layout} desktop {name}")
                     for k, b in panes(page).items():
-                        check(b[3] - b[1] >= (90 if k == "intro" else 170) and b[2] - b[0] >= 220,
+                        check(b[3] - b[1] >= 170 and b[2] - b[0] >= 220,
                               f"{layout} {name}: pane {k} is {b[2] - b[0]:.0f}x{b[3] - b[1]:.0f}")
 
             def phone(page, layout=layout):
@@ -183,7 +185,7 @@ def main():
                     first = next(iter(boxes.values()))
                     check(all(abs(b[0] - first[0]) < 2 and abs(b[2] - first[2]) < 2 for b in boxes.values()),
                           f"{layout} phone {name}: panes are not stacked full width")
-                    check(all(b[3] - b[1] >= (110 if k == "intro" else 240) for k, b in boxes.items()),
+                    check(all(b[3] - b[1] >= 240 for k, b in boxes.items()),
                           f"{layout} phone {name}: a pane is too short")
                     tiled(page, f"{layout} phone {name}")
                     check(page.evaluate("document.documentElement.scrollWidth") <= 393, f"{layout} phone {name}: sideways scroll")

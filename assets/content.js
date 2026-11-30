@@ -1,5 +1,5 @@
-/* The four career spaces and their panes. Each pane: short title, tag, one visual and one caption.
-   `tree` is the opening tiling: [direction, first child's share, first, second]. */
+/* The four career spaces and their panes. Each pane: short title, tag, one visual or reel, and a caption.
+   Allotrope lives in allotrope.js. `tree` is the opening tiling: [direction, first child's share, first, second]. */
 window.SPACES = (function () {
   var V = window.Visuals, D = window.SITE_DATA;
 
@@ -18,39 +18,10 @@ window.SPACES = (function () {
     return { id: id, title: title, tag: tag, body: function (t) { return fig(t, draw(t), caption[0], caption[1]); } };
   }
 
-  var allotrope = {
-    id: 'allotrope', name: ['Allotrope', 'Allotrope'], years: '2021–',
-    tree: ['down', 0.18, 'intro', ['down', 0.5, ['right', 0.334, 'proc', ['right', 0.5, 'bess', 'banks']],
-      ['right', 0.334, 'heat', ['right', 0.5, 'haiphong', 'ceba']]]],
-    panes: [
-      { id: 'intro', title: ['About', 'Giới thiệu'], tag: 'HCMC', weight: 0.65, body: function (t) {
-        return '<div class="intro"><h1 class="hero-h">' + t('Tung Ho', 'Hồ Anh Tùng') + '</h1><p class="muted">' +
-          t('Vietnam Country Director, Allotrope Partners (2021–now) · CEIA Vietnam co-lead · leads VIDA at CPI Lab · MSc Imperial College London, Chevening',
-            'Giám đốc Quốc gia Việt Nam, Allotrope Partners (2021–nay) · đồng trưởng nhóm CEIA Việt Nam · phụ trách quỹ VIDA tại CPI Lab · Thạc sĩ Imperial College London, học bổng Chevening') + '</p></div>';
-      } },
-      chart('proc', ['Procurement + DPPA', 'Mua sắm điện + DPPA'], 'CEIA', V.aggregate,
-        ['First aggregated clean-energy procurement: ten facilities, three apparel brands. Private-sector input on the DPPA pilot.',
-          'Đợt mua sắm năng lượng sạch gộp đầu tiên: mười nhà máy, ba thương hiệu dệt may. Góp ý từ khu vực tư nhân cho thí điểm DPPA.']),
-      chart('bess', ['Battery pilot', 'Thí điểm pin lưu trữ'], 'BESS', V.battery,
-        ['First behind-the-meter battery pilot for commercial and industrial solar in Vietnam, from development to market sharing.',
-          'Thí điểm pin lưu trữ sau công tơ đầu tiên cho điện mặt trời thương mại và công nghiệp tại Việt Nam, từ phát triển đến chia sẻ ra thị trường.']),
-      chart('banks', ['Greening the Banks', 'Greening the Banks'], 'VN · PH · ID', V.banks,
-        ['Capacity building for lenders, with transition-risk stress testing and PCAF sector mapping.',
-          'Nâng cao năng lực cho ngân hàng, gồm kiểm tra sức chịu đựng rủi ro chuyển đổi và ánh xạ ngành PCAF.']),
-      chart('heat', ['Clean heat + EE', 'Nhiệt sạch + TKNL'], 'VN · ID', V.funnel,
-        ['Apparel supplier decarbonisation: pick facilities, verify technically, find financing.',
-          'Giảm phát thải nhà cung cấp dệt may: chọn nhà máy, thẩm định kỹ thuật, tìm nguồn vốn.']),
-      chart('haiphong', ['Hai Phong GHG + BAU', 'KNK + BAU Hải Phòng'], 'city', V.converge,
-        ['City greenhouse-gas inventory and 2026–2030 business-as-usual benchmarks.',
-          'Kiểm kê khí nhà kính thành phố và kịch bản phát triển thông thường 2026–2030.']),
-      chart('ceba', ['CEBA Vietnam', 'CEBA Việt Nam'], 'policy', V.tiles,
-        ['Policy briefings and hands-on sessions for corporate energy buyers.', 'Bản tin chính sách và buổi thực hành cho doanh nghiệp mua điện.'])
-    ]
-  };
-
   var soTree = ['right', 0.5, ['down', 0.5, 'so-portfolio', 'so-projects'], ['down', 0.5, 'so-delivery', 'so-clients']];
   var shireoak = {
     id: 'shireoak', name: ['Shire Oak', 'Shire Oak'], years: '2020–21', tree: soTree,
+    heroes: D.soPhotos.length ? ['so-photos', 'so-return', 'so-portfolio', 'so-delivery'] : null,
     panes: [
       chart('so-portfolio', ['Portfolio', 'Danh mục'], '30 MW', V.portfolio,
         ['Senior Project Manager, Shire Oak International Vietnam: rooftop projects from opportunity to operation.',
@@ -73,10 +44,19 @@ window.SPACES = (function () {
         '<a href="https://shireoakinternational.asia/leap-portfolio-category/our-projects/" target="_blank" rel="noopener">' + t('company website', 'trang web công ty') + '</a></p>' : '';
       return '<div class="viz"><div class="gallery">' + D.soPhotos.map(function (p) { return photo(t, p.n, p.en, p.vi); }).join('') + '</div></div>' + credit;
     } });
+    /* Own photos from a 2026 visit back to one Shire Oak site (no panels in frame, so no claim about them) */
+    var back = [['ret-1', 'Factory roofs from the parapet', 'Mái nhà xưởng nhìn từ lan can'], ['ret-2', 'Roofs and water treatment', 'Mái xưởng và khu xử lý nước'],
+      ['ret-3', 'Roofs towards the fields', 'Mái xưởng hướng ra cánh đồng'], ['ret-4', 'Between the plant buildings', 'Giữa các dãy nhà máy']];
+    shireoak.tree = ['right', 0.66, soTree, ['down', 0.6, 'so-photos', 'so-return']];
+    shireoak.panes.push({ id: 'so-return', title: ['Return visit', 'Thăm lại'], tag: '2026', weight: 1.1, body: function (t) {
+      return window.Reel.html(t, 'so-return', t('Return visit', 'Thăm lại'), back.map(function (b) {
+        return { kind: 'photo', name: b[0], cap: [b[1] + '. Return visit to a Shire Oak site, Tay Ninh, 2026.', b[2] + '. Thăm lại một công trình Shire Oak, Tây Ninh, 2026.'] };
+      }));
+    } });
   }
 
   var erm = {
-    id: 'erm', name: ['ERM', 'ERM'], years: '2017–20',
+    id: 'erm', name: ['ERM', 'ERM'], years: '2017–20', heroes: ['erm-video', 'erm-field', 'erm-dd', 'erm-maps'],
     tree: ['right', 0.5, ['down', 0.5, 'erm-video', 'erm-field'], ['down', 0.5, 'erm-dd', ['right', 0.5, 'erm-maps', 'erm-scope']]],
     panes: [
       { id: 'erm-video', title: ['At sea', 'Trên biển'], tag: 'video', body: function (t) {
@@ -99,7 +79,7 @@ window.SPACES = (function () {
   };
 
   var thesis = {
-    id: 'thesis', name: ['Thesis', 'Luận văn'], years: '2020',
+    id: 'thesis', name: ['Thesis', 'Luận văn'], years: '2020', heroes: ['th-screen', 'th-topics', 'th-corpus', 'th-codes'],
     tree: ['down', 0.5, ['right', 0.25, 'th-question', ['right', 0.334, 'th-screen', ['right', 0.5, 'th-topics', 'th-figures']]],
       ['right', 0.25, 'th-corpus', ['right', 0.334, 'th-themes', ['right', 0.5, 'th-codes', 'th-replication']]]],
     panes: [
@@ -139,5 +119,5 @@ window.SPACES = (function () {
     ]
   };
 
-  return [allotrope, shireoak, erm, thesis];
+  return [window.ALLOTROPE, shireoak, erm, thesis];
 })();

@@ -1,7 +1,6 @@
 /* Herdr-style panes: the shell fills the window, tiles scroll on their own, borders drag. */
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 .top-inner,
-.drawer-inner,
 .shell-wrap { width: 100%; max-width: 1600px; }
 .shell-wrap { flex: 1 0 auto; display: flex; flex-direction: column; }
 :root[data-layout="pokedex"] .art-pokedex-top { width: 100%; max-width: 1600px; } /* auto margins would shrink-wrap it */

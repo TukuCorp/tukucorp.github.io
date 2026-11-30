@@ -22,10 +22,6 @@
   background: rgba(0, 0, 0, 0.66); color: #fff; font-family: var(--f-mono); font-size: 0.62rem; line-height: 1.35;
 }
 
-.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: auto 0; }
-.hero-h { font-size: 1.3rem; margin: 0; letter-spacing: -0.02em; }
-.muted { flex: 1 1 320px; margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
-
 /* SVG paint, from the theme */
 .viz svg text { font-family: var(--f-mono); }
 .v-ink { fill: var(--ink); } .v-muted { fill: var(--muted); } .v-accent { fill: var(--accent); } .v-amber { fill: var(--amber); }
@@ -43,5 +39,3 @@
 .v-amber-area { fill: var(--amber); fill-opacity: 0.35; }
 .v-water { fill: var(--accent); fill-opacity: 0.22; }
 .v-ring { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
-
-:root[data-layout="codecraft"] .hero-h { font-family: var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cc-gold); }

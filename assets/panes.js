@@ -232,6 +232,6 @@ window.Panes = (function () {
 
   return {
     leaves: leaves, valid: valid, fromSpec: fromSpec, insert: insert, split: split, close: close, swap: swap,
-    span: span, neighbor: neighbor, render: render, mountTools: mountTools, updateTools: updateTools
+    span: span, geometry: geometry, neighbor: neighbor, render: render, mountTools: mountTools, updateTools: updateTools
   };
 })();
