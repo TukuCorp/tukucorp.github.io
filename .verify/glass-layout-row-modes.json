@@ -1,0 +1,30 @@
+{
+  "task": "glass restyle, always-visible layout row, per-layout dark/light",
+  "claims": [
+    {
+      "id": "behaviour",
+      "claim": "layout row shows on load; each layout opens in its best-fit mode and remembers a flip; glass surfaces are translucent and blurred; text contrast holds and nothing overflows at 360px on every layout and mode",
+      "run": "python -X utf8 -W ignore tests/check_site.py",
+      "expect_output": "^0 failure\\(s\\)",
+      "fails_on_base": true,
+      "base_fail_pattern": "no dark/light control",
+      "timeout": 600
+    },
+    {
+      "id": "devices",
+      "claim": "no overflow or off-screen controls on emulated phone, landscape and desktop",
+      "run": "python -X utf8 \"$(cygpath -m \"$HOME\")/.claude/skills/verify/scripts/shot.py\" index.html --out reports/shots",
+      "timeout": 300
+    },
+    {
+      "id": "js-parses",
+      "claim": "art.js parses",
+      "run": "node --check assets/art.js"
+    },
+    {
+      "id": "file-cap",
+      "claim": "every code file is at most 1000 lines",
+      "run": "wc -l index.html assets/* tests/*.py | awk '$2 != \"total\" && $1 > 1000 {bad=1; print} END {exit bad}'"
+    }
+  ]
+}

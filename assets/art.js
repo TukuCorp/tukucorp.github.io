@@ -1,7 +1,7 @@
 (function () {
   var STORE = 'tukucorp-site-v1';
   var LAYOUTS = ['herdr-glass', 'tui', 'pokedex', 'omarchy', 'win98', 'codecraft'];
-  var THEMES = ['herdr-glass', 'matrix', 'pokedex', 'tokyo-night', 'win98', 'codecraft', 'flexoki-light'];
+  var THEMES = ['herdr-glass', 'matrix', 'pokedex', 'tokyo-night', 'win98', 'codecraft'];
   var LAYOUT_THEME = {
     'herdr-glass': 'herdr-glass',
     tui: 'matrix',
@@ -10,12 +10,14 @@
     win98: 'win98',
     codecraft: 'codecraft'
   };
-  var DEFAULTS = { layout: 'herdr-glass', theme: 'herdr-glass', lang: 'en', primary: 'work', secondary: null, wf: 'all' };
+  /* The mode each layout's design suits best; a viewer's flip is remembered per layout */
+  var LAYOUT_MODE = { 'herdr-glass': 'dark', tui: 'dark', pokedex: 'light', omarchy: 'dark', win98: 'light', codecraft: 'dark' };
+  var DEFAULTS = { layout: 'herdr-glass', theme: 'herdr-glass', modes: {}, lang: 'en', primary: 'work', secondary: null, wf: 'all' };
 
   var I18N = {
     en: {
-      btnReshape: 'Reshape', lblLayout: 'Layout', lblTheme: 'Theme', btnCopy: 'Copy prompt', btnReset: 'Reset',
-      sideSpaces: 'Spaces', sideAgents: 'Agents', sideQuick: 'Quick Skin',
+      btnReshape: 'Reshape', mDark: 'Dark', mLight: 'Light', lblLayout: 'Layout', lblTheme: 'Theme', btnCopy: 'Copy prompt', btnReset: 'Reset',
+      sideSpaces: 'Spaces', sideAgents: 'Agents',
       tWork: '01 Work', tAgents: '02 Agents', tBuilds: '03 Builds', tSystem: '04 System',
       btnAddSplit: '+ Split pane', btnCloseSplit: '× Close split', btnSwap: '⇄ Swap',
       p1Head: '01 :: work / climate-finance', p2Head: '02 :: agents / herdr-stack', p3Head: '03 :: builds / side-projects', p4Head: '04 :: system / malleable-web',
@@ -43,11 +45,11 @@
       footLoc: 'Tung Ho · Ho Chi Minh City',
       ccHudMeta: '5 harnesses · 20 skills',
       searchPh: 'filter ~/.claude/skills/...',
-      palPh: '> layout:codecraft, theme:flexoki-light, split, vi/en, copy...'
+      palPh: '> layout:codecraft, mode, split, vi/en, copy...'
     },
     vi: {
-      btnReshape: 'Đổi khung', lblLayout: 'Bố cục', lblTheme: 'Giao diện', btnCopy: 'Chép lệnh', btnReset: 'Đặt lại',
-      sideSpaces: 'Không gian', sideAgents: 'Tác tử', sideQuick: 'Đổi nhanh',
+      btnReshape: 'Đổi khung', mDark: 'Tối', mLight: 'Sáng', lblLayout: 'Bố cục', lblTheme: 'Giao diện', btnCopy: 'Chép lệnh', btnReset: 'Đặt lại',
+      sideSpaces: 'Không gian', sideAgents: 'Tác tử',
       tWork: '01 Công việc', tAgents: '02 Tác tử', tBuilds: '03 Dự án', tSystem: '04 Hệ thống',
       btnAddSplit: '+ Chia đôi', btnCloseSplit: '× Đóng chia đôi', btnSwap: '⇄ Đổi bên',
       p1Head: '01 :: công-việc / tài-chính-khí-hậu', p2Head: '02 :: tác-tử / hệ-thống-herdr', p3Head: '03 :: dự-án / mã-mở', p4Head: '04 :: hệ-thống / web-linh-hoạt',
@@ -75,7 +77,7 @@
       footLoc: 'Hồ Anh Tùng · TP. Hồ Chí Minh',
       ccHudMeta: '5 tác tử · 20 kỹ năng',
       searchPh: 'lọc ~/.claude/skills/...',
-      palPh: '> layout:codecraft, theme:flexoki-light, split, vi/en, copy...'
+      palPh: '> layout:codecraft, mode, split, vi/en, copy...'
     }
   };
 
@@ -103,6 +105,9 @@
         s.theme = LAYOUT_THEME[qLayout];
       }
     }
+    if (!s.modes || typeof s.modes !== 'object') s.modes = {};
+    var qMode = p.get('mode');
+    if (qMode === 'dark' || qMode === 'light') s.modes[s.layout] = qMode;
     var qTheme = p.get('theme');
     if (qTheme && THEMES.indexOf(qTheme) !== -1) s.theme = qTheme;
     return s;
@@ -124,6 +129,16 @@
     apply();
   }
 
+  function currentMode() {
+    var m = state.modes[state.layout];
+    return (m === 'dark' || m === 'light') ? m : LAYOUT_MODE[state.layout];
+  }
+
+  function setMode(m) {
+    state.modes[state.layout] = m;
+    apply();
+  }
+
   function toggleSplit() {
     if (state.secondary) state.secondary = null;
     else state.secondary = panes.find(function (k) { return k !== state.primary; });
@@ -133,6 +148,7 @@
   function apply() {
     root.setAttribute('data-layout', state.layout);
     root.setAttribute('data-theme', state.theme);
+    root.setAttribute('data-mode', currentMode());
     root.setAttribute('lang', state.lang);
     grid.setAttribute('data-has-split', state.secondary ? 'true' : 'false');
 
@@ -159,6 +175,9 @@
     document.querySelectorAll('[data-set-theme]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-set-theme') === state.theme ? 'true' : 'false');
     });
+    document.querySelectorAll('[data-set-mode]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-mode') === currentMode() ? 'true' : 'false');
+    });
     document.querySelectorAll('[data-wf]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-wf') === state.wf ? 'true' : 'false');
     });
@@ -178,7 +197,7 @@
     });
     document.getElementById('swapBtn').hidden = !state.secondary;
     document.getElementById('stageStatus').textContent =
-      state.layout + ' · ' + state.theme + ' · ' + (state.secondary ? (state.primary + ' | ' + state.secondary) : state.primary);
+      state.layout + ' · ' + currentMode() + ' · ' + (state.secondary ? (state.primary + ' | ' + state.secondary) : state.primary);
     document.getElementById('skillSearch').placeholder = dict.searchPh;
     document.getElementById('palInput').placeholder = dict.palPh;
 
@@ -190,7 +209,7 @@
 
     document.getElementById('promptOut').textContent =
       'agent: reshape tukucorp.github.io — layout=' + state.layout +
-      ', theme=' + state.theme + ', lang=' + state.lang + ', stage=' + state.primary +
+      ', theme=' + state.theme + ', mode=' + currentMode() + ', lang=' + state.lang + ', stage=' + state.primary +
       (state.secondary ? '+' + state.secondary : '') + '; verify shot.py';
     saveState();
   }
@@ -225,6 +244,9 @@
   });
   document.querySelectorAll('[data-set-theme]').forEach(function (b) {
     b.addEventListener('click', function () { state.theme = b.getAttribute('data-set-theme'); apply(); });
+  });
+  document.querySelectorAll('[data-set-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-set-mode')); });
   });
   document.querySelectorAll('[data-wf]').forEach(function (b) {
     b.addEventListener('click', function () { state.wf = b.getAttribute('data-wf'); apply(); });
@@ -295,7 +317,7 @@
     { l: 'layout: omarchy (tokyo-night)', k: 'layout', r: function () { setLayout('omarchy'); } },
     { l: 'layout: win98', k: 'layout', r: function () { setLayout('win98'); } },
     { l: 'layout: codecraft', k: 'layout', r: function () { setLayout('codecraft'); } },
-    { l: 'theme: flexoki-light', k: 'theme', r: function () { state.theme = 'flexoki-light'; apply(); } },
+    { l: 'mode: toggle dark / light', k: 'mode', r: function () { setMode(currentMode() === 'dark' ? 'light' : 'dark'); } },
     { l: 'lang: toggle EN / VI', k: 'lang', r: function () { state.lang = state.lang === 'en' ? 'vi' : 'en'; apply(); } },
     { l: 'copy: reshape agent prompt', k: 'copy', r: copyPrompt }
   ];

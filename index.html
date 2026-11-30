@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-layout="herdr-glass" data-theme="herdr-glass">
+<html lang="en" data-layout="herdr-glass" data-theme="herdr-glass" data-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,58 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/themes.css">
   <style>
-    /* Base tokens & paired themes (Herdr themes/*.json) */
-    :root, :root[data-theme="herdr-glass"] {
-      --canvas: radial-gradient(circle at 20% 20%, #3b4252 0%, #1d2027 55%, #111319 100%);
-      --shell: rgba(21, 23, 29, 0.56); --stage: rgba(33, 37, 43, 0.86); --raised: rgba(255, 255, 255, 0.08);
-      --ink: #d2d4d8; --muted: rgba(255, 255, 255, 0.68); --line: rgba(255, 255, 255, 0.16);
-      --accent: #81a2be; --accent-ink: #0a0f14; --accent-soft: rgba(129, 162, 190, 0.18);
-      --done: #8cc27d; --amber: #f0c674;
-      --radius: 16px; --bw: 1px; --blur: blur(14px);
-      --f-sans: "Inter", system-ui, sans-serif; --f-mono: "JetBrains Mono", ui-monospace, monospace;
-      color-scheme: dark;
-    }
-    :root[data-theme="matrix"] {
-      --canvas: #050103; --shell: #0D0208; --stage: #0D0208; --raised: #081c0d;
-      --ink: #8CEBA2; --muted: #4da862; --line: #0B4F1D;
-      --accent: #00FF41; --accent-ink: #050103; --accent-soft: rgba(0, 255, 65, 0.14);
-      --done: #00FF41; --amber: #B8E62E; color-scheme: dark;
-    }
-    :root[data-theme="pokedex"] {
-      --canvas: #812535; --shell: #9b293a; --stage: #17251f; --raised: #1f332a;
-      --ink: #e5f4ec; --muted: #9eb7aa; --line: #641b2b;
-      --accent: #71d5df; --accent-ink: #0e1c1a; --accent-soft: rgba(113, 213, 223, 0.16);
-      --done: #8ee06a; --amber: #ffd07a; color-scheme: dark;
-    }
-    :root[data-theme="tokyo-night"] {
-      --canvas: #16161e; --shell: #1a1b26; --stage: #1f2335; --raised: #24283b;
-      --ink: #a9b1d6; --muted: #787c99; --line: #292e42;
-      --accent: #7aa2f7; --accent-ink: #16161e; --accent-soft: rgba(122, 162, 247, 0.16);
-      --done: #9ece6a; --amber: #e0af68; color-scheme: dark;
-    }
-    :root[data-theme="win98"] {
-      --canvas: #008080; --shell: #c0c0c0; --stage: #c0c0c0; --raised: #dfdfdf;
-      --ink: #111111; --muted: #333333; --line: #808080;
-      --accent: #000080; --accent-ink: #ffffff; --accent-soft: rgba(0, 0, 128, 0.14);
-      --done: #006600; --amber: #804000; color-scheme: light;
-    }
-    :root[data-theme="codecraft"] {
-      --canvas: radial-gradient(ellipse at 50% 0%, #241812 0%, #111114 48%, #070709 100%);
-      --shell: #141417; --stage: #101013; --raised: #1a191e;
-      --ink: #e4dfd3; --muted: #9e988e; --line: #4d484a;
-      --accent: #c7b377; --accent-ink: #0c0b0d; --accent-soft: rgba(199, 179, 119, 0.14);
-      --done: #48c758; --amber: #d88c3a; color-scheme: dark;
-    }
-    :root[data-theme="flexoki-light"] {
-      --canvas: #F2F0E5; --shell: #E6E4D9; --stage: #FFFCF0; --raised: #F2F0E5;
-      --ink: #100F0F; --muted: #575653; --line: #CECDC3;
-      --accent: #205EA6; --accent-ink: #FFFCF0; --accent-soft: rgba(32, 94, 166, 0.12);
-      --done: #66800B; --amber: #AD8301; color-scheme: light;
-    }
-
     /* Layout geometry tokens */
-    :root[data-layout="herdr-glass"] { --radius: 16px; --bw: 1px; --blur: blur(14px); }
+    :root { --radius: 8px; --bw: 1px; --blur: none; }
     :root[data-layout="tui"] { --radius: 0px; --bw: 1px; --blur: none; --f-sans: "JetBrains Mono", ui-monospace, monospace; }
     :root[data-layout="pokedex"] { --radius: 8px; --bw: 2px; --blur: none; }
     :root[data-layout="omarchy"] { --radius: 0px; --bw: 2px; --blur: none; }
@@ -83,7 +35,7 @@
     /* Top chrome */
     .top-chrome {
       position: sticky; top: 0; z-index: 30;
-      background: var(--shell); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      background: var(--shell); color: var(--shell-ink); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
       border-bottom: var(--bw) solid var(--line);
     }
     .top-inner {
@@ -101,26 +53,36 @@
       padding: 5px 8px; min-height: 32px; cursor: pointer; white-space: nowrap;
     }
     .btn:hover, .btn[aria-expanded="true"], .btn[aria-pressed="true"] {
-      border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+      border-color: var(--sel-line); color: var(--sel-ink); background: var(--sel-bg);
     }
     .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
 
-    /* Drawer */
-    .drawer { background: var(--shell); backdrop-filter: var(--blur); border-bottom: var(--bw) solid var(--line); }
+    /* Layout row (always on display) and drawer */
+    .config-row { background: var(--shell); color: var(--shell-ink); border-bottom: var(--bw) solid var(--line); }
+    .config-inner { max-width: 1180px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .layout-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mode-seg { display: flex; gap: 4px; margin-left: auto; }
+    @media (max-width: 600px) {
+      .config-inner .dlabel { display: none; }
+      .layout-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+      .mode-seg { width: 100%; margin-left: 0; }
+      .mode-seg .chip { flex: 1; }
+    }
+    .drawer { color: var(--shell-ink); background: var(--shell); backdrop-filter: var(--blur); border-bottom: var(--bw) solid var(--line); }
     .drawer[hidden] { display: none; }
     .drawer-inner { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: grid; gap: 10px; }
     .drow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .dlabel { font-family: var(--f-mono); font-size: 0.67rem; text-transform: uppercase; color: var(--muted); min-width: 64px; }
+    .dlabel { font-family: var(--f-mono); font-size: 0.67rem; text-transform: uppercase; color: var(--shell-muted); min-width: 64px; }
     .chip {
       font-family: var(--f-mono); font-size: 0.7rem; background: var(--stage); color: var(--ink);
       border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.4);
       padding: 4px 8px; min-height: 30px; cursor: pointer;
     }
-    .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .chip[aria-pressed="true"] { background: var(--sel-bg); border-color: var(--sel-line); color: var(--sel-ink); font-weight: 600; }
     .receipt {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--stage); border: 1px dashed var(--line); border-radius: calc(var(--radius) * 0.5);
-      padding: 8px 10px; font-family: var(--f-mono); font-size: 0.72rem;
+      padding: 8px 10px; font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink);
     }
     .receipt code { color: var(--ink); word-break: break-word; flex: 1 1 200px; }
 
@@ -133,7 +95,7 @@
       .shell-wrap { grid-template-columns: 236px 1fr; align-items: start; }
     }
     .panel-box {
-      background: var(--shell); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      background: var(--shell); color: var(--shell-ink); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
       border: var(--bw) solid var(--line); border-radius: var(--radius); overflow: hidden;
     }
 
@@ -142,20 +104,20 @@
     @media (min-width: 920px) { .sidebar { display: grid; } }
     .side-sec-h {
       font-family: var(--f-mono); font-size: 0.67rem; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--muted); margin: 0 0 6px;
+      letter-spacing: 0.06em; color: var(--shell-muted); margin: 0 0 6px;
     }
     .nav-list { display: grid; gap: 4px; }
     .nav-btn {
       text-align: left; font-family: var(--f-mono); font-size: 0.75rem;
-      background: transparent; color: var(--ink); border: 1px solid transparent;
+      background: transparent; color: var(--shell-ink); border: 1px solid transparent;
       border-radius: calc(var(--radius) * 0.45); padding: 7px 9px; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .nav-btn:hover { background: var(--raised); }
-    .nav-btn[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .nav-btn:hover { background: var(--shell-hover); }
+    .nav-btn[aria-current="true"] { background: var(--sel-bg); border-color: var(--sel-line); color: var(--sel-ink); font-weight: 600; }
     .agent-row {
       display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--f-mono); font-size: 0.72rem; padding: 4px 6px; color: var(--muted);
+      font-family: var(--f-mono); font-size: 0.72rem; padding: 4px 6px; color: var(--shell-muted);
     }
     .agent-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--done); display: inline-block; margin-right: 6px; }
 
@@ -166,16 +128,16 @@
       padding: 8px; background: var(--shell); border: var(--bw) solid var(--line); border-radius: var(--radius);
     }
     .tab-btn {
-      font-family: var(--f-mono); font-size: 0.71rem; background: transparent; color: var(--muted);
+      font-family: var(--f-mono); font-size: 0.71rem; background: transparent; color: var(--shell-muted);
       border: 1px solid transparent; border-radius: calc(var(--radius) * 0.45);
       padding: 7px 4px; min-height: 38px; cursor: pointer; text-align: center;
     }
-    .tab-btn[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .tab-btn[aria-selected="true"] { background: var(--sel-bg); border-color: var(--sel-line); color: var(--sel-ink); font-weight: 600; }
 
     .stage-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       padding: 7px 12px; background: var(--shell); border: var(--bw) solid var(--line);
-      border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.71rem; color: var(--muted);
+      border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.71rem; color: var(--shell-muted);
     }
     .stage-grid { display: grid; grid-template-columns: 1fr; gap: 10px; position: relative; }
     @media (min-width: 820px) {
@@ -230,10 +192,11 @@
 
     .status-foot {
       padding: 8px 12px; background: var(--shell); border: var(--bw) solid var(--line);
-      border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.71rem; color: var(--muted);
+      border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.71rem; color: var(--shell-muted);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
     }
     .status-foot .links { display: flex; gap: 12px; }
+    .status-foot a { color: var(--shell-link); }
 
     /* Command Palette */
     .pal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.58); display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px 16px; }
@@ -245,6 +208,7 @@
     .pal-item:hover { background: var(--accent-soft); color: var(--accent); }
   </style>
   <link rel="stylesheet" href="assets/art.css">
+  <link rel="stylesheet" href="assets/glass.css">
 </head>
 <body>
   <header class="top-chrome">
@@ -261,10 +225,10 @@
     </div>
   </header>
 
-  <section class="drawer" id="drawer" hidden aria-label="Reshape shell">
-    <div class="drawer-inner">
-      <div class="drow">
-        <span class="dlabel" data-i18n="lblLayout">Layout</span>
+  <section class="config-row" id="configRow" aria-label="Layout and mode">
+    <div class="config-inner">
+      <span class="dlabel" data-i18n="lblLayout">Layout</span>
+      <div class="layout-chips" role="group" aria-label="Layout">
         <button class="chip" type="button" data-set-layout="herdr-glass">herdr-glass</button>
         <button class="chip" type="button" data-set-layout="tui">tui</button>
         <button class="chip" type="button" data-set-layout="pokedex">pokedex</button>
@@ -272,6 +236,15 @@
         <button class="chip" type="button" data-set-layout="win98">win98</button>
         <button class="chip" type="button" data-set-layout="codecraft">codecraft</button>
       </div>
+      <div class="mode-seg" role="group" aria-label="Dark or light">
+        <button class="chip" type="button" data-set-mode="dark">☾ <span data-i18n="mDark">Dark</span></button>
+        <button class="chip" type="button" data-set-mode="light">☀ <span data-i18n="mLight">Light</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="drawer" id="drawer" hidden aria-label="Reshape shell">
+    <div class="drawer-inner">
       <div class="drow">
         <span class="dlabel" data-i18n="lblTheme">Theme</span>
         <button class="chip" type="button" data-set-theme="herdr-glass">herdr-glass</button>
@@ -280,7 +253,6 @@
         <button class="chip" type="button" data-set-theme="tokyo-night">tokyo-night</button>
         <button class="chip" type="button" data-set-theme="win98">win98</button>
         <button class="chip" type="button" data-set-theme="codecraft">codecraft</button>
-        <button class="chip" type="button" data-set-theme="flexoki-light">flexoki-light</button>
       </div>
       <div class="receipt">
         <code id="promptOut"></code>
@@ -350,17 +322,6 @@
         <div class="agent-row"><span><span class="agent-dot"></span>codex</span><span>necro</span></div>
         <div class="agent-row"><span><span class="agent-dot"></span>hermes</span><span>cron</span></div>
       </div>
-      <div>
-        <div class="side-sec-h" data-i18n="sideQuick">Quick Skin</div>
-        <div class="drow">
-          <button class="chip" type="button" data-set-layout="herdr-glass">herdr-glass</button>
-          <button class="chip" type="button" data-set-layout="tui">tui</button>
-          <button class="chip" type="button" data-set-layout="pokedex">pokedex</button>
-          <button class="chip" type="button" data-set-layout="omarchy">omarchy</button>
-          <button class="chip" type="button" data-set-layout="win98">win98</button>
-          <button class="chip" type="button" data-set-layout="codecraft">codecraft</button>
-        </div>
-      </div>
     </aside>
 
     <div class="work-col">
@@ -372,7 +333,7 @@
       </nav>
 
       <div class="stage-bar">
-        <span id="stageStatus">herdr-glass · herdr-glass · work</span>
+        <span id="stageStatus">herdr-glass · dark · work</span>
         <div style="display:flex;gap:6px">
           <button class="btn" id="splitToggleBtn" type="button" data-i18n="btnAddSplit">+ Split pane</button>
           <button class="btn" id="swapBtn" type="button" hidden data-i18n="btnSwap">⇄ Swap</button>
@@ -621,7 +582,7 @@
 
   <div class="pal-bg" id="palBg" hidden>
     <div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
-      <input id="palInput" type="search" placeholder="> layout:codecraft, theme:flexoki-light, split, vi/en, copy..." autocomplete="off">
+      <input id="palInput" type="search" placeholder="> layout:codecraft, mode, split, vi/en, copy..." autocomplete="off">
       <div class="pal-list" id="palList"></div>
     </div>
   </div>
