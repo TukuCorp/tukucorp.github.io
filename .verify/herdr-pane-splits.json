@@ -1,0 +1,37 @@
+{
+  "task": "herdr-true pane splits",
+  "claims": [
+    {
+      "id": "panes",
+      "claim": "panes split right and down up to four, zoom, close, drag to resize, answer Herdr keys, persist across reload, stack on phones and fit the desktop window in every layout",
+      "run": "python -X utf8 tests/check_panes.py",
+      "expect_output": "^0 failure\\(s\\)",
+      "fails_on_base": true,
+      "base_fail_pattern": "work header has no right button",
+      "timeout": 600
+    },
+    {
+      "id": "earlier-behaviour",
+      "claim": "layout row, dark/light modes, glass surfaces, contrast and 360px fit still hold",
+      "run": "python -X utf8 -W ignore tests/check_site.py",
+      "expect_output": "^0 failure\\(s\\)",
+      "timeout": 600
+    },
+    {
+      "id": "devices",
+      "claim": "no overflow or off-screen controls on emulated phone, landscape and desktop",
+      "run": "python -X utf8 \"$(cygpath -m \"$HOME\")/.claude/skills/verify/scripts/shot.py\" index.html --out reports/shots",
+      "timeout": 300
+    },
+    {
+      "id": "js-parses",
+      "claim": "the scripts parse",
+      "run": "node --check assets/art.js && node --check assets/panes.js"
+    },
+    {
+      "id": "file-cap",
+      "claim": "every code file is at most 1000 lines",
+      "run": "wc -l index.html assets/* tests/*.py | awk '$2 != \"total\" && $1 > 1000 {bad=1; print} END {exit bad}'"
+    }
+  ]
+}

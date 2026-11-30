@@ -32,14 +32,13 @@
 }
 :root[data-layout="herdr-glass"] .top-inner,
 :root[data-layout="herdr-glass"] .config-inner,
-:root[data-layout="herdr-glass"] .drawer-inner { max-width: 1148px; padding-left: 12px; padding-right: 12px; }
+:root[data-layout="herdr-glass"] .drawer-inner { max-width: 1568px; padding-left: 12px; padding-right: 12px; }
 
 :root[data-layout="herdr-glass"] .top-inner,
 :root[data-layout="herdr-glass"] .config-inner,
 :root[data-layout="herdr-glass"] .drawer-inner,
 :root[data-layout="herdr-glass"] .panel-box,
 :root[data-layout="herdr-glass"] .tab-strip,
-:root[data-layout="herdr-glass"] .stage-bar,
 :root[data-layout="herdr-glass"] .status-foot,
 :root[data-layout="herdr-glass"] .pane,
 :root[data-layout="herdr-glass"] .pal {

@@ -91,9 +91,6 @@
       max-width: 1180px; margin: 0 auto; padding: 10px 16px 28px;
       display: grid; gap: 10px;
     }
-    @media (min-width: 920px) {
-      .shell-wrap { grid-template-columns: 236px 1fr; align-items: start; }
-    }
     .panel-box {
       background: var(--shell); color: var(--shell-ink); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
       border: var(--bw) solid var(--line); border-radius: var(--radius); overflow: hidden;
@@ -122,7 +119,6 @@
     .agent-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--done); display: inline-block; margin-right: 6px; }
 
     /* Work column */
-    .work-col { display: grid; gap: 10px; min-width: 0; position: relative; }
     .tab-strip {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
       padding: 8px; background: var(--shell); border: var(--bw) solid var(--line); border-radius: var(--radius);
@@ -134,15 +130,6 @@
     }
     .tab-btn[aria-selected="true"] { background: var(--sel-bg); border-color: var(--sel-line); color: var(--sel-ink); font-weight: 600; }
 
-    .stage-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 12px; background: var(--shell); border: var(--bw) solid var(--line);
-      border-radius: var(--radius); font-family: var(--f-mono); font-size: 0.71rem; color: var(--shell-muted);
-    }
-    .stage-grid { display: grid; grid-template-columns: 1fr; gap: 10px; position: relative; }
-    @media (min-width: 820px) {
-      .stage-grid[data-has-split="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-    }
     .pane {
       background: var(--stage); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
       border: var(--bw) solid var(--line); border-radius: var(--radius); overflow: hidden;
@@ -209,6 +196,7 @@
   </style>
   <link rel="stylesheet" href="assets/art.css">
   <link rel="stylesheet" href="assets/glass.css">
+  <link rel="stylesheet" href="assets/panes.css">
 </head>
 <body>
   <header class="top-chrome">
@@ -332,21 +320,13 @@
         <button class="tab-btn" type="button" role="tab" data-open="system" aria-selected="false" data-i18n="tSystem">04 System</button>
       </nav>
 
-      <div class="stage-bar">
-        <span id="stageStatus">herdr-glass · dark · work</span>
-        <div style="display:flex;gap:6px">
-          <button class="btn" id="splitToggleBtn" type="button" data-i18n="btnAddSplit">+ Split pane</button>
-          <button class="btn" id="swapBtn" type="button" hidden data-i18n="btnSwap">⇄ Swap</button>
-        </div>
-      </div>
-
-      <main class="stage-grid" id="stageGrid" data-has-split="false">
+      <main class="stage-grid" id="stageGrid">
+        <div class="tiles" id="tiles">
         <section class="pane" id="pane-work">
           <div class="pane-head">
-            <span data-i18n="p1Head">01 :: work / climate-finance</span>
+            <span class="pane-title" data-i18n="p1Head">01 :: work / climate-finance</span>
             <div class="pane-head-r">
-              <span style="color:var(--done)">HCMC</span>
-              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+              <span class="pane-tag" style="color:var(--done)">HCMC</span>
             </div>
           </div>
           <div class="pane-body">
@@ -385,10 +365,9 @@
 
         <section class="pane" id="pane-agents" hidden>
           <div class="pane-head">
-            <span data-i18n="p2Head">02 :: agents / herdr-stack</span>
+            <span class="pane-title" data-i18n="p2Head">02 :: agents / herdr-stack</span>
             <div class="pane-head-r">
-              <span style="color:var(--accent)">tstack</span>
-              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+              <span class="pane-tag" style="color:var(--accent)">tstack</span>
             </div>
           </div>
           <div class="pane-body">
@@ -406,10 +385,9 @@
 
         <section class="pane" id="pane-builds" hidden>
           <div class="pane-head">
-            <span data-i18n="p3Head">03 :: builds / side-projects</span>
+            <span class="pane-title" data-i18n="p3Head">03 :: builds / side-projects</span>
             <div class="pane-head-r">
-              <span style="color:var(--amber)">MIT / open</span>
-              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+              <span class="pane-tag" style="color:var(--amber)">MIT / open</span>
             </div>
           </div>
           <div class="pane-body">
@@ -424,10 +402,9 @@
 
         <section class="pane" id="pane-system" hidden>
           <div class="pane-head">
-            <span data-i18n="p4Head">04 :: system / malleable-web</span>
+            <span class="pane-title" data-i18n="p4Head">04 :: system / malleable-web</span>
             <div class="pane-head-r">
-              <span style="color:var(--done)">versioned</span>
-              <span class="art-only w98-winbtns" aria-hidden="true"><span class="w98-wb">_</span><span class="w98-wb">□</span><span class="w98-wb">×</span></span>
+              <span class="pane-tag" style="color:var(--done)">versioned</span>
             </div>
           </div>
           <div class="pane-body">
@@ -441,6 +418,7 @@
             </ul>
           </div>
         </section>
+        </div>
       </main>
 
       <!-- Layout-only art: Pokedex handheld bottom controls (D-pad, A/B, speaker grille) -->
@@ -464,6 +442,7 @@
 
       <footer class="status-foot">
         <span data-i18n="footLoc">Tung Ho · Ho Chi Minh City</span>
+        <span id="stageStatus">herdr-glass · dark · work</span>
         <div class="links">
           <a href="https://github.com/TukuCorp" rel="noopener">TukuCorp</a>
           <a href="https://github.com/tukumalu" rel="noopener">tukumalu</a>
@@ -582,11 +561,12 @@
 
   <div class="pal-bg" id="palBg" hidden>
     <div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
-      <input id="palInput" type="search" placeholder="> layout:codecraft, mode, split, vi/en, copy..." autocomplete="off">
+      <input id="palInput" type="search" placeholder="> layout:codecraft, mode, split right/down, vi/en, copy..." autocomplete="off">
       <div class="pal-list" id="palList"></div>
     </div>
   </div>
 
+  <script src="assets/panes.js"></script>
   <script src="assets/art.js"></script>
 </body>
 </html>

@@ -132,7 +132,7 @@ def main():
         # 4. Glass really is glass: translucent, blurred surfaces
         for mode in ("dark", "light"):
             ctx, page = fresh(DESKTOP, f"?layout=herdr-glass&mode={mode}")
-            for sel in (".top-inner", "#configRow .config-inner", ".sidebar", ".tab-strip", ".stage-bar", "#pane-work", ".status-foot"):
+            for sel in (".top-inner", "#configRow .config-inner", ".sidebar", ".tab-strip", "#pane-work", ".status-foot"):
                 if not page.locator(sel).count():
                     check(False, f"glass {mode}: {sel} missing")
                     continue

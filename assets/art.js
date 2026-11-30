@@ -12,14 +12,14 @@
   };
   /* The mode each layout's design suits best; a viewer's flip is remembered per layout */
   var LAYOUT_MODE = { 'herdr-glass': 'dark', tui: 'dark', pokedex: 'light', omarchy: 'dark', win98: 'light', codecraft: 'dark' };
-  var DEFAULTS = { layout: 'herdr-glass', theme: 'herdr-glass', modes: {}, lang: 'en', primary: 'work', secondary: null, wf: 'all' };
+  var DEFAULTS = { layout: 'herdr-glass', theme: 'herdr-glass', modes: {}, lang: 'en', tree: { p: 'work' }, focus: 'work', zoom: false, wf: 'all' };
 
   var I18N = {
     en: {
       btnReshape: 'Reshape', mDark: 'Dark', mLight: 'Light', lblLayout: 'Layout', lblTheme: 'Theme', btnCopy: 'Copy prompt', btnReset: 'Reset',
       sideSpaces: 'Spaces', sideAgents: 'Agents',
       tWork: '01 Work', tAgents: '02 Agents', tBuilds: '03 Builds', tSystem: '04 System',
-      btnAddSplit: '+ Split pane', btnCloseSplit: '× Close split', btnSwap: '⇄ Swap',
+      tRight: 'Split right (Ctrl Shift O)', tDown: 'Split down (Ctrl Shift E)', tZoom: 'Zoom (Ctrl Shift Z)', tUnzoom: 'Unzoom (Ctrl Shift Z)', tClose: 'Close pane (Ctrl Shift X)', tResize: 'Resize panes',
       p1Head: '01 :: work / climate-finance', p2Head: '02 :: agents / herdr-stack', p3Head: '03 :: builds / side-projects', p4Head: '04 :: system / malleable-web',
       heroName: 'Tung Ho',
       heroBio: 'Vietnam Country Director at Allotrope Partners. Imperial College alumnus (Chevening). Clean energy finance, DPPA/BESS structuring, city GHG inventories, and malleable agentic software.',
@@ -45,13 +45,13 @@
       footLoc: 'Tung Ho · Ho Chi Minh City',
       ccHudMeta: '5 harnesses · 20 skills',
       searchPh: 'filter ~/.claude/skills/...',
-      palPh: '> layout:codecraft, mode, split, vi/en, copy...'
+      palPh: '> layout:codecraft, mode, split right/down, vi/en, copy...'
     },
     vi: {
       btnReshape: 'Đổi khung', mDark: 'Tối', mLight: 'Sáng', lblLayout: 'Bố cục', lblTheme: 'Giao diện', btnCopy: 'Chép lệnh', btnReset: 'Đặt lại',
       sideSpaces: 'Không gian', sideAgents: 'Tác tử',
       tWork: '01 Công việc', tAgents: '02 Tác tử', tBuilds: '03 Dự án', tSystem: '04 Hệ thống',
-      btnAddSplit: '+ Chia đôi', btnCloseSplit: '× Đóng chia đôi', btnSwap: '⇄ Đổi bên',
+      tRight: 'Chia sang phải (Ctrl Shift O)', tDown: 'Chia xuống dưới (Ctrl Shift E)', tZoom: 'Phóng to (Ctrl Shift Z)', tUnzoom: 'Thu lại (Ctrl Shift Z)', tClose: 'Đóng khung (Ctrl Shift X)', tResize: 'Chỉnh cỡ khung',
       p1Head: '01 :: công-việc / tài-chính-khí-hậu', p2Head: '02 :: tác-tử / hệ-thống-herdr', p3Head: '03 :: dự-án / mã-mở', p4Head: '04 :: hệ-thống / web-linh-hoạt',
       heroName: 'Hồ Anh Tùng',
       heroBio: 'Giám đốc Quốc gia Việt Nam tại Allotrope Partners. Cựu học viên Imperial College (học bổng Chevening). Làm về tài chính năng lượng sạch, cấu trúc DPPA/BESS, kiểm kê KNK đô thị và phần mềm đa tác tử linh hoạt.',
@@ -77,7 +77,7 @@
       footLoc: 'Hồ Anh Tùng · TP. Hồ Chí Minh',
       ccHudMeta: '5 tác tử · 20 kỹ năng',
       searchPh: 'lọc ~/.claude/skills/...',
-      palPh: '> layout:codecraft, mode, split, vi/en, copy...'
+      palPh: '> layout:codecraft, mode, split right/down, vi/en, copy...'
     }
   };
 
@@ -85,7 +85,16 @@
     var s = JSON.parse(JSON.stringify(DEFAULTS));
     try {
       var r = localStorage.getItem(STORE);
-      if (r) Object.assign(s, JSON.parse(r));
+      if (r) {
+        var saved = JSON.parse(r);
+        if (!saved.tree && saved.primary) { // the earlier two-pane format
+          saved.tree = saved.secondary
+            ? { d: 'right', r: 0.5, a: { p: saved.primary }, b: { p: saved.secondary } }
+            : { p: saved.primary };
+          saved.focus = saved.primary;
+        }
+        Object.assign(s, saved);
+      }
     } catch (e) {}
     if (LAYOUTS.indexOf(s.layout) === -1) s.layout = DEFAULTS.layout;
     if (THEMES.indexOf(s.theme) === -1) s.theme = LAYOUT_THEME[s.layout] || DEFAULTS.theme;
@@ -105,6 +114,8 @@
         s.theme = LAYOUT_THEME[qLayout];
       }
     }
+    if (!Panes.valid(s.tree)) s.tree = { p: 'work' };
+    if (Panes.leaves(s.tree).indexOf(s.focus) === -1) s.focus = Panes.leaves(s.tree)[0];
     if (!s.modes || typeof s.modes !== 'object') s.modes = {};
     var qMode = p.get('mode');
     if (qMode === 'dark' || qMode === 'light') s.modes[s.layout] = qMode;
@@ -119,8 +130,9 @@
 
   var state = loadState();
   var root = document.documentElement;
-  var grid = document.getElementById('stageGrid');
-  var panes = ['work', 'agents', 'builds', 'system'];
+  var stage = document.getElementById('stageGrid');
+  var tiles = document.getElementById('tiles');
+  var narrow = window.matchMedia('(max-width: 699px)');
 
   function setLayout(l) {
     if (LAYOUTS.indexOf(l) === -1) return;
@@ -139,10 +151,88 @@
     apply();
   }
 
-  function toggleSplit() {
-    if (state.secondary) state.secondary = null;
-    else state.secondary = panes.find(function (k) { return k !== state.primary; });
-    apply();
+  function dict() { return I18N[state.lang] || I18N.en; }
+
+  function zoomedPane() {
+    return state.zoom && Panes.leaves(state.tree).length > 1 ? state.focus : null;
+  }
+
+  function renderPanes() {
+    var zoom = zoomedPane();
+    var rows = zoom ? 1 : narrow.matches ? Panes.leaves(state.tree).length : Panes.span(state.tree, 'down');
+    stage.style.setProperty('--stage-min', Math.max(360, rows * 180) + 'px');
+    Panes.render(tiles, state.tree, { zoom: zoom, stacked: narrow.matches, label: dict().tResize, onResize: updateStatus });
+  }
+
+  /* Everything that follows the tree or the focus without rewriting pane content */
+  function updateStatus() {
+    var d = dict(), open = Panes.leaves(state.tree), shape = Panes.describe(state.tree);
+    tiles.setAttribute('data-multi', open.length > 1 && !zoomedPane() ? 'true' : 'false');
+    Panes.KEYS.forEach(function (k) {
+      document.getElementById('pane-' + k).classList.toggle('focused', k === state.focus);
+    });
+    document.querySelectorAll('[data-open]').forEach(function (b) {
+      var current = b.getAttribute('data-open') === state.focus ? 'true' : 'false';
+      if (b.classList.contains('nav-btn') || b.classList.contains('cc-slot')) b.setAttribute('aria-current', current);
+      if (b.classList.contains('tab-btn')) b.setAttribute('aria-selected', current);
+    });
+    Panes.updateTools(open.length, !!zoomedPane(),
+      { right: d.tRight, down: d.tDown, zoom: d.tZoom, unzoom: d.tUnzoom, close: d.tClose });
+    document.querySelectorAll('[data-cc-act="split"], [data-dex-act="split"]').forEach(function (b) {
+      b.disabled = open.length >= Panes.KEYS.length;
+    });
+    document.getElementById('stageStatus').textContent =
+      state.layout + ' · ' + currentMode() + ' · ' + shape + (zoomedPane() ? ' · zoom ' + state.focus : '');
+    var taskLbl = document.getElementById('w98TaskLbl');
+    if (taskLbl) {
+      var keyMap = { work: 'tWork', agents: 'tAgents', builds: 'tBuilds', system: 'tSystem' };
+      taskLbl.textContent = d[keyMap[state.focus]] || state.focus;
+    }
+    document.getElementById('promptOut').textContent =
+      'agent: reshape tukucorp.github.io — layout=' + state.layout +
+      ', theme=' + state.theme + ', mode=' + currentMode() + ', lang=' + state.lang + ', stage=' + shape + '; verify shot.py';
+    saveState();
+  }
+
+  function focusPane(k) {
+    if (state.focus === k) return;
+    state.focus = k;
+    if (state.zoom) renderPanes();
+    updateStatus();
+  }
+
+  /* Tabs and menus: focus a section that is on screen, else show it in the focused pane */
+  function openSection(k) {
+    if (Panes.leaves(state.tree).indexOf(k) === -1) state.tree = Panes.replace(state.tree, state.focus, k);
+    state.focus = k;
+    renderPanes();
+    updateStatus();
+  }
+
+  function paneAct(k, act) {
+    state.focus = k;
+    var res;
+    if (act === 'zoom') {
+      if (Panes.leaves(state.tree).length > 1) state.zoom = !state.zoom;
+    } else if (act === 'close') {
+      res = Panes.close(state.tree, k);
+      if (res) { state.tree = res.tree; state.focus = res.focus; state.zoom = false; }
+    } else {
+      res = Panes.split(state.tree, k, act);
+      if (res) { state.tree = res.tree; state.focus = res.added; state.zoom = false; }
+    }
+    renderPanes();
+    updateStatus();
+  }
+
+  /* pane.go and pane.swap, as in Herdr */
+  function paneGo(dir, swap) {
+    var to = Panes.neighbor(state.tree, state.focus, dir, narrow.matches);
+    if (!to) return;
+    if (swap) state.tree = Panes.swap(state.tree, state.focus, to);
+    else state.focus = to;
+    renderPanes();
+    updateStatus();
   }
 
   function apply() {
@@ -150,25 +240,6 @@
     root.setAttribute('data-theme', state.theme);
     root.setAttribute('data-mode', currentMode());
     root.setAttribute('lang', state.lang);
-    grid.setAttribute('data-has-split', state.secondary ? 'true' : 'false');
-
-    panes.forEach(function (k) {
-      var el = document.getElementById('pane-' + k);
-      if (!el) return;
-      var show = (k === state.primary || k === state.secondary);
-      el.hidden = !show;
-      el.style.order = (k === state.primary) ? '1' : '2';
-    });
-
-    document.querySelectorAll('[data-open]').forEach(function (b) {
-      var k = b.getAttribute('data-open');
-      if (b.classList.contains('nav-btn') || b.classList.contains('cc-slot')) {
-        b.setAttribute('aria-current', k === state.primary ? 'true' : 'false');
-      }
-      if (b.classList.contains('tab-btn')) {
-        b.setAttribute('aria-selected', k === state.primary ? 'true' : 'false');
-      }
-    });
     document.querySelectorAll('[data-set-layout]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-set-layout') === state.layout ? 'true' : 'false');
     });
@@ -185,33 +256,17 @@
       c.hidden = state.wf !== 'all' && c.getAttribute('data-cat') !== state.wf;
     });
 
-    var dict = I18N[state.lang] || I18N.en;
+    var words = dict();
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
-      if (dict[k] !== undefined) el.innerHTML = dict[k];
+      if (words[k] !== undefined) el.innerHTML = words[k];
     });
     document.getElementById('langBtn').textContent = state.lang === 'en' ? 'VI' : 'EN';
-    document.getElementById('splitToggleBtn').textContent = state.secondary ? dict.btnCloseSplit : dict.btnAddSplit;
-    document.querySelectorAll('[data-cc-act="split"]').forEach(function (b) {
-      b.setAttribute('aria-pressed', state.secondary ? 'true' : 'false');
-    });
-    document.getElementById('swapBtn').hidden = !state.secondary;
-    document.getElementById('stageStatus').textContent =
-      state.layout + ' · ' + currentMode() + ' · ' + (state.secondary ? (state.primary + ' | ' + state.secondary) : state.primary);
-    document.getElementById('skillSearch').placeholder = dict.searchPh;
-    document.getElementById('palInput').placeholder = dict.palPh;
+    document.getElementById('skillSearch').placeholder = words.searchPh;
+    document.getElementById('palInput').placeholder = words.palPh;
 
-    var taskLbl = document.getElementById('w98TaskLbl');
-    if (taskLbl) {
-      var keyMap = { work: 'tWork', agents: 'tAgents', builds: 'tBuilds', system: 'tSystem' };
-      taskLbl.textContent = dict[keyMap[state.primary]] || state.primary;
-    }
-
-    document.getElementById('promptOut').textContent =
-      'agent: reshape tukucorp.github.io — layout=' + state.layout +
-      ', theme=' + state.theme + ', mode=' + currentMode() + ', lang=' + state.lang + ', stage=' + state.primary +
-      (state.secondary ? '+' + state.secondary : '') + '; verify shot.py';
-    saveState();
+    renderPanes();
+    updateStatus();
   }
 
   function toggleDrawer() {
@@ -226,19 +281,15 @@
     apply();
   });
   document.querySelectorAll('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.getAttribute('data-open');
-      if (state.secondary === k) state.secondary = state.primary;
-      state.primary = k;
-      apply();
-    });
+    b.addEventListener('click', function () { openSection(b.getAttribute('data-open')); });
   });
-  document.getElementById('splitToggleBtn').addEventListener('click', toggleSplit);
-  document.getElementById('swapBtn').addEventListener('click', function () {
-    if (!state.secondary) return;
-    var tmp = state.primary; state.primary = state.secondary; state.secondary = tmp;
-    apply();
+  Panes.mountTools(paneAct);
+  Panes.KEYS.forEach(function (k) {
+    var el = document.getElementById('pane-' + k);
+    el.addEventListener('pointerdown', function () { focusPane(k); });
+    el.addEventListener('focusin', function (e) { if (!e.target.closest('.pane-tool')) focusPane(k); });
   });
+  narrow.addEventListener('change', renderPanes);
   document.querySelectorAll('[data-set-layout]').forEach(function (b) {
     b.addEventListener('click', function () { setLayout(b.getAttribute('data-set-layout')); });
   });
@@ -278,15 +329,14 @@
   document.querySelectorAll('[data-dex-step]').forEach(function (b) {
     b.addEventListener('click', function () {
       var step = parseInt(b.getAttribute('data-dex-step'), 10);
-      var idx = (panes.indexOf(state.primary) + step + panes.length) % panes.length;
-      state.primary = panes[idx];
-      apply();
+      var n = Panes.KEYS.length;
+      openSection(Panes.KEYS[(Panes.KEYS.indexOf(state.focus) + step + n) % n]);
     });
   });
   document.querySelectorAll('[data-dex-act]').forEach(function (b) {
     b.addEventListener('click', function () {
       var act = b.getAttribute('data-dex-act');
-      if (act === 'split') toggleSplit();
+      if (act === 'split') paneAct(state.focus, 'right');
       else if (act === 'reshape') toggleDrawer();
     });
   });
@@ -306,11 +356,14 @@
   var palInput = document.getElementById('palInput');
   var palList = document.getElementById('palList');
   var CMDS = [
-    { l: 'stage: 01 Work', k: 'open', r: function () { state.primary = 'work'; apply(); } },
-    { l: 'stage: 02 Agents', k: 'open', r: function () { state.primary = 'agents'; apply(); } },
-    { l: 'stage: 03 Builds', k: 'open', r: function () { state.primary = 'builds'; apply(); } },
-    { l: 'stage: 04 System', k: 'open', r: function () { state.primary = 'system'; apply(); } },
-    { l: 'split: toggle 2nd pane', k: 'split', r: toggleSplit },
+    { l: 'stage: 01 Work', k: 'open', r: function () { openSection('work'); } },
+    { l: 'stage: 02 Agents', k: 'open', r: function () { openSection('agents'); } },
+    { l: 'stage: 03 Builds', k: 'open', r: function () { openSection('builds'); } },
+    { l: 'stage: 04 System', k: 'open', r: function () { openSection('system'); } },
+    { l: 'pane: split right', k: 'split', r: function () { paneAct(state.focus, 'right'); } },
+    { l: 'pane: split down', k: 'split', r: function () { paneAct(state.focus, 'down'); } },
+    { l: 'pane: zoom / unzoom', k: 'zoom', r: function () { paneAct(state.focus, 'zoom'); } },
+    { l: 'pane: close', k: 'close', r: function () { paneAct(state.focus, 'close'); } },
     { l: 'layout: herdr-glass (default)', k: 'layout', r: function () { setLayout('herdr-glass'); } },
     { l: 'layout: tui (matrix)', k: 'layout', r: function () { setLayout('tui'); } },
     { l: 'layout: pokedex', k: 'layout', r: function () { setLayout('pokedex'); } },
@@ -346,7 +399,7 @@
   document.querySelectorAll('[data-cc-act]').forEach(function (b) {
     b.addEventListener('click', function () {
       var act = b.getAttribute('data-cc-act');
-      if (act === 'split') toggleSplit();
+      if (act === 'split') paneAct(state.focus, 'right');
       else if (act === 'cmd') openPalette();
     });
   });
@@ -361,6 +414,12 @@
       else palBg.hidden = true;
     } else if (e.key === 'Escape') {
       palBg.hidden = true;
+    } else if (palBg.hidden && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) {
+      // Herdr's own pane keys
+      var act = e.ctrlKey && e.shiftKey && { KeyO: 'right', KeyE: 'down', KeyX: 'close', KeyZ: 'zoom' }[e.code];
+      var dir = e.altKey && !e.ctrlKey && !e.metaKey && { KeyH: 'left', KeyJ: 'down', KeyK: 'up', KeyL: 'right' }[e.code];
+      if (act) { e.preventDefault(); paneAct(state.focus, act); }
+      else if (dir) { e.preventDefault(); paneGo(dir, e.shiftKey); }
     }
   });
 

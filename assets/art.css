@@ -115,7 +115,6 @@
 :root[data-layout="win98"] .panel-box,
 :root[data-layout="win98"] .pane,
 :root[data-layout="win98"] .tab-strip,
-:root[data-layout="win98"] .stage-bar,
 :root[data-layout="win98"] .status-foot {
   box-shadow: inset -2px -2px 0 var(--w-lo), inset 2px 2px 0 var(--w-hi), inset -1px -1px 0 var(--w-mid), inset 1px 1px 0 var(--w-soft);
 }
@@ -133,22 +132,6 @@
 }
 :root[data-layout="win98"] .pane-head-r > span:first-child {
   color: #e8f4ff !important;
-}
-:root[data-layout="win98"] .w98-winbtns {
-  display: inline-flex;
-  gap: 2px;
-}
-:root[data-layout="win98"] .w98-wb {
-  display: inline-grid;
-  place-items: center;
-  width: 18px;
-  height: 16px;
-  background: var(--w-face);
-  color: var(--w-text);
-  font-family: var(--f-mono);
-  font-size: 0.68rem;
-  line-height: 1;
-  box-shadow: inset -1px -1px 0 var(--w-lo), inset 1px 1px 0 var(--w-hi);
 }
 :root[data-layout="win98"] .art-win98-icons {
   display: grid;
@@ -333,7 +316,6 @@
 /* Chiseled stone & riveted iron frames */
 :root[data-layout="codecraft"] .panel-box,
 :root[data-layout="codecraft"] .tab-strip,
-:root[data-layout="codecraft"] .stage-bar,
 :root[data-layout="codecraft"] .status-foot,
 :root[data-layout="codecraft"] .pane {
   border: 2px solid var(--cc-frame);
