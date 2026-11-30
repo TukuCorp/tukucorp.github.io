@@ -1,0 +1,39 @@
+{
+  "task": "remove the omarchy layout and theme",
+  "claims": [
+    {
+      "id": "omarchy-gone",
+      "claim": "no omarchy layout or tokyo-night theme remains, five layouts are offered, an old omarchy link opens herdr-glass, and contrast and 360px fit hold in the rest",
+      "run": "python -X utf8 -W ignore tests/check_site.py",
+      "expect_output": "(?m)^0 failure\\(s\\)",
+      "fails_on_base": true,
+      "base_fail_pattern": "an old omarchy link opens omarchy",
+      "timeout": 600
+    },
+    {
+      "id": "panes-hold",
+      "claim": "panes tile, split, close, zoom and stack in every remaining layout",
+      "run": "python -X utf8 tests/check_panes.py",
+      "expect_output": "(?m)^0 failure\\(s\\)",
+      "timeout": 600
+    },
+    {
+      "id": "shell-holds",
+      "claim": "header, reshape, sidebar and reopening still work in the remaining layouts",
+      "run": "python -X utf8 tests/check_shell.py",
+      "expect_output": "(?m)^0 failure\\(s\\)",
+      "timeout": 1200
+    },
+    {
+      "id": "devices",
+      "claim": "no overflow or off-screen controls on emulated phone, landscape and desktop",
+      "run": "python -X utf8 \"$(cygpath -m \"$HOME\")/.claude/skills/verify/scripts/shot.py\" index.html --out reports/shots",
+      "timeout": 300
+    },
+    {
+      "id": "js-parses",
+      "claim": "the scripts parse",
+      "run": "for f in assets/*.js; do node --check \"$f\" || exit 1; done"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
-LAYOUTS = ["herdr-glass", "tui", "pokedex", "omarchy", "win98", "codecraft"]
+LAYOUTS = ["herdr-glass", "tui", "pokedex", "win98", "codecraft"]
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
 SPACES = {
     "allotrope": ["proc", "bess", "banks", "heat", "haiphong", "ceba", "vn", "slides"],

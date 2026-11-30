@@ -2,7 +2,6 @@
 :root { --radius: 8px; --bw: 1px; --blur: none; }
 :root[data-layout="tui"] { --radius: 0px; --bw: 1px; --blur: none; --f-sans: "JetBrains Mono", ui-monospace, monospace; }
 :root[data-layout="pokedex"] { --radius: 8px; --bw: 2px; --blur: none; }
-:root[data-layout="omarchy"] { --radius: 0px; --bw: 2px; --blur: none; }
 :root[data-layout="win98"] { --radius: 0px; --bw: 2px; --blur: none; }
 :root[data-layout="codecraft"] { --radius: 0px; --bw: 2px; --blur: none; --f-sans: "Alegreya", Georgia, serif; --f-display: "Cinzel", "Alegreya", Georgia, serif; }
 

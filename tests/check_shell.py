@@ -219,7 +219,7 @@ def main():
 
         for label, vp in (("desktop", DESKTOP), ("phone", PHONE), ("narrow phone", {"width": 360, "height": 780})):
             run(f"header {label}", vp, lambda pg, label=label: header(pg, label))
-            for layout in ("tui", "pokedex", "omarchy", "win98", "codecraft"):
+            for layout in ("tui", "pokedex", "win98", "codecraft"):
                 run(f"header {label} {layout}", vp, lambda pg, n=f"{label} {layout}": header(pg, n), f"?layout={layout}")
         run("removed", DESKTOP, lambda pg: removed(pg, "desktop"))
         run("removed codecraft", DESKTOP, lambda pg: removed(pg, "codecraft"), "?layout=codecraft")

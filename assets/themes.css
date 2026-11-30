@@ -1,5 +1,5 @@
 /* Palettes: every theme has a dark and a light variant (data-theme + data-mode).
-   Base values mirror Herdr themes/*.json; tokyo-night's light variant is flexoki-light. */
+   Base values mirror Herdr themes/*.json. */
 :root {
   /* Text and selection on "shell" surfaces; themes override where the shell needs its own ink */
   --shell-ink: var(--ink); --shell-muted: var(--muted); --shell-link: var(--accent); --shell-hover: var(--raised);
@@ -67,20 +67,6 @@
   --shell-ink: #fff6ee; --shell-muted: #ffe3dc; --shell-link: #d4fbff; --shell-hover: rgba(0, 0, 0, 0.2);
   --sel-bg: #d9e8bc; --sel-ink: #14221b; --sel-line: #14221b;
   color-scheme: light;
-}
-
-/* ---------------- tokyo-night / flexoki-light ---------------- */
-:root[data-theme="tokyo-night"][data-mode="dark"] {
-  --canvas: #16161e; --shell: #1a1b26; --stage: #1f2335; --raised: #24283b;
-  --ink: #c0c6e4; --muted: #9aa0c0; --line: #292e42;
-  --accent: #8db0fa; --accent-ink: #16161e; --accent-soft: rgba(122, 162, 247, 0.16);
-  --done: #9ece6a; --amber: #e0af68; color-scheme: dark;
-}
-:root[data-theme="tokyo-night"][data-mode="light"] {
-  --canvas: #F2F0E5; --shell: #E6E4D9; --stage: #FFFCF0; --raised: #F2F0E5;
-  --ink: #100F0F; --muted: #4a4946; --line: #CECDC3;
-  --accent: #1a4f8c; --accent-ink: #FFFCF0; --accent-soft: rgba(32, 94, 166, 0.12);
-  --done: #4d6208; --amber: #735700; color-scheme: light;
 }
 
 /* ---------------- win98: silver (default) or dark scheme ---------------- */

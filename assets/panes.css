@@ -63,7 +63,6 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 /* ---------------- per layout ---------------- */
 :root[data-layout="herdr-glass"] .stage-grid { --gap: 10px; }
 :root[data-layout="tui"] .stage-grid { --gap: 3px; }
-:root[data-layout="omarchy"] .stage-grid { --gap: 10px; }
 :root[data-layout="win98"] .stage-grid { --gap: 4px; }
 :root[data-layout="pokedex"] .stage-grid { --gap: 6px; --stage-pad: 8px; }
 :root[data-layout="codecraft"] .pane-tools { color: var(--cc-gold); }

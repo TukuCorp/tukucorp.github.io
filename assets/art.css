@@ -2,9 +2,8 @@
    Every .art-only element is hidden unless its owning layout is active. */
 .art-only { display: none; }
 
-/* ---------------- TUI & OMARCHY subtle framing ---------------- */
+/* ---------------- TUI subtle framing ---------------- */
 :root[data-layout="tui"] .pane { box-shadow: none; }
-:root[data-layout="omarchy"] .pane { box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
 
 /* ---------------- POKEDEX HANDHELD ART ---------------- */
 :root[data-layout="pokedex"] .art-pokedex-top {

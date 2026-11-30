@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
 DEFAULT_MODE = {"herdr-glass": "dark", "tui": "dark", "pokedex": "light",
-                "omarchy": "dark", "win98": "light", "codecraft": "dark"}
+                "win98": "light", "codecraft": "dark"}
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
 # Text that must stay readable on every layout and mode.
 TEXT = [".title-txt", "#configRow .chip[aria-pressed=false]", "#configRow .chip[aria-pressed=true]",
@@ -73,6 +73,9 @@ def attr(page, name):
 
 
 def main():
+    for f in [ROOT / "index.html", *(ROOT / "assets").glob("*")]:
+        text = f.read_text(encoding="utf-8").lower()
+        check("omarchy" not in text and "tokyo-night" not in text, f"{f.name} still carries the removed omarchy layout or theme")
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch()
@@ -139,6 +142,13 @@ def main():
         before = page.locator("#tiles").inner_text()
         page.locator("#langBtn").click()
         check(page.locator("#tiles").inner_text() != before, "VI toggle did not change the panes")
+        ctx.close()
+
+        ctx, page = fresh(DESKTOP, "?layout=omarchy")
+        chips = page.locator("#configRow [data-set-layout]").evaluate_all("els => els.map(e => e.dataset.setLayout)")
+        options = page.locator("#layoutSelect option").evaluate_all("els => els.map(e => e.value)")
+        check(chips == list(DEFAULT_MODE) and options == list(DEFAULT_MODE), f"layout controls: {chips} / {options}")
+        check(attr(page, "data-layout") == "herdr-glass", f"an old omarchy link opens {attr(page, 'data-layout')}")
         ctx.close()
 
         # 2. Each layout opens in its best-fit mode

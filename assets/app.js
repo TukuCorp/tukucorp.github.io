@@ -2,10 +2,10 @@
 (function () {
   var STORE = 'tukucorp-site-v1';
   var SPACES = window.SPACES;
-  var LAYOUTS = ['herdr-glass', 'tui', 'pokedex', 'omarchy', 'win98', 'codecraft'];
-  var LAYOUT_THEME = { 'herdr-glass': 'herdr-glass', tui: 'matrix', pokedex: 'pokedex', omarchy: 'tokyo-night', win98: 'win98', codecraft: 'codecraft' };
+  var LAYOUTS = ['herdr-glass', 'tui', 'pokedex', 'win98', 'codecraft'];
+  var LAYOUT_THEME = { 'herdr-glass': 'herdr-glass', tui: 'matrix', pokedex: 'pokedex', win98: 'win98', codecraft: 'codecraft' };
   /* The mode each layout's design suits best; a viewer's flip is remembered per layout */
-  var LAYOUT_MODE = { 'herdr-glass': 'dark', tui: 'dark', pokedex: 'light', omarchy: 'dark', win98: 'light', codecraft: 'dark' };
+  var LAYOUT_MODE = { 'herdr-glass': 'dark', tui: 'dark', pokedex: 'light', win98: 'light', codecraft: 'dark' };
   var DEFAULTS = { layout: 'herdr-glass', modes: {}, lang: 'en', space: SPACES[0].id, spaces: {} };
 
   var I18N = {
