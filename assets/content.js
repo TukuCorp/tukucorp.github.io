@@ -67,8 +67,11 @@ window.SPACES = (function () {
   };
   if (D.soPhotos.length) {
     shireoak.tree = ['right', 0.66, soTree, 'so-photos'];
-    shireoak.panes.push({ id: 'so-photos', title: ['On site', 'Hiện trường'], tag: 'photo', body: function (t) {
-      return '<div class="viz"><div class="gallery">' + D.soPhotos.map(function (n) { return photo(t, n, 'Rooftop solar site', 'Công trường điện mặt trời mái nhà'); }).join('') + '</div></div>';
+    shireoak.panes.push({ id: 'so-photos', title: ['Rooftop sites', 'Công trình mái nhà'], tag: 'photo', weight: 1.6, body: function (t) {
+      var credit = D.soPhotos.some(function (p) { return p.web; }) ? '<p class="viz-cap">' +
+        t('Shire Oak International rooftop projects in Vietnam, commissioned 2020. Photos and figures: ', 'Dự án mái nhà của Shire Oak International tại Việt Nam, vận hành năm 2020. Ảnh và số liệu: ') +
+        '<a href="https://shireoakinternational.asia/leap-portfolio-category/our-projects/" target="_blank" rel="noopener">' + t('company website', 'trang web công ty') + '</a></p>' : '';
+      return '<div class="viz"><div class="gallery">' + D.soPhotos.map(function (p) { return photo(t, p.n, p.en, p.vi); }).join('') + '</div></div>' + credit;
     } });
   }
 

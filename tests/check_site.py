@@ -127,6 +127,13 @@ def main():
                 return out })""")
             for b in bad:
                 check(False, f"{sid} {b}")
+        # Borrowed Shire Oak photos are shown with a visible link to where they came from
+        page.locator('.nav-btn[data-space="shireoak"]').click()
+        page.wait_for_timeout(500)
+        shots = page.locator("#pane-so-photos img")
+        check(shots.count() >= 4, f"shireoak: {shots.count()} site photos, want at least 4")
+        credit = page.locator('#pane-so-photos .viz-cap a[href^="https://shireoakinternational.asia/"]')
+        check(credit.count() == 1 and credit.is_visible(), "shireoak: no visible credit link under the photos")
         media = [f for f in (ROOT / "media").glob("*") if f.is_file()]
         total = sum(f.stat().st_size for f in media)
         check(media and total < 2.5e6, f"media folder is {total/1e6:.1f} MB (want something, under 2.5)")

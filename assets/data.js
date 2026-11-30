@@ -7,5 +7,5 @@ window.SITE_DATA = {
   coverage: [{"id":"safeguard_implementation","passages":0.4639,"docs":1.0},{"id":"social_equity","passages":0.313,"docs":1.0},{"id":"climate","passages":0.0698,"docs":0.8551},{"id":"lifecycle_circularity","passages":0.0354,"docs":0.8213}],
   codes: [["Implementation Capacity",0,4.17],["Climate Resilience",2,3.5],["Cost Effectiveness",0,3.17],["Biodiversity Concern",2,2.83],["Land Acquisition",1,3.33],["Guidance Availability",0,3.0],["Circular Economy",3,2.33],["Smart Infrastructure",3,1.5],["Capacity Building",0,3.83],["Carbon Intensity",2,3.33],["Offset Strategy",2,2.0],["Technical Locality",0,3.83],["Social Equity",1,3.17],["Rural Development",1,2.0],["Project Integration",0,3.0],["Standards Alignment",0,4.67]],
   interviews: 6,
-  soPhotos: []
+  soPhotos: [{"n":"so-1","en":"Binh Duong · 9.9 MWp","vi":"Bình Dương · 9,9 MWp","web":true},{"n":"so-2","en":"Tay Ninh · 5.1 MWp","vi":"Tây Ninh · 5,1 MWp","web":true},{"n":"so-3","en":"Long An · 5.0 MWp","vi":"Long An · 5,0 MWp","web":true},{"n":"so-4","en":"Long An · 4.5 MWp","vi":"Long An · 4,5 MWp","web":true},{"n":"so-5","en":"Binh Duong · 1.1 MWp","vi":"Bình Dương · 1,1 MWp","web":true},{"n":"so-6","en":"Ben Tre · 770 kWp","vi":"Bến Tre · 770 kWp","web":true}]
 };

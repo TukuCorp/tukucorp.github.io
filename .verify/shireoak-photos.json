@@ -1,0 +1,42 @@
+{
+  "task": "shire oak rooftop photos",
+  "claims": [
+    {
+      "id": "photo-pane",
+      "claim": "the Shire Oak space shows at least four site photos with a visible link to the company website, and the site checks hold (media under 2.5 MB, panes fit, 360px fit)",
+      "run": "python -X utf8 -W ignore tests/check_site.py",
+      "expect_output": "(?m)^0 failure\\(s\\)",
+      "fails_on_base": true,
+      "base_fail_pattern": "shireoak: 0 site photos",
+      "timeout": 600
+    },
+    {
+      "id": "panes",
+      "claim": "panes still open, close, resize, zoom and stack in every layout",
+      "run": "python -X utf8 tests/check_panes.py",
+      "expect_output": "(?m)^0 failure\\(s\\)",
+      "timeout": 600
+    },
+    {
+      "id": "devices",
+      "claim": "the Shire Oak space has no overflow or off-screen controls on emulated phone, landscape and desktop",
+      "run": "python -X utf8 \"$(cygpath -m \"$HOME\")/.claude/skills/verify/scripts/shot.py\" \"file:///$(cygpath -m \"$PWD\")/index.html?space=shireoak\" --out reports/shots",
+      "timeout": 300
+    },
+    {
+      "id": "photos-clean",
+      "claim": "the six published photos carry no EXIF or XMP metadata",
+      "run": "python -X utf8 -c \"import glob; from PIL import Image; f = glob.glob('media/so-*.webp'); bad = [p for p in f if {'exif', 'xmp'} & set(Image.open(p).info)]; print(len(f), 'photos,', len(bad), 'with metadata'); raise SystemExit(len(f) != 6 or bool(bad))\""
+    },
+    {
+      "id": "js-parses",
+      "claim": "the scripts parse",
+      "run": "for f in assets/*.js; do node --check \"$f\" || exit 1; done"
+    },
+    {
+      "id": "file-cap",
+      "claim": "every code file is at most 1000 lines",
+      "run": "wc -l index.html assets/* tests/*.py | awk '$2 != \"total\" && $1 > 1000 {bad=1; print} END {exit bad}'"
+    }
+  ]
+}
