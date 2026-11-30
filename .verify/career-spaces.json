@@ -1,0 +1,39 @@
+{
+  "task": "career spaces with visual panes",
+  "claims": [
+    {
+      "id": "spaces-panes",
+      "claim": "four career spaces open tiled both ways, panes close, reopen, zoom, resize and answer keys, each space remembers its layout, phones stack them, in every layout",
+      "run": "python -X utf8 tests/check_panes.py",
+      "expect_output": "(?m)^0 failure\\(s\\)",
+      "fails_on_base": true,
+      "base_fail_pattern": "spaces: Locator\\.click: Timeout",
+      "timeout": 600
+    },
+    {
+      "id": "one-bar-visuals",
+      "claim": "one header bar without a tab strip; panes are visual, load their media and fit without scrolling; media under 2.5 MB; modes, glass, contrast and 360px fit hold",
+      "run": "python -X utf8 -W ignore tests/check_site.py",
+      "expect_output": "(?m)^0 failure\\(s\\)",
+      "fails_on_base": true,
+      "base_fail_pattern": "layout controls are not inside the one bar",
+      "timeout": 600
+    },
+    {
+      "id": "devices",
+      "claim": "no overflow or off-screen controls on emulated phone, landscape and desktop",
+      "run": "python -X utf8 \"$(cygpath -m \"$HOME\")/.claude/skills/verify/scripts/shot.py\" index.html --out reports/shots",
+      "timeout": 300
+    },
+    {
+      "id": "js-parses",
+      "claim": "the scripts parse",
+      "run": "for f in assets/*.js; do node --check \"$f\" || exit 1; done"
+    },
+    {
+      "id": "file-cap",
+      "claim": "every code file is at most 1000 lines",
+      "run": "wc -l index.html assets/* tests/*.py | awk '$2 != \"total\" && $1 > 1000 {bad=1; print} END {exit bad}'"
+    }
+  ]
+}

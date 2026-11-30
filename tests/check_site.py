@@ -17,12 +17,10 @@ DEFAULT_MODE = {"herdr-glass": "dark", "tui": "dark", "pokedex": "light",
                 "omarchy": "dark", "win98": "light", "codecraft": "dark"}
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
 # Text that must stay readable on every layout and mode.
-TEXT = [".title-txt", "#configRow .dlabel", "#configRow .chip[aria-pressed=false]", "#configRow .chip[aria-pressed=true]",
-        ".nav-btn[aria-current=false] span", ".nav-btn[aria-current=true] span", ".agent-row", ".side-sec-h",
-        ".tab-btn[aria-selected=false]", ".tab-btn[aria-selected=true]", "#stageStatus", "#pane-work .pane-head > span",
-        ".hero-h", "#pane-work .muted", "#pane-work .card-title", "#pane-work .card-tag", "#pane-work .card p",
-        ".card[data-cat=policy] .card-title", ".card[data-cat=data] .card-title", ".card[data-cat=data] .card-tag",
-        ".fchip[aria-pressed=false]", "#reshapeBtn", ".status-foot > span", ".status-foot a"]
+TEXT = [".title-txt", "#configRow .chip[aria-pressed=false]", "#configRow .chip[aria-pressed=true]",
+        ".nav-btn[aria-current=false] span", ".nav-btn[aria-current=true] span", ".side-sec-h", ".sub-btn[aria-current=false]",
+        "#pane-intro .hero-h", "#pane-intro .muted", "#pane-proc .pane-title", "#pane-proc .viz-cap", "#pane-proc .pane-tag",
+        "#pane-bess .viz-cap", "#reshapeBtn", "#stageStatus", ".status-foot > span", ".status-foot a"]
 MIN_CONTRAST = 4.3  # AA is 4.5; small allowance for sampling over gradients
 
 failures = []
@@ -84,21 +82,59 @@ def main():
         def fresh(viewport, query=""):
             ctx = browser.new_context(viewport=viewport, reduced_motion="reduce")
             page = ctx.new_page()
+            page.set_default_timeout(4000)
             page.on("pageerror", lambda e: failures.append(f"JS error: {e}"))
             page.goto(BASE + query)
             page.wait_for_timeout(150)
             return ctx, page
 
-        # 1. Layout row on display by default
-        for name, vp in (("phone", PHONE), ("desktop", DESKTOP)):
+        # 1. One bar: layouts and dark/light on display inside the header, no tab strip, no agent list
+        for name, vp, tallest in (("phone", PHONE, 112), ("desktop", DESKTOP, 66)):
             ctx, page = fresh(vp)
-            for layout in DEFAULT_MODE:
-                check(page.locator(f'#configRow [data-set-layout="{layout}"]').is_visible(),
-                      f"{name}: layout chip {layout} not visible on load")
-            for mode in ("dark", "light"):
-                check(page.locator(f'#configRow [data-set-mode="{mode}"]').is_visible(),
-                      f"{name}: {mode} chip not visible on load")
+            check(page.locator(".top-chrome #configRow").count() == 1, f"{name}: layout controls are not inside the one bar")
+            check(page.locator(".tab-strip, .config-row, .agent-row").count() == 0, f"{name}: a removed bar or list is back")
+            h = page.locator(".top-chrome").evaluate("e => e.getBoundingClientRect().height")
+            check(h <= tallest, f"{name}: header is {h:.0f}px tall, want one bar of at most {tallest}")
+            gap = page.evaluate("document.getElementById('stageGrid').getBoundingClientRect().top - document.querySelector('.top-chrome').getBoundingClientRect().bottom")
+            check(gap <= 20, f"{name}: {gap:.0f}px between the bar and the panes")
+            if name == "phone":
+                for sel in ("#spaceSelect", "#layoutSelect", '#configRow [data-set-mode="dark"]', '#configRow [data-set-mode="light"]'):
+                    check(page.locator(sel).is_visible(), f"phone: {sel} not visible on load")
+            else:
+                for layout in DEFAULT_MODE:
+                    check(page.locator(f'#configRow [data-set-layout="{layout}"]').is_visible(), f"desktop: chip {layout} not visible")
             ctx.close()
+
+        # 1b. Four career spaces; panes are mostly visual, load their media and fit without scrolling
+        ctx, page = fresh(DESKTOP)
+        names = page.locator(".nav-btn[data-space]").all_inner_texts()
+        check([n.split()[1] for n in names] == ["Allotrope", "Shire", "ERM", "Thesis"], f"spaces: {names}")
+        for sid in ("allotrope", "shireoak", "erm", "thesis"):
+            if not page.locator(f'.nav-btn[data-space="{sid}"]').count():
+                check(False, f"space {sid} missing")
+                continue
+            page.locator(f'.nav-btn[data-space="{sid}"]').click()
+            page.wait_for_timeout(700)
+            bad = page.evaluate("""[...document.querySelectorAll('.pane:not([hidden])')].flatMap(e => {
+                const id = e.id.slice(5), body = e.querySelector('.pane-body'), out = [];
+                if (id !== 'intro' && !body.querySelector('svg, img, video, canvas')) out.push(id + ': no visual');
+                if (body.scrollHeight > body.clientHeight + 2) out.push(id + ': scrolls by ' + (body.scrollHeight - body.clientHeight) + 'px');
+                if (body.innerText.length > 520) out.push(id + ': too much text (' + body.innerText.length + ')');
+                body.querySelectorAll('img').forEach(i => { if (!i.naturalWidth) out.push(id + ': image did not load ' + i.getAttribute('src')) });
+                body.querySelectorAll('video').forEach(v => { if (v.readyState < 1) out.push(id + ': video did not load') });
+                body.querySelectorAll('canvas').forEach(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+                  let n = 0; for (let i = 3; i < d.length; i += 40) if (d[i]) n++; if (n < 30) out.push(id + ': blank canvas') });
+                return out })""")
+            for b in bad:
+                check(False, f"{sid} {b}")
+        media = [f for f in (ROOT / "media").glob("*") if f.is_file()]
+        total = sum(f.stat().st_size for f in media)
+        check(media and total < 2.5e6, f"media folder is {total/1e6:.1f} MB (want something, under 2.5)")
+        page.locator('.nav-btn[data-space="allotrope"]').click(timeout=3000) if page.locator(".nav-btn[data-space]").count() else None
+        before = page.locator("#tiles").inner_text()
+        page.locator("#langBtn").click()
+        check(page.locator("#tiles").inner_text() != before, "VI toggle did not change the panes")
+        ctx.close()
 
         # 2. Each layout opens in its best-fit mode
         for layout, mode in DEFAULT_MODE.items():
@@ -132,7 +168,7 @@ def main():
         # 4. Glass really is glass: translucent, blurred surfaces
         for mode in ("dark", "light"):
             ctx, page = fresh(DESKTOP, f"?layout=herdr-glass&mode={mode}")
-            for sel in (".top-inner", "#configRow .config-inner", ".sidebar", ".tab-strip", "#pane-work", ".status-foot"):
+            for sel in (".top-inner", ".sidebar", "#pane-proc", ".status-foot"):
                 if not page.locator(sel).count():
                     check(False, f"glass {mode}: {sel} missing")
                     continue
@@ -156,6 +192,7 @@ def main():
                 for lang in ("en", "vi"):
                     ctx, page = fresh({"width": 360, "height": 780}, f"?layout={layout}&mode={mode}&lang={lang}")
                     page.locator("#reshapeBtn").click()
+                    page.wait_for_timeout(200)
                     sw = page.evaluate("document.documentElement.scrollWidth")
                     wide = page.evaluate("""[...document.querySelectorAll('button')].filter(b => {
                         const r = b.getBoundingClientRect(); return r.width && (r.right > 361 || r.left < -1) }).length""")

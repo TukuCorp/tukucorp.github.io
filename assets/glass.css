@@ -22,7 +22,6 @@
 
 /* The header, layout row and drawer float as cards too, instead of full-width bars */
 :root[data-layout="herdr-glass"] .top-chrome,
-:root[data-layout="herdr-glass"] .config-row,
 :root[data-layout="herdr-glass"] .drawer {
   background: none;
   border: 0;
@@ -31,14 +30,11 @@
   backdrop-filter: none;
 }
 :root[data-layout="herdr-glass"] .top-inner,
-:root[data-layout="herdr-glass"] .config-inner,
 :root[data-layout="herdr-glass"] .drawer-inner { max-width: 1568px; padding-left: 12px; padding-right: 12px; }
 
 :root[data-layout="herdr-glass"] .top-inner,
-:root[data-layout="herdr-glass"] .config-inner,
 :root[data-layout="herdr-glass"] .drawer-inner,
 :root[data-layout="herdr-glass"] .panel-box,
-:root[data-layout="herdr-glass"] .tab-strip,
 :root[data-layout="herdr-glass"] .status-foot,
 :root[data-layout="herdr-glass"] .pane,
 :root[data-layout="herdr-glass"] .pal {
@@ -55,19 +51,15 @@
 
 /* Rows and controls: soft white fills, selection is a brighter pane of glass */
 :root[data-layout="herdr-glass"] .btn,
-:root[data-layout="herdr-glass"] .chip,
-:root[data-layout="herdr-glass"] .fchip { background: var(--raised); border-color: var(--line); border-radius: 8px; color: var(--ink); }
-:root[data-layout="herdr-glass"] .nav-btn,
-:root[data-layout="herdr-glass"] .tab-btn { border-radius: 8px; }
-:root[data-layout="herdr-glass"] .card { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+:root[data-layout="herdr-glass"] .chip { background: var(--raised); border-color: var(--line); border-radius: 8px; color: var(--ink); }
+:root[data-layout="herdr-glass"] .nav-btn { border-radius: 8px; }
+
 :root[data-layout="herdr-glass"] .btn:hover,
 :root[data-layout="herdr-glass"] .btn[aria-expanded="true"],
 :root[data-layout="herdr-glass"] .btn[aria-pressed="true"],
 :root[data-layout="herdr-glass"] .btn-accent,
 :root[data-layout="herdr-glass"] .chip[aria-pressed="true"],
-:root[data-layout="herdr-glass"] .fchip[aria-pressed="true"],
-:root[data-layout="herdr-glass"] .nav-btn[aria-current="true"],
-:root[data-layout="herdr-glass"] .tab-btn[aria-selected="true"] {
+:root[data-layout="herdr-glass"] .nav-btn[aria-current="true"] {
   background: var(--sel-bg);
   border-color: var(--sel-line);
   color: var(--sel-ink);

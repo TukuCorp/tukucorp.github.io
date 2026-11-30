@@ -1,7 +1,6 @@
 /* Herdr-style pane tiling: a binary split tree, absolutely placed tiles and draggable borders.
    A node is {p: 'work'} or {d: 'right'|'down', r: first child's share, a: node, b: node}. */
 window.Panes = (function () {
-  var KEYS = ['work', 'agents', 'builds', 'system'];
   var MIN = { right: 180, down: 120 }; // smallest pane a drag may leave, px
   var ICONS = {
     right: '<rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M8 3v10"/>',
@@ -14,15 +13,21 @@ window.Panes = (function () {
   /* ---- tree ---- */
   function leaves(n) { return n.p ? [n.p] : leaves(n.a).concat(leaves(n.b)); }
 
-  function valid(n, seen) {
+  /* A usable saved tree: known panes only, none twice. */
+  function valid(n, keys, seen) {
     seen = seen || {};
     if (!n || typeof n !== 'object') return false;
     if (n.p !== undefined) {
-      if (KEYS.indexOf(n.p) === -1 || seen[n.p]) return false;
+      if (keys.indexOf(n.p) === -1 || seen[n.p]) return false;
       seen[n.p] = true;
       return true;
     }
-    return (n.d === 'right' || n.d === 'down') && n.r > 0 && n.r < 1 && valid(n.a, seen) && valid(n.b, seen);
+    return (n.d === 'right' || n.d === 'down') && n.r > 0 && n.r < 1 && valid(n.a, keys, seen) && valid(n.b, keys, seen);
+  }
+
+  /* ['right', share, a, b] or a pane id, as written in content.js */
+  function fromSpec(s) {
+    return typeof s === 'string' ? { p: s } : { d: s[0], r: s[1], a: fromSpec(s[2]), b: fromSpec(s[3]) };
   }
 
   function map(n, leaf) {
@@ -30,18 +35,18 @@ window.Panes = (function () {
     return { d: n.d, r: n.r, a: map(n.a, leaf), b: map(n.b, leaf) };
   }
 
-  /* Splitting opens the first section after `key` that is not on screen; null when all are. */
-  function split(tree, key, dir) {
-    var on = leaves(tree), from = KEYS.indexOf(key), added = null;
-    for (var s = 1; s < KEYS.length && !added; s++) {
-      var k = KEYS[(from + s) % KEYS.length];
+  function insert(tree, key, dir, added) {
+    return map(tree, function (p) { return p === key ? { d: dir, r: 0.5, a: { p: p }, b: { p: added } } : { p: p }; });
+  }
+
+  /* Splitting reopens the first closed pane after `key`; null when the whole space is open. */
+  function split(tree, key, dir, keys) {
+    var on = leaves(tree), from = keys.indexOf(key), added = null;
+    for (var s = 1; s < keys.length && !added; s++) {
+      var k = keys[(from + s) % keys.length];
       if (on.indexOf(k) === -1) added = k;
     }
-    if (!added) return null;
-    return {
-      added: added,
-      tree: map(tree, function (p) { return p === key ? { d: dir, r: 0.5, a: { p: p }, b: { p: added } } : { p: p }; })
-    };
+    return added ? { added: added, tree: insert(tree, key, dir, added) } : null;
   }
 
   /* The closed pane's sibling takes its space. */
@@ -55,7 +60,6 @@ window.Panes = (function () {
     return b ? { tree: { d: n.d, r: n.r, a: n.a, b: b.tree }, focus: b.focus } : null;
   }
 
-  function replace(tree, from, to) { return map(tree, function (p) { return { p: p === from ? to : p }; }); }
   function swap(tree, x, y) { return map(tree, function (p) { return { p: p === x ? y : p === y ? x : p }; }); }
 
   function describe(n, nested) {
@@ -71,11 +75,16 @@ window.Panes = (function () {
   }
 
   /* ---- geometry, as fractions of the stage ---- */
-  function geometry(tree, stacked) {
+  function geometry(tree, stacked, weight) {
     var rects = {}, borders = [];
-    if (stacked) { // narrow screens: every pane full width, top to bottom
-      var all = leaves(tree);
-      all.forEach(function (k, i) { rects[k] = { x: 0, y: i / all.length, w: 1, h: 1 / all.length }; });
+    if (stacked) { // narrow screens: every pane full width, top to bottom, short panes taking less
+      var all = leaves(tree), sum = 0, y = 0;
+      all.forEach(function (k) { sum += weight ? weight(k) : 1; });
+      all.forEach(function (k) {
+        var h = (weight ? weight(k) : 1) / sum;
+        rects[k] = { x: 0, y: y, w: 1, h: h };
+        y += h;
+      });
       return { rects: rects, borders: borders };
     }
     (function walk(n, box, id) {
@@ -156,14 +165,14 @@ window.Panes = (function () {
     return el;
   }
 
-  /* opts: {zoom: key|null, stacked: bool, label: string, onResize: fn} */
+  /* opts: {zoom: key|null, stacked: bool, weight: fn, label: string, onResize: fn} */
   function render(host, tree, opts) {
-    var g = opts.zoom ? { rects: {}, borders: [] } : geometry(tree, opts.stacked);
+    var g = opts.zoom ? { rects: {}, borders: [] } : geometry(tree, opts.stacked, opts.weight);
     if (opts.zoom) g.rects[opts.zoom] = { x: 0, y: 0, w: 1, h: 1 };
-    KEYS.forEach(function (k) {
-      var el = document.getElementById('pane-' + k);
-      el.hidden = !g.rects[k];
-      if (g.rects[k]) place(el, g.rects[k]);
+    host.querySelectorAll('.pane').forEach(function (el) {
+      var box = g.rects[el.id.slice(5)];
+      el.hidden = !box;
+      if (box) place(el, box);
     });
     var old = {};
     host.querySelectorAll('.pane-divider').forEach(function (d) { old[d.dataset.id] = d; });
@@ -192,9 +201,9 @@ window.Panes = (function () {
   }
 
   /* Adds split right, split down, zoom and close to every pane header. */
-  function mountTools(onAct) {
-    KEYS.forEach(function (k) {
-      var tools = document.createElement('span');
+  function mountTools(host, onAct) {
+    host.querySelectorAll('.pane').forEach(function (el) {
+      var k = el.id.slice(5), tools = document.createElement('span');
       tools.className = 'pane-tools';
       ['right', 'down', 'zoom', 'close'].forEach(function (act) {
         var b = document.createElement('button');
@@ -205,15 +214,15 @@ window.Panes = (function () {
         b.addEventListener('click', function () { onAct(k, act); });
         tools.appendChild(b);
       });
-      document.querySelector('#pane-' + k + ' .pane-head-r').appendChild(tools);
+      el.querySelector('.pane-head-r').appendChild(tools);
     });
   }
 
   /* titles: {right, down, zoom, unzoom, close} in the page's language */
-  function updateTools(count, zoomed, titles) {
-    document.querySelectorAll('.pane-tool').forEach(function (b) {
+  function updateTools(host, open, total, zoomed, titles) {
+    host.querySelectorAll('.pane-tool').forEach(function (b) {
       var act = b.dataset.paneAct;
-      b.disabled = act === 'right' || act === 'down' ? count >= KEYS.length : count < 2;
+      b.disabled = act === 'right' || act === 'down' ? open >= total : open < 2;
       var name = act === 'zoom' && zoomed ? 'unzoom' : act;
       if (b.dataset.icon !== name) { b.innerHTML = icon(name); b.dataset.icon = name; }
       b.title = titles[name];
@@ -222,7 +231,7 @@ window.Panes = (function () {
   }
 
   return {
-    KEYS: KEYS, leaves: leaves, valid: valid, split: split, close: close, replace: replace, swap: swap,
-    describe: describe, span: span, neighbor: neighbor, render: render, mountTools: mountTools, updateTools: updateTools
+    leaves: leaves, valid: valid, fromSpec: fromSpec, insert: insert, split: split, close: close, swap: swap,
+    span: span, neighbor: neighbor, render: render, mountTools: mountTools, updateTools: updateTools
   };
 })();
