@@ -82,9 +82,9 @@ window.ALLOTROPE = (function () {
   ]);
 
   return {
-    id: 'allotrope', name: ['Allotrope', 'Allotrope'], years: '2021–', heroes: ['ceba', 'bess', 'proc', 'banks'],
-    tree: ['down', 0.5, ['right', 0.25, 'proc', ['right', 0.334, 'bess', ['right', 0.5, 'banks', 'ceba']]],
-      ['right', 0.25, 'vn', ['right', 0.334, 'slides', ['right', 0.5, 'heat', 'haiphong']]]],
+    id: 'allotrope', name: ['Allotrope', 'Allotrope'], years: '2021–', heroes: ['ceba', 'bess', 'banks', 'proc'],
+    tree: ['right', 0.333, ['down', 0.5, 'banks', 'proc'], ['right', 0.5,
+      ['down', 0.333, 'bess', ['down', 0.5, 'heat', 'haiphong']], ['down', 0.333, 'ceba', ['down', 0.5, 'vn', 'slides']]]],
     panes: [proc, bess, banks, heat, haiphong, ceba, vn, slides]
   };
 })();

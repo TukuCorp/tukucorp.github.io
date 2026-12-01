@@ -21,7 +21,7 @@ window.SPACES = (function () {
   var soTree = ['right', 0.5, ['down', 0.5, 'so-portfolio', 'so-projects'], ['down', 0.5, 'so-delivery', 'so-clients']];
   var shireoak = {
     id: 'shireoak', name: ['Shire Oak', 'Shire Oak'], years: '2020–21', tree: soTree,
-    heroes: D.soPhotos.length ? ['so-photos', 'so-return', 'so-portfolio', 'so-delivery'] : null,
+    heroes: D.soPhotos.length ? ['so-return', 'so-photos', 'so-portfolio', 'so-delivery'] : null,
     panes: [
       chart('so-portfolio', ['Portfolio', 'Danh mục'], '30 MW', V.portfolio,
         ['Senior Project Manager, Shire Oak International Vietnam: rooftop projects from opportunity to operation.',
@@ -37,7 +37,6 @@ window.SPACES = (function () {
     ]
   };
   if (D.soPhotos.length) {
-    shireoak.tree = ['right', 0.66, soTree, 'so-photos'];
     shireoak.panes.push({ id: 'so-photos', title: ['Rooftop sites', 'Công trình mái nhà'], tag: 'photo', weight: 1.6, body: function (t) {
       var credit = D.soPhotos.some(function (p) { return p.web; }) ? '<p class="viz-cap">' +
         t('Shire Oak International rooftop projects in Vietnam, commissioned 2020. Photos and figures: ', 'Dự án mái nhà của Shire Oak International tại Việt Nam, vận hành năm 2020. Ảnh và số liệu: ') +
@@ -47,7 +46,8 @@ window.SPACES = (function () {
     /* Own photos from a 2026 visit back to one Shire Oak site (no panels in frame, so no claim about them) */
     var back = [['ret-1', 'Factory roofs from the parapet', 'Mái nhà xưởng nhìn từ lan can'], ['ret-2', 'Roofs and water treatment', 'Mái xưởng và khu xử lý nước'],
       ['ret-3', 'Roofs towards the fields', 'Mái xưởng hướng ra cánh đồng'], ['ret-4', 'Between the plant buildings', 'Giữa các dãy nhà máy']];
-    shireoak.tree = ['right', 0.66, soTree, ['down', 0.6, 'so-photos', 'so-return']];
+    shireoak.tree = ['right', 0.444, 'so-photos', ['right', 0.5,
+      ['down', 0.333, 'so-portfolio', ['down', 0.5, 'so-delivery', 'so-projects']], ['down', 0.5, 'so-clients', 'so-return']]];
     shireoak.panes.push({ id: 'so-return', title: ['Return visit', 'Thăm lại'], tag: '2026', weight: 1.1, body: function (t) {
       return window.Reel.html(t, 'so-return', t('Return visit', 'Thăm lại'), back.map(function (b) {
         return { kind: 'photo', name: b[0], cap: [b[1] + '. Return visit to a Shire Oak site, Tay Ninh, 2026.', b[2] + '. Thăm lại một công trình Shire Oak, Tây Ninh, 2026.'] };
@@ -56,8 +56,8 @@ window.SPACES = (function () {
   }
 
   var erm = {
-    id: 'erm', name: ['ERM', 'ERM'], years: '2017–20', heroes: ['erm-video', 'erm-field', 'erm-dd', 'erm-maps'],
-    tree: ['right', 0.5, ['down', 0.5, 'erm-video', 'erm-field'], ['down', 0.5, 'erm-dd', ['right', 0.5, 'erm-maps', 'erm-scope']]],
+    id: 'erm', name: ['ERM', 'ERM'], years: '2017–20', heroes: ['erm-field', 'erm-video', 'erm-dd', 'erm-maps'],
+    tree: ['right', 0.444, 'erm-video', ['right', 0.5, ['down', 0.5, 'erm-field', 'erm-dd'], ['down', 0.5, 'erm-maps', 'erm-scope']]],
     panes: [
       { id: 'erm-video', title: ['At sea', 'Trên biển'], tag: 'video', body: function (t) {
         return fig(t, '<video src="media/erm-boat.mp4" poster="media/erm-boat.jpg" muted loop playsinline autoplay preload="metadata" aria-label="' + t('Boat heading out in rough seas', 'Thuyền ra khơi khi biển động') + '"></video>',
@@ -79,9 +79,9 @@ window.SPACES = (function () {
   };
 
   var thesis = {
-    id: 'thesis', name: ['Thesis', 'Luận văn'], years: '2020', heroes: ['th-screen', 'th-topics', 'th-corpus', 'th-codes'],
-    tree: ['down', 0.5, ['right', 0.25, 'th-question', ['right', 0.334, 'th-screen', ['right', 0.5, 'th-topics', 'th-figures']]],
-      ['right', 0.25, 'th-corpus', ['right', 0.334, 'th-themes', ['right', 0.5, 'th-codes', 'th-replication']]]],
+    id: 'thesis', name: ['Master Thesis', 'Luận văn Thạc sĩ'], years: '2020', heroes: ['th-topics', 'th-screen', 'th-corpus', 'th-codes'],
+    tree: ['right', 0.294, 'th-screen', ['right', 0.333, ['down', 0.333, 'th-question', ['down', 0.5, 'th-topics', 'th-figures']],
+      ['right', 0.5, ['down', 0.5, 'th-corpus', 'th-themes'], ['down', 0.5, 'th-codes', 'th-replication']]]],
     panes: [
       chart('th-question', ['The question', 'Câu hỏi'], 'MSc', V.pipeline,
         ['Do development banks’ safeguard rules leave gaps that hold back sustainable infrastructure in Asia?',

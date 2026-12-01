@@ -13,13 +13,13 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
-DEFAULT_MODE = {"herdr-glass": "dark", "tui": "dark", "pokedex": "light",
-                "win98": "light", "codecraft": "dark"}
+DEFAULT_MODE = {"logging-glass": "dark", "tuitrix": "dark", "pokedev": "light",
+                "vim98": "light", "diffablo": "dark"}
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
 # Text that must stay readable on every layout and mode.
 TEXT = [".title-txt", "#configRow .chip[aria-pressed=false]", "#configRow .chip[aria-pressed=true]",
         ".nav-btn[aria-current=false] span", ".nav-btn[aria-current=true] span", ".side-sec-h", ".sub-btn[aria-current=false]",
-        ".title-name", "#pane-proc .pane-title", "#pane-proc .viz-cap", "#pane-proc .pane-tag",
+        ".title-name", ".title-role", "#pane-proc .pane-title", "#pane-proc .viz-cap", "#pane-proc .pane-tag",
         "#pane-bess .viz-cap", "#reshapeBtn", "#stageStatus", ".status-foot > span", ".status-foot a"]
 MIN_CONTRAST = 4.3  # AA is 4.5; small allowance for sampling over gradients
 
@@ -54,7 +54,7 @@ def contrast_of(page, selector):
     el = page.locator(selector).first
     if el.count() == 0 or not el.is_visible():
         return None
-    el.scroll_into_view_if_needed()
+    el.evaluate("e => e.scrollIntoView({block: 'center'})")  # clear of any fixed bottom bar
     color, alpha = rgba(el.evaluate("e => getComputedStyle(e).color"))
     box = el.bounding_box()
     hide = page.add_style_tag(content="*,*::before,*::after{color:transparent!important;text-shadow:none!important;"
@@ -111,7 +111,7 @@ def main():
         # 1b. Four career spaces; panes are mostly visual, load their media and fit without scrolling
         ctx, page = fresh(DESKTOP)
         names = page.locator(".nav-btn[data-space]").all_inner_texts()
-        check([n.split()[1] for n in names] == ["Allotrope", "Shire", "ERM", "Thesis"], f"spaces: {names}")
+        check([n.split()[1] for n in names] == ["Allotrope", "Shire", "ERM", "Master"], f"spaces: {names}")
         for sid in ("allotrope", "shireoak", "erm", "thesis"):
             if not page.locator(f'.nav-btn[data-space="{sid}"]').count():
                 check(False, f"space {sid} missing")
@@ -148,7 +148,7 @@ def main():
         chips = page.locator("#configRow [data-set-layout]").evaluate_all("els => els.map(e => e.dataset.setLayout)")
         options = page.locator("#layoutSelect option").evaluate_all("els => els.map(e => e.value)")
         check(chips == list(DEFAULT_MODE) and options == list(DEFAULT_MODE), f"layout controls: {chips} / {options}")
-        check(attr(page, "data-layout") == "herdr-glass", f"an old omarchy link opens {attr(page, 'data-layout')}")
+        check(attr(page, "data-layout") == "logging-glass", f"an old omarchy link opens {attr(page, 'data-layout')}")
         ctx.close()
 
         # 2. Each layout opens in its best-fit mode
@@ -163,12 +163,12 @@ def main():
             click = lambda s: page.locator(f"#configRow {s}").click()
             click('[data-set-mode="light"]')
             check(attr(page, "data-mode") == "light", "glass: light toggle did nothing")
-            click('[data-set-layout="win98"]')
+            click('[data-set-layout="vim98"]')
             check(attr(page, "data-mode") == "light", "win98 should open light")
             click('[data-set-mode="dark"]')
-            click('[data-set-layout="tui"]')
+            click('[data-set-layout="tuitrix"]')
             check(attr(page, "data-mode") == "dark", "tui should open dark")
-            click('[data-set-layout="herdr-glass"]')
+            click('[data-set-layout="logging-glass"]')
             check(attr(page, "data-mode") == "light", "glass did not remember light")
             page.reload()
             check(attr(page, "data-mode") == "light", "mode lost on reload")
@@ -178,7 +178,7 @@ def main():
 
         # 4. Glass really is glass: translucent, blurred surfaces
         for mode in ("dark", "light"):
-            ctx, page = fresh(DESKTOP, f"?layout=herdr-glass&mode={mode}")
+            ctx, page = fresh(DESKTOP, f"?layout=logging-glass&mode={mode}")
             for sel in (".top-inner", ".sidebar", "#pane-proc", ".status-foot"):
                 if not page.locator(sel).count():
                     check(False, f"glass {mode}: {sel} missing")

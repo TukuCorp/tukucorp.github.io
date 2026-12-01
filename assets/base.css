@@ -1,9 +1,9 @@
 /* Layout geometry tokens */
 :root { --radius: 8px; --bw: 1px; --blur: none; }
-:root[data-layout="tui"] { --radius: 0px; --bw: 1px; --blur: none; --f-sans: "JetBrains Mono", ui-monospace, monospace; }
-:root[data-layout="pokedex"] { --radius: 8px; --bw: 2px; --blur: none; }
-:root[data-layout="win98"] { --radius: 0px; --bw: 2px; --blur: none; }
-:root[data-layout="codecraft"] { --radius: 0px; --bw: 2px; --blur: none; --f-sans: "Alegreya", Georgia, serif; --f-display: "Cinzel", "Alegreya", Georgia, serif; }
+:root[data-layout="tuitrix"] { --radius: 0px; --bw: 1px; --blur: none; --f-sans: "JetBrains Mono", ui-monospace, monospace; }
+:root[data-layout="pokedev"] { --radius: 8px; --bw: 2px; --blur: none; }
+:root[data-layout="vim98"] { --radius: 0px; --bw: 2px; --blur: none; }
+:root[data-layout="diffablo"] { --radius: 0px; --bw: 2px; --blur: none; --f-sans: "Alegreya", Georgia, serif; --f-display: "Cinzel", "Alegreya", Georgia, serif; }
 
 *,
 *::before,
@@ -46,6 +46,8 @@ code { font-family: var(--f-mono); font-size: 0.88em; }
 
 .title-name { margin: 0; flex: none; font: inherit; font-weight: 700; white-space: nowrap; }
 .title-name::before { content: "·"; margin-right: 6px; opacity: 0.6; }
+.brand { display: grid; justify-items: start; min-width: 0; }
+.title-role { margin-left: 14px; color: inherit; line-height: 1.35; } /* lined up with the text after the dot */
 
 .chip {
   font-family: var(--f-mono); font-size: 0.7rem; background: var(--stage); color: var(--ink);
@@ -108,7 +110,7 @@ code { font-family: var(--f-mono); font-size: 0.88em; }
 
 /* ---------------- the one bar: title, layouts, dark/light, actions ---------------- */
 .top-inner { padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
-.dots { flex: 0 1 auto; }
+.brand { flex: 0 1 auto; }
 .config { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .layout-chips { display: flex; gap: 4px; }
 .mode-seg { display: flex; gap: 4px; }
@@ -121,7 +123,9 @@ code { font-family: var(--f-mono); font-size: 0.88em; }
 @media (max-width: 1179px) { .layout-chips { display: none; } #layoutSelect { display: block; } }
 @media (max-width: 919px) { #spaceSelect { display: block; } }
 @media (max-width: 640px) {
-  .dots { flex: 1 1 0; }
+  .brand { flex: 1 1 0; }
+  .top-inner { padding-top: 6px; padding-bottom: 6px; }
+  .title-role { margin-left: 0; font-size: 0.66rem; line-height: 1.25; }
   .config { order: 3; flex-basis: 100%; gap: 6px; }
   .pick { flex: 1 1 0; }
   .mode-seg .chip { min-width: 40px; }

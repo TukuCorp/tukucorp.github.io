@@ -16,6 +16,14 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
 PHONE, DESKTOP, LAPTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}, {"width": 1280, "height": 800}
 SPACES = ["allotrope", "shireoak", "erm", "thesis"]
 STORE = "tukucorp-site-v1"
+LINKEDIN = "https://www.linkedin.com/in/tung-ho/"
+# Each space's opening tiling on a wide screen: columns left to right, panes top to bottom
+OPENING = {
+    "allotrope": [["banks", "proc"], ["bess", "heat", "haiphong"], ["ceba", "vn", "slides"]],
+    "shireoak": [["so-photos"], ["so-portfolio", "so-delivery", "so-projects"], ["so-clients", "so-return"]],
+    "erm": [["erm-video"], ["erm-field", "erm-dd"], ["erm-maps", "erm-scope"]],
+    "thesis": [["th-screen"], ["th-question", "th-topics", "th-figures"], ["th-corpus", "th-themes"], ["th-codes", "th-replication"]],
+}
 
 failures = []
 
@@ -94,6 +102,38 @@ def header(page, label):
         check(0 <= b["x"] - (a["x"] + a["width"]) <= 24 and abs(a["y"] - b["y"]) < 8, f"{label} {lang}: name is not next to tukucorp")
         cut = page.evaluate("[...document.querySelectorAll('.title-txt, .title-name')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.className)")
         check(not cut, f"{label} {lang}: cut off in the top bar: {cut}")
+        page.locator("#langBtn").click()
+
+
+def role(page, label):
+    for lang, title in (("en", "Country Director, Allotrope Vietnam"), ("vi", "Giám đốc Quốc gia, Allotrope Việt Nam")):
+        link = page.locator(".top-chrome a.title-role")
+        if not link.count() or not link.is_visible():
+            check(False, f"{label}: no role link in the top bar")
+            return
+        check(link.inner_text().strip().lower() == title.lower(), f"{label} {lang}: role is {link.inner_text()!r}")
+        check(link.get_attribute("href") == LINKEDIN, f"{label}: role links to {link.get_attribute('href')}")
+        check(link.get_attribute("target") == "_blank", f"{label}: role link should open a new tab")
+        cut = link.evaluate("e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth")
+        check(not cut, f"{label} {lang}: role is cut off")
+        tall = page.locator(".top-chrome").bounding_box()["height"]
+        check(tall <= (66 if page.viewport_size["width"] >= 920 else 112), f"{label} {lang}: header is {tall:.0f}px tall")
+        page.locator("#langBtn").click()
+
+
+def columns(page):
+    boxes = rects(page)
+    return [sorted((k for k, b in boxes.items() if abs(b[0] - x) <= 2), key=lambda k: boxes[k][1])
+            for x in sorted({b[0] for b in boxes.values()})]
+
+
+def opening(page):
+    for sid, want in OPENING.items():
+        visit(page, sid)
+        check(columns(page) == want, f"opening {sid}: columns are {columns(page)}")
+    for lang, name in (("en", "Master Thesis"), ("vi", "Luận văn Thạc sĩ")):
+        text = page.locator('.nav-btn[data-space="thesis"]').inner_text()
+        check(name.lower() in text.lower(), f"opening {lang}: thesis space is named {text!r}")
         page.locator("#langBtn").click()
 
 
@@ -219,14 +259,40 @@ def main():
 
         for label, vp in (("desktop", DESKTOP), ("phone", PHONE), ("narrow phone", {"width": 360, "height": 780})):
             run(f"header {label}", vp, lambda pg, label=label: header(pg, label))
-            for layout in ("tui", "pokedex", "win98", "codecraft"):
+            for layout in ("tuitrix", "pokedev", "vim98", "diffablo"):
                 run(f"header {label} {layout}", vp, lambda pg, n=f"{label} {layout}": header(pg, n), f"?layout={layout}")
+        for label, vp in (("desktop", DESKTOP), ("laptop", LAPTOP), ("small laptop", {"width": 1024, "height": 768}),
+                          ("phone", PHONE), ("narrow phone", {"width": 360, "height": 780})):
+            for layout in ("logging-glass", "tuitrix", "pokedev", "vim98", "diffablo"):
+                run(f"role {label} {layout}", vp, lambda pg, n=f"{label} {layout}": role(pg, n), f"?layout={layout}")
+        run("opening", DESKTOP, opening)
+        # A tiling saved under an earlier default must give way to the new one
+        earlier = {"spaces": {"allotrope": {"tree": {"p": "proc"}, "focus": "proc", "zoom": False, "arr": 0, "bag": [],
+                                            "known": "proc,bess,banks,heat,haiphong,ceba,vn,slides"}}}
+        run("earlier default", DESKTOP,
+            lambda pg: check(columns(pg) == OPENING["allotrope"], f"earlier saved tiling still shown: {columns(pg)}"),
+            init=f"localStorage.setItem('{STORE}', JSON.stringify({json.dumps(earlier)}))")
+
+        # A layout's earlier name keeps working in old links and in saved choices, with its remembered dark or light
+        def renamed(page, want, mode=None):
+            got = page.evaluate("[document.documentElement.dataset.layout, document.documentElement.dataset.mode]")
+            check(got[0] == want, f"an earlier name of {want} opens {got[0]}")
+            check(mode is None or got[1] == mode, f"{want}: the remembered mode is lost, got {got[1]}")
+
+        # spelt in two halves so that renaming sweeps leave the earlier names alone
+        for old, new, flipped in (("herdr-" + "glass", "logging-glass", "light"), ("t" + "ui", "tuitrix", "light"),
+                                  ("poke" + "dex", "pokedev", "dark"), ("win" + "98", "vim98", "dark"),
+                                  ("code" + "craft", "diffablo", "light")):
+            run(f"old link {old}", DESKTOP, lambda pg, n=new: renamed(pg, n), f"?layout={old}")
+            kept = json.dumps({"layout": old, "modes": {old: flipped}})
+            run(f"old choice {old}", DESKTOP, lambda pg, n=new, m=flipped: renamed(pg, n, m),
+                init=f"localStorage.setItem('{STORE}', JSON.stringify({kept}))")
         run("removed", DESKTOP, lambda pg: removed(pg, "desktop"))
-        run("removed codecraft", DESKTOP, lambda pg: removed(pg, "codecraft"), "?layout=codecraft")
+        run("removed diffablo", DESKTOP, lambda pg: removed(pg, "diffablo"), "?layout=diffablo")
 
         found = {}
-        for label, vp, query in (("desktop", DESKTOP, ""), ("laptop", LAPTOP, ""), ("win98", DESKTOP, "?layout=win98"),
-                                 ("codecraft", LAPTOP, "?layout=codecraft"), ("pokedex", DESKTOP, "?layout=pokedex")):
+        for label, vp, query in (("desktop", DESKTOP, ""), ("laptop", LAPTOP, ""), ("vim98", DESKTOP, "?layout=vim98"),
+                                 ("diffablo", LAPTOP, "?layout=diffablo"), ("pokedev", DESKTOP, "?layout=pokedev")):
             run(f"reshape {label}", vp, lambda pg, n=label: reshape(pg, n, found), query)
 
         def remembered(page):
@@ -259,9 +325,9 @@ def main():
             page.wait_for_timeout(300)
             check(sig(page) != before, f"{sel} should reshape")
 
-        run("win98 start", DESKTOP, lambda pg: art_buttons(pg, "#w98StartBtn"), "?layout=win98")
-        run("pokedex B", DESKTOP, lambda pg: art_buttons(pg, '[data-dex-act="reshape"]'), "?layout=pokedex")
-        run("codecraft slot", DESKTOP, lambda pg: art_buttons(pg, '[data-cc-act="reshape"]'), "?layout=codecraft")
+        run("win98 start", DESKTOP, lambda pg: art_buttons(pg, "#w98StartBtn"), "?layout=vim98")
+        run("pokedex B", DESKTOP, lambda pg: art_buttons(pg, '[data-dex-act="reshape"]'), "?layout=pokedev")
+        run("diffablo slot", DESKTOP, lambda pg: art_buttons(pg, '[data-cc-act="reshape"]'), "?layout=diffablo")
         browser.close()
 
     for f in dict.fromkeys(failures):

@@ -33,8 +33,8 @@
 
 .v-hollow { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 
-:root[data-layout="win98"] .reel-item, :root[data-layout="win98"] .reel-btn { border-radius: 0; }
-:root[data-layout="win98"] .reel-btn {
+:root[data-layout="vim98"] .reel-item, :root[data-layout="vim98"] .reel-btn { border-radius: 0; }
+:root[data-layout="vim98"] .reel-btn {
   background: var(--w-face); color: var(--w-text); border: 0;
   box-shadow: inset -1px -1px 0 var(--w-lo), inset 1px 1px 0 var(--w-hi);
 }

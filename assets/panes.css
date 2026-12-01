@@ -3,7 +3,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .top-inner,
 .shell-wrap { width: 100%; max-width: 1600px; }
 .shell-wrap { flex: 1 0 auto; display: flex; flex-direction: column; }
-:root[data-layout="pokedex"] .art-pokedex-top { width: 100%; max-width: 1600px; } /* auto margins would shrink-wrap it */
+:root[data-layout="pokedev"] .art-pokedex-top { width: 100%; max-width: 1600px; } /* auto margins would shrink-wrap it */
 .work-col { flex: 1 0 auto; display: flex; flex-direction: column; }
 @media (min-width: 920px) {
   .shell-wrap { flex-direction: row; align-items: stretch; }
@@ -61,21 +61,21 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .pane-divider.dragging::after { opacity: 0.9; }
 
 /* ---------------- per layout ---------------- */
-:root[data-layout="herdr-glass"] .stage-grid { --gap: 10px; }
-:root[data-layout="tui"] .stage-grid { --gap: 3px; }
-:root[data-layout="win98"] .stage-grid { --gap: 4px; }
-:root[data-layout="pokedex"] .stage-grid { --gap: 6px; --stage-pad: 8px; }
-:root[data-layout="codecraft"] .pane-tools { color: var(--cc-gold); }
-:root[data-layout="codecraft"] .pane-head { padding-right: 14px; }
+:root[data-layout="logging-glass"] .stage-grid { --gap: 10px; }
+:root[data-layout="tuitrix"] .stage-grid { --gap: 3px; }
+:root[data-layout="vim98"] .stage-grid { --gap: 4px; }
+:root[data-layout="pokedev"] .stage-grid { --gap: 6px; --stage-pad: 8px; }
+:root[data-layout="diffablo"] .pane-tools { color: var(--cc-gold); }
+:root[data-layout="diffablo"] .pane-head { padding-right: 14px; }
 
-/* win98: bevelled title-bar buttons, and a grey title bar on panes without focus */
-:root[data-layout="win98"] .pane-tool {
+/* vim98: bevelled title-bar buttons, and a grey title bar on panes without focus */
+:root[data-layout="vim98"] .pane-tool {
   width: 20px; height: 18px; border-radius: 0; background: var(--w-face); color: var(--w-text);
   box-shadow: inset -1px -1px 0 var(--w-lo), inset 1px 1px 0 var(--w-hi);
 }
-:root[data-layout="win98"] .pane-tool svg { width: 13px; height: 13px; }
-:root[data-layout="win98"] .tiles[data-multi="true"] .pane:not(.focused) .pane-head { background: linear-gradient(90deg, #4f4f4f 0%, #6f6f6f 100%); }
+:root[data-layout="vim98"] .pane-tool svg { width: 13px; height: 13px; }
+:root[data-layout="vim98"] .tiles[data-multi="true"] .pane:not(.focused) .pane-head { background: linear-gradient(90deg, #4f4f4f 0%, #6f6f6f 100%); }
 @media (pointer: coarse) {
-  :root[data-layout="win98"] .pane-tool { width: 28px; height: 26px; }
+  :root[data-layout="vim98"] .pane-tool { width: 28px; height: 26px; }
 }
 .sidebar { min-height: 0; }

@@ -2,21 +2,23 @@
 (function () {
   var STORE = 'tukucorp-site-v1';
   var SPACES = window.SPACES;
-  var LAYOUTS = ['herdr-glass', 'tui', 'pokedex', 'win98', 'codecraft'];
-  var LAYOUT_THEME = { 'herdr-glass': 'herdr-glass', tui: 'matrix', pokedex: 'pokedex', win98: 'win98', codecraft: 'codecraft' };
+  var LAYOUTS = ['logging-glass', 'tuitrix', 'pokedev', 'vim98', 'diffablo'];
+  var LAYOUT_THEME = { 'logging-glass': 'logging-glass', tuitrix: 'matrix', pokedev: 'pokedev', vim98: 'vim98', diffablo: 'diffablo' };
   /* The mode each layout's design suits best; a viewer's flip is remembered per layout */
-  var LAYOUT_MODE = { 'herdr-glass': 'dark', tui: 'dark', pokedex: 'light', win98: 'light', codecraft: 'dark' };
-  var DEFAULTS = { layout: 'herdr-glass', modes: {}, lang: 'en', space: SPACES[0].id, spaces: {} };
+  var LAYOUT_MODE = { 'logging-glass': 'dark', tuitrix: 'dark', pokedev: 'light', vim98: 'light', diffablo: 'dark' };
+  /* Earlier layout names, so that old links and saved choices keep working */
+  var RENAMED = { 'herdr-glass': 'logging-glass', tui: 'tuitrix', pokedex: 'pokedev', win98: 'vim98', codecraft: 'diffablo' };
+  var DEFAULTS = { layout: 'logging-glass', modes: {}, lang: 'en', space: SPACES[0].id, spaces: {} };
 
   var I18N = {
     en: {
-      name: 'Tung Ho', btnReshape: 'Reshape', mDark: 'Dark', mLight: 'Light', sideSpaces: 'Spaces',
+      name: 'Tung Ho', role: 'Country Director, Allotrope Vietnam', btnReshape: 'Reshape', mDark: 'Dark', mLight: 'Light', sideSpaces: 'Spaces',
       tRight: 'Split right (Ctrl Shift O)', tDown: 'Split down (Ctrl Shift E)', tZoom: 'Zoom (Ctrl Shift Z)', tUnzoom: 'Unzoom (Ctrl Shift Z)',
       tClose: 'Close pane (Ctrl Shift X)', tResize: 'Resize panes', footLoc: 'Tung Ho · Ho Chi Minh City', ccHudMeta: '4 spaces · 2017 → now',
       panes: 'panes'
     },
     vi: {
-      name: 'Hồ Anh Tùng', btnReshape: 'Đổi khung', mDark: 'Tối', mLight: 'Sáng', sideSpaces: 'Không gian',
+      name: 'Hồ Anh Tùng', role: 'Giám đốc Quốc gia, Allotrope Việt Nam', btnReshape: 'Đổi khung', mDark: 'Tối', mLight: 'Sáng', sideSpaces: 'Không gian',
       tRight: 'Chia sang phải (Ctrl Shift O)', tDown: 'Chia xuống dưới (Ctrl Shift E)', tZoom: 'Phóng to (Ctrl Shift Z)', tUnzoom: 'Thu lại (Ctrl Shift Z)',
       tClose: 'Đóng khung (Ctrl Shift X)', tResize: 'Chỉnh cỡ khung', footLoc: 'Hồ Anh Tùng · TP. Hồ Chí Minh', ccHudMeta: '4 không gian · 2017 → nay',
       panes: 'khung'
@@ -33,9 +35,11 @@
       var saved = JSON.parse(localStorage.getItem(STORE));
       if (saved) Object.keys(s).forEach(function (k) { if (saved[k] !== undefined) s[k] = saved[k]; });
     } catch (e) {}
+    s.layout = RENAMED[s.layout] || s.layout;
     if (LAYOUTS.indexOf(s.layout) === -1) s.layout = DEFAULTS.layout;
     if (!s.modes || typeof s.modes !== 'object') s.modes = {};
     if (!s.spaces || typeof s.spaces !== 'object') s.spaces = {};
+    Object.keys(RENAMED).forEach(function (old) { if (s.modes[old]) s.modes[RENAMED[old]] = s.modes[RENAMED[old]] || s.modes[old]; });
     s.space = DEFAULTS.space; // every visit opens on the first space, tiled
     Object.keys(s.spaces).forEach(function (id) { if (s.spaces[id]) s.spaces[id].zoom = false; });
 
@@ -43,6 +47,7 @@
     var lang = q.get('lang'), layout = (q.get('layout') || '').split(':');
     if (layout[1] === 'vi' || layout[1] === 'en') lang = layout[1];
     if (lang === 'vi' || lang === 'en') s.lang = lang;
+    layout[0] = RENAMED[layout[0]] || layout[0];
     if (LAYOUTS.indexOf(layout[0]) !== -1) s.layout = layout[0];
     if (q.get('mode') === 'dark' || q.get('mode') === 'light') s.modes[s.layout] = q.get('mode');
     if (spaceById(q.get('space'))) s.space = q.get('space');
@@ -63,8 +68,8 @@
   /* The current space's saved tiling, or its opening one when nothing usable is saved.
      `arr` is which of the space's arrangements is in use, `bag` the ones Reshape has still to show. */
   function view() {
-    var sp = space(), v = state.spaces[sp.id], known = ids(sp).join();
-    /* a tiling saved before the space gained or lost panes would hide the new ones, so it starts over */
+    var sp = space(), v = state.spaces[sp.id], known = ids(sp).join() + JSON.stringify(sp.tree);
+    /* a tiling saved before the space changed its panes or its opening tiling starts over */
     if (!v || v.known !== known || !Panes.valid(v.tree, ids(sp))) {
       v = state.spaces[sp.id] = { tree: Panes.fromSpec(sp.tree), focus: null, zoom: false, known: known, arr: 0, bag: [] };
     }

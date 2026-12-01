@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-layout="herdr-glass" data-theme="herdr-glass" data-mode="dark">
+<html lang="en" data-layout="logging-glass" data-theme="logging-glass" data-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,24 +23,27 @@
 <body>
   <header class="top-chrome">
     <div class="top-inner">
-      <div class="dots">
-        <span class="dot" aria-hidden="true"></span>
-        <span class="title-txt"><span class="title-app">herdr-app :: </span>tukucorp</span>
-        <h1 class="title-name" data-i18n="name">Tung Ho</h1>
+      <div class="brand">
+        <div class="dots">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="title-txt"><span class="title-app">herdr-app :: </span>tukucorp</span>
+          <h1 class="title-name" data-i18n="name">Tung Ho</h1>
+        </div>
+        <a class="title-role" href="https://www.linkedin.com/in/tung-ho/" target="_blank" rel="noopener me" data-i18n="role">Country Director, Allotrope Vietnam</a>
       </div>
       <div class="config" id="configRow">
         <select class="pick" id="spaceSelect" aria-label="Space"></select>
         <select class="pick" id="layoutSelect" aria-label="Layout">
-          <option value="herdr-glass">herdr-glass</option>
-          <option value="tui">tui</option>
-          <option value="pokedex">pokedex</option>          <option value="win98">win98</option>
-          <option value="codecraft">codecraft</option>
+          <option value="logging-glass">logging-glass</option>
+          <option value="tuitrix">tuitrix</option>
+          <option value="pokedev">pokedev</option>          <option value="vim98">vim98</option>
+          <option value="diffablo">diffablo</option>
         </select>
         <div class="layout-chips" role="group" aria-label="Layout">
-          <button class="chip" type="button" data-set-layout="herdr-glass">herdr-glass</button>
-          <button class="chip" type="button" data-set-layout="tui">tui</button>
-          <button class="chip" type="button" data-set-layout="pokedex">pokedex</button>          <button class="chip" type="button" data-set-layout="win98">win98</button>
-          <button class="chip" type="button" data-set-layout="codecraft">codecraft</button>
+          <button class="chip" type="button" data-set-layout="logging-glass">logging-glass</button>
+          <button class="chip" type="button" data-set-layout="tuitrix">tuitrix</button>
+          <button class="chip" type="button" data-set-layout="pokedev">pokedev</button>          <button class="chip" type="button" data-set-layout="vim98">vim98</button>
+          <button class="chip" type="button" data-set-layout="diffablo">diffablo</button>
         </div>
         <div class="mode-seg" role="group" aria-label="Dark or light">
           <button class="chip" type="button" data-set-mode="dark" aria-label="Dark">☾ <span data-i18n="mDark">Dark</span></button>
@@ -92,7 +95,7 @@
         </button>
         <button class="w98-ico" type="button" data-space="thesis">
           <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><rect x="6" y="3" width="16" height="22" fill="#fff" stroke="#111" stroke-width="1.8"/><line x1="9" y1="9" x2="19" y2="9" stroke="#000080" stroke-width="2"/><line x1="9" y1="14" x2="19" y2="14" stroke="#808080" stroke-width="2"/><line x1="9" y1="19" x2="15" y2="19" stroke="#808080" stroke-width="2"/></svg>
-          <span>Thesis</span>
+          <span>Master Thesis</span>
         </button>
       </div>
 
@@ -152,7 +155,7 @@
     <div class="w98-tray" id="w98Clock">09:00</div>
   </div>
 
-  <!-- Layout-only art: Codecraft gothic action-RPG bottom HUD (life orb, belt, mana orb) -->
+  <!-- Layout-only art: Diffablo gothic action-RPG bottom HUD (life orb, belt, mana orb) -->
   <div class="art-only art-cc-hud" aria-label="Action belt">
     <div class="cc-hud-inner">
       <div class="cc-orb cc-orb-life" aria-hidden="true">
@@ -199,7 +202,7 @@
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 17l6-6m2-2l4-4 4 4-4 4m-6 2l-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
             <span class="cc-lbl">ERM</span>
           </button>
-          <button class="cc-slot" type="button" data-space="thesis" title="4 · Thesis" aria-label="Slot 4 Thesis">
+          <button class="cc-slot" type="button" data-space="thesis" title="4 · Master Thesis" aria-label="Slot 4 Master Thesis">
             <span class="cc-key">4</span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="8" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.9"/><line x1="8" y1="14" x2="14" y2="14" stroke="currentColor" stroke-width="1.9"/></svg>
             <span class="cc-lbl">Thesis</span>

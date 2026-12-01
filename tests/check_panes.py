@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
-LAYOUTS = ["herdr-glass", "tui", "pokedex", "win98", "codecraft"]
+LAYOUTS = ["logging-glass", "tuitrix", "pokedev", "vim98", "diffablo"]
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
 SPACES = {
     "allotrope": ["proc", "bess", "banks", "heat", "haiphong", "ceba", "vn", "slides"],
@@ -101,9 +101,9 @@ def pane_flow(page):
 
     div = page.locator('.pane-divider[aria-orientation="horizontal"]').first
     div.focus()
-    h = panes(page)["proc"][3]
+    h = panes(page)["banks"][3]
     page.keyboard.press("ArrowDown")
-    check(panes(page)["proc"][3] > h + 3, "arrow key does not move a focused border")
+    check(panes(page)["banks"][3] > h + 3, "arrow key does not move a focused border")
 
     space(page, "erm")
     tool(page, "erm-maps", "close")
