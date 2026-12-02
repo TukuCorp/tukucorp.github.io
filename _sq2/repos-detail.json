@@ -1,0 +1,1047 @@
+{
+  "meta": {
+    "generated_at": "2026-12-02T10:38:34Z",
+    "brief": "_sq2/sq2-brief-repos.md",
+    "method": "GitHub REST API: repo, readme, git/trees/HEAD?recursive=1, languages, commits?per_page=10; commit total from the Link rel=last page. Key files fetched through the contents API.",
+    "date_context": "2026-12-02 Asia/Bangkok",
+    "site_reference": "Allotrope panes use 340–360 px inline SVGs plus one-line captions (assets/visuals.js, assets/allotrope.js).",
+    "previews": "_sq2/previews.html and _sq2/shots/previews/desktop.png",
+    "no_site_edits": true
+  },
+  "repos": [
+    {
+      "name": "tstack",
+      "full_name": "TukuCorp/tstack",
+      "url": "https://github.com/TukuCorp/tstack",
+      "homepage": null,
+      "description": "My agent setup: skills, agents, hooks and sanitized configs for Claude Code, Codex, Opencode, Hermes and omp",
+      "description_status": "VERIFIED exact GitHub description; it says 'omp' where the README and folders say 'agy'. Treat 'omp' as a typo and use 'agy' in the pane.",
+      "default_branch": "main",
+      "created_at": "2026-10-04T07:38:28Z",
+      "pushed_at": "2026-12-01T22:24:32Z",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "license": null,
+      "primary_language": "Python",
+      "languages": {
+        "Python": {
+          "bytes": 1916135,
+          "pct": 83.87
+        },
+        "HTML": {
+          "bytes": 277560,
+          "pct": 12.15
+        },
+        "TypeScript": {
+          "bytes": 29480,
+          "pct": 1.29
+        },
+        "PowerShell": {
+          "bytes": 26591,
+          "pct": 1.16
+        },
+        "GLSL": {
+          "bytes": 21912,
+          "pct": 0.96
+        },
+        "JavaScript": {
+          "bytes": 10146,
+          "pct": 0.44
+        },
+        "Shell": {
+          "bytes": 1389,
+          "pct": 0.06
+        },
+        "AutoHotkey": {
+          "bytes": 1369,
+          "pct": 0.06
+        },
+        "Batchfile": {
+          "bytes": 178,
+          "pct": 0.01
+        }
+      },
+      "tree": {
+        "entries": 1365,
+        "blobs": 935,
+        "truncated": false,
+        "markdown_files": 535,
+        "python_files": 228,
+        "top_dirs": {
+          "opencode": 273,
+          "hermes": 261,
+          "codex": 254,
+          "claude": 243,
+          "agy": 230,
+          "transcripts-YTP-Agents": 25,
+          "(root file)": 23,
+          "herdr": 20,
+          "noctty": 10,
+          "tests": 9,
+          "machine": 7,
+          ".verify": 6,
+          "research": 2,
+          "ahk": 1,
+          "shared": 1
+        },
+        "extensions": {
+          "md": 535,
+          "py": 228,
+          "txt": 38,
+          "json": 25,
+          "yaml": 19,
+          "html": 16,
+          "srt": 11,
+          "ps1": 8,
+          "toml": 7,
+          "ts": 5,
+          "yml": 5,
+          "pptx": 5,
+          "xlsx": 5,
+          "docx": 5,
+          "csv": 5,
+          "glsl": 3,
+          "woff2": 2,
+          "js": 2
+        }
+      },
+      "commits": {
+        "total": 112,
+        "recent": [
+          {
+            "sha": "831cf36f0f",
+            "date": "2026-12-01T22:24:29Z",
+            "first_line": "coop: depth, build and labor modes for quota-aware runs; necro names coop"
+          },
+          {
+            "sha": "376626f350",
+            "date": "2026-12-01T21:25:58Z",
+            "first_line": "necro: --goal/--plain prompt modes and --horde sharded mode in all 5 harnesses"
+          },
+          {
+            "sha": "ccc7d0958c",
+            "date": "2026-12-01T03:16:18Z",
+            "first_line": "tighten Simplicity First rule (scarce-budget philosophy) across all harnesses"
+          },
+          {
+            "sha": "aa7bc1eac9",
+            "date": "2026-11-30T09:00:52Z",
+            "first_line": "sync 2026-11-30: herdr mod-color rule in AGENTS.local.md, agy auto-update env in profile, necro skill"
+          },
+          {
+            "sha": "fdcc469bea",
+            "date": "2026-11-30T02:55:51Z",
+            "first_line": "sync 2026-11-30"
+          },
+          {
+            "sha": "6d75783e9f",
+            "date": "2026-11-30T02:45:57Z",
+            "first_line": "sync 2026-11-30"
+          },
+          {
+            "sha": "885b63fd6b",
+            "date": "2026-11-30T02:41:32Z",
+            "first_line": "sync 2026-11-30"
+          },
+          {
+            "sha": "b91112a517",
+            "date": "2026-11-29T22:17:57Z",
+            "first_line": "auto backup 2026-11-30_05:17"
+          },
+          {
+            "sha": "fe93f29597",
+            "date": "2026-11-29T02:45:44Z",
+            "first_line": "sync 2026-11-29"
+          },
+          {
+            "sha": "cb5c44afb9",
+            "date": "2026-11-28T11:14:43Z",
+            "first_line": "Merge pull request #1 from TukuCorp/hermes-gateway-watchdog"
+          }
+        ]
+      },
+      "readme": {
+        "present": true,
+        "path": "README.md",
+        "size_bytes": 6773,
+        "url": "https://github.com/TukuCorp/tstack/blob/main/README.md",
+        "summary": "A mirror of one Windows machine's coding-agent setup. sync.py rebuilds five harness folders plus shared, Herdr, noctty and machine folders from live files, sanitizes configs, applies a private redaction map and secret-scans the result; restore.py reverses it onto a new machine and bootstrap.ps1 installs the toolchain."
+      },
+      "functionality": [
+        "Mirrors Claude Code, Codex, Opencode, Hermes and agy (Antigravity CLI) configurations into one public repo.",
+        "Also mirrors shared AGENTS.md, noctty terminal config, AutoHotkey Herdr toggle, Herdr app settings/watchdog and global CLI package lists.",
+        "Each harness is self-contained since 2026-11-24; the shared ~/.agents/skills pool is retired.",
+        "Restores the mirror to a new Windows machine; bootstrap.ps1 installs Git, Node, Python, uv, Bun, noctty, AutoHotkey, fonts, Helium and the agent CLIs.",
+        "A Windows scheduled task named tstack-sync runs Sundays at 09:00 via run-sync.cmd."
+      ],
+      "architecture": [
+        "SOURCES maps live paths to repo folders; build() wipes and rebuilds each tool folder.",
+        "sanitize_json / sanitize_text_config strip secret-looking keys and env/header blocks to <REDACTED>.",
+        "redact() applies a private, gitignored mapping; mask_home() replaces the Windows username with <USER>.",
+        "scan_repo() runs SECRET_RE over every mirrored file; --push aborts if any hit remains.",
+        "restore.py is the reverse mapping and backs up changed live files as *.bak-tstack-<timestamp>."
+      ],
+      "verified_facts": [
+        {
+          "label": "VERIFIED",
+          "fact": "1,365 tree entries; 535 Markdown files; 228 Python files; 9 test files.",
+          "evidence": "GitHub git/trees HEAD recursive + tests/ listing"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "144 skills across five harnesses: claude 29, codex 36, opencode 40, hermes 6, agy 33.",
+          "evidence": "counted SKILL.md folders in the tree"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "112 commits; latest 2026-12-01, 'coop: depth, build and labor modes for quota-aware runs; necro names coop'.",
+          "evidence": "GitHub commits API + Link last page"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "Python is 83.87% of bytes; HTML 12.15%; TypeScript 1.29%; PowerShell 1.16%.",
+          "evidence": "GitHub languages API"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "Sync runs manually (python sync.py) and weekly via the tstack-sync scheduled task on Sundays at 09:00.",
+          "evidence": "README.md"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "The repo is a mirror, not the source of truth; live files win and restore.py is the reverse path.",
+          "evidence": "README.md"
+        }
+      ],
+      "not_found": [
+        "No README screenshot or UI image. Only two noctty background PNGs (pcb-dark.png, bg-blur.png) and 16 generic HTML templates; none depict tstack itself.",
+        "No license declared in the GitHub API."
+      ],
+      "media": {
+        "found": [
+          {
+            "path": "noctty/dotconfig/backgrounds/pcb-dark.png",
+            "bytes": 323916,
+            "use": "noctty terminal wallpaper; not product UI",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/tstack/main/noctty/dotconfig/backgrounds/pcb-dark.png"
+          },
+          {
+            "path": "noctty/dotconfig/bg-blur.png",
+            "bytes": 415011,
+            "use": "noctty terminal wallpaper; not product UI",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/tstack/main/noctty/dotconfig/bg-blur.png"
+          }
+        ],
+        "recommendation": [],
+        "note": "Use an inline SVG only. There is no honest screenshot of the stack in the repo, and a synthetic terminal screenshot would invent evidence."
+      },
+      "pane": {
+        "eyebrow": "TOOLING · PYTHON 84%",
+        "title": "tstack",
+        "caption_en": "One sanitized mirror of five coding agents: 144 skills, secret-scanned before every push.",
+        "caption_vi": "Một bản sao đã khử thông tin mật của năm agent lập trình: 144 kỹ năng, quét khoá bí mật trước mỗi lần đẩy mã.",
+        "primary_visual": {
+          "kind": "inline SVG architecture diagram",
+          "canvas": "360 × 208 viewBox, matching the existing 340–360 px pane visuals",
+          "layout": "Top row: live machine → sync.py → public repo. Bottom: horizontal skill bars for the five harnesses.",
+          "nodes": [
+            "LIVE MACHINE",
+            ".claude",
+            ".codex",
+            "opencode/",
+            ".hermes",
+            ".gemini (agy)",
+            "sync.py",
+            "copy + redact",
+            "sanitize configs",
+            "secret scan",
+            "PUBLIC REPO",
+            "1,365 entries",
+            "535 .md · 228 .py",
+            "9 test files",
+            "push only if clean",
+            "restore.py · bootstrap.ps1",
+            "144 SKILLS ACROSS 5 HARNESSES",
+            "claude 29",
+            "codex 36",
+            "opencode 40",
+            "hermes 6",
+            "agy 33",
+            "weekly task: Sundays 09:00 · 112 commits"
+          ],
+          "flow": [
+            "live folders → sync.py → sanitize → secret scan → repo (push only if clean)",
+            "repo → restore.py / bootstrap.ps1 → new machine (dashed reverse arrow)"
+          ],
+          "style_notes": [
+            "Use existing v-box, v-box-accent, v-flow, v-flow-dash, v-muted, v-ink and v-accent-fill classes; the preview's hex colours are only a mock.",
+            "The five source rows on the left should be small text, not boxes; the skill bars are the visual payload.",
+            "Bars scale to 40 skills width; hermes at 6 must stay visibly short, because that is the real distribution."
+          ],
+          "preview_file": "_sq2/previews.html"
+        },
+        "stat_tiles": [
+          {
+            "value": "5",
+            "label": "harnesses"
+          },
+          {
+            "value": "144",
+            "label": "skills"
+          },
+          {
+            "value": "1,365",
+            "label": "tree entries"
+          },
+          {
+            "value": "112",
+            "label": "commits"
+          }
+        ],
+        "supporting_media": [],
+        "source_notes": [
+          "README: https://github.com/TukuCorp/tstack/blob/main/README.md",
+          "sync.py: https://github.com/TukuCorp/tstack/blob/main/sync.py",
+          "tests/: https://github.com/TukuCorp/tstack/tree/main/tests",
+          "Do not show a fake terminal; the diagram is the evidence."
+        ]
+      }
+    },
+    {
+      "name": "freecad-blender",
+      "full_name": "TukuCorp/freecad-blender",
+      "url": "https://github.com/TukuCorp/freecad-blender",
+      "homepage": "https://tukucorp.github.io/freecad-blender/",
+      "homepage_status": "VERIFIED 200 text/html on 2026-12-02",
+      "description": "4x25m Vietnamese tubehouse floorplan generator (FreeCAD + JSON spec)",
+      "description_status": "VERIFIED exact GitHub description, but STALE: it says 'FreeCAD + JSON spec'. AGENTS.md and activeContext.md say the old FreeCAD pipeline is retired and the current pipeline is pure Python + headless Blender.",
+      "default_branch": "master",
+      "created_at": "2026-03-06T07:52:35Z",
+      "pushed_at": "2026-10-25T20:24:45Z",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "license": null,
+      "primary_language": "HTML",
+      "languages": {
+        "HTML": {
+          "bytes": 27239687,
+          "pct": 96.27
+        },
+        "Python": {
+          "bytes": 924881,
+          "pct": 3.27
+        },
+        "JavaScript": {
+          "bytes": 129696,
+          "pct": 0.46
+        }
+      },
+      "tree": {
+        "entries": 829,
+        "blobs": 761,
+        "truncated": false,
+        "markdown_files": 94,
+        "python_files": 173,
+        "top_dirs": {
+          "_scan1022": 210,
+          "deliverables": 101,
+          "contractor": 94,
+          "reports": 83,
+          "(root file)": 57,
+          "output_streetscape": 57,
+          "assets": 49,
+          "src": 49,
+          "tests": 29,
+          "tmp": 23,
+          "docs": 18,
+          "research": 16,
+          "plans": 14,
+          "spec": 8,
+          "designs": 5,
+          "scripts": 5
+        },
+        "extensions": {
+          "py": 173,
+          "jpg": 104,
+          "html": 103,
+          "md": 94,
+          "png": 89,
+          "json": 45,
+          "txt": 36,
+          "heic": 33,
+          "svg": 18,
+          "glb": 16,
+          "pdf": 14,
+          "dxf": 13,
+          "js": 11,
+          "yml": 2,
+          "hdr": 2,
+          "toml": 2,
+          "coverage": 1,
+          "gitignore": 1
+        }
+      },
+      "commits": {
+        "total": 98,
+        "recent": [
+          {
+            "sha": "c95c73935f",
+            "date": "2026-10-25T20:24:14Z",
+            "first_line": "ci: fix pdf tests needing gitignored output/, grant Pages deploy write token"
+          },
+          {
+            "sha": "5c396b2cef",
+            "date": "2026-10-25T01:59:12Z",
+            "first_line": "docs: flag need for PDF drawings in headline and 3D viewer title"
+          },
+          {
+            "sha": "7514dd8bde",
+            "date": "2026-10-25T01:02:24Z",
+            "first_line": "docs: make soft-copy drawings the first contractor request"
+          },
+          {
+            "sha": "e1adbd0156",
+            "date": "2026-10-25T00:51:54Z",
+            "first_line": "docs: owner-specific phong thủy (male Giáp Ngọ 1954, cung Khảm)"
+          },
+          {
+            "sha": "6a345f14fa",
+            "date": "2026-10-25T00:35:27Z",
+            "first_line": "docs: restore 3D car box in contractor review, without model name"
+          },
+          {
+            "sha": "997ef9513c",
+            "date": "2026-10-25T00:35:01Z",
+            "first_line": "docs: drop car model name from contractor review parking text"
+          },
+          {
+            "sha": "c31227da99",
+            "date": "2026-10-25T00:31:25Z",
+            "first_line": "docs: rank septic tank second in contractor review, drop 3D car box"
+          },
+          {
+            "sha": "6fa52bcce7",
+            "date": "2026-10-25T00:29:36Z",
+            "first_line": "docs: fix 3D viewer not responding on GitHub Pages copy"
+          },
+          {
+            "sha": "82b74f023b",
+            "date": "2026-10-25T00:24:16Z",
+            "first_line": "docs: publish contractor scan review page with 3D massing"
+          },
+          {
+            "sha": "5448775eba",
+            "date": "2026-10-22T22:42:03Z",
+            "first_line": "Untrack local Claude settings and log files"
+          }
+        ]
+      },
+      "readme": {
+        "present": false,
+        "status": "GitHub /readme returns 404; no README.md at the default branch root.",
+        "alternatives": [
+          {
+            "path": "AGENTS.md",
+            "bytes": 8561,
+            "url": "https://github.com/TukuCorp/freecad-blender/blob/master/AGENTS.md",
+            "role": "Scope, entry points, render-engine rules, verification"
+          },
+          {
+            "path": "activeContext.md",
+            "bytes": 45366,
+            "url": "https://github.com/TukuCorp/freecad-blender/blob/master/activeContext.md",
+            "role": "Current plan, phase history, test counts, render/publish state"
+          },
+          {
+            "path": "docs/index.html",
+            "bytes": 4387,
+            "url": "https://github.com/TukuCorp/freecad-blender/blob/master/docs/index.html",
+            "role": "Published 3D viewer index (Vietnamese UI)"
+          }
+        ],
+        "summary": "A pure-Python + headless-Blender home-design compiler. A JSON HomeSpec under designs/ is compiled into a geometric model, checked, drawn as 2D plans/elevations/sections (SVG and DXF), built as a Blender scene, rendered to PNG, exported as GLB with a self-contained web viewer, and bound into an A3 architect-brief PDF."
+      },
+      "functionality": [
+        "Compiles designs/<slug>.json against spec/homespec.schema.json into a validated home model.",
+        "Emits floor plans, elevations and sections; produces SVG, DXF, PDF and a Blender scene.",
+        "Builds a furnished 3D model and renders it with Blender 4.1 legacy EEVEE (~30 s/view); Cycles is CPU-only (~3 min/view).",
+        "Exports GLB plus a self-contained Three.js web viewer with whole-building and floor-by-floor modes.",
+        "Builds an A3 landscape architect brief and hash-verifies published deliverables."
+      ],
+      "architecture": [
+        "designs/*.json → compiler.py → checks.py → plan2d.py / elevation.py → blender/build_scene.py → render_profiles.py → pdf.py / viewer.py / publish.py.",
+        "src/homedesign/ holds pure geometry; src/homedesign/blender/ is the only bpy-facing layer.",
+        "Millimetres on the pure side, metres in Blender; scene_ledger.py owns the conversion at the boundary.",
+        "The old FreeCAD launcher and legacy spec format are archived under docs/archive/."
+      ],
+      "design_case": {
+        "name": "contractor-as-drawn",
+        "style": "modern-minimal",
+        "plot_width_mm": 3960,
+        "plot_depth_mm": 25000,
+        "storeys": [
+          {
+            "level": 0,
+            "name": "Ground",
+            "height_mm": 3800,
+            "rooms": 8
+          },
+          {
+            "level": 1,
+            "name": "Mezzanine",
+            "height_mm": 3200,
+            "rooms": 5
+          },
+          {
+            "level": 2,
+            "name": "Floor 2",
+            "height_mm": 3400,
+            "rooms": 11
+          },
+          {
+            "level": 3,
+            "name": "Floor 3",
+            "height_mm": 3400,
+            "rooms": 11
+          },
+          {
+            "level": 4,
+            "name": "Floor 4",
+            "height_mm": 3400,
+            "rooms": 11
+          },
+          {
+            "level": 5,
+            "name": "Floor 5",
+            "height_mm": 3400,
+            "rooms": 10
+          },
+          {
+            "level": 6,
+            "name": "Roof Terrace",
+            "height_mm": 3200,
+            "rooms": 6
+          }
+        ],
+        "views": [
+          "exterior_front",
+          "exterior_aerial",
+          "gara",
+          "khach",
+          "lung",
+          "ngu_f2",
+          "wc_f2",
+          "ngu_f4",
+          "tho",
+          "bep_an",
+          "hanh_lang_thang",
+          "san_thuong",
+          "street"
+        ],
+        "view_count": 13,
+        "sections": [
+          {
+            "name": "long",
+            "label": "A-A",
+            "axis": "x",
+            "position_mm": 1500
+          },
+          {
+            "name": "cross_bed",
+            "label": "B-B",
+            "axis": "y",
+            "position_mm": 6900
+          }
+        ],
+        "source": "https://github.com/TukuCorp/freecad-blender/blob/master/designs/contractor-as-drawn.json"
+      },
+      "verified_facts": [
+        {
+          "label": "VERIFIED",
+          "fact": "Current pipeline is pure Python + headless Blender; the old FreeCAD pipeline is retired.",
+          "evidence": "AGENTS.md Scope; activeContext.md objective says 'built entirely in Python + Blender (no FreeCAD)'"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "Flagship design has 7 storeys, a 3,960 mm × 25,000 mm plot, and 13 declared camera views.",
+          "evidence": "designs/contractor-as-drawn.json site + storeys + meta.views"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "Storey heights are Ground 3.8 m, Mezzanine 3.2 m, Floors 2–5 3.4 m each, Roof Terrace 3.2 m.",
+          "evidence": "designs/contractor-as-drawn.json storeys[].height_mm"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "204 tests pass and ruff is clean after the six-phase plan; activeContext records the count.",
+          "evidence": "activeContext.md phase summary"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "98 commits; latest 2026-10-25, 'ci: fix pdf tests needing gitignored output/, grant Pages deploy write token'.",
+          "evidence": "GitHub commits API + Link last page"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "HTML is 96.27% of bytes because tracked 3D viewer HTML/three.js dominates; Python is 3.27%.",
+          "evidence": "GitHub languages API"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "12 published room/exterior JPGs exist under deliverables/contractor-as-drawn/share, plus 8 dream-render PNGs and 5 A3 plates.",
+          "evidence": "tree listing"
+        },
+        {
+          "label": "NOT FOUND",
+          "fact": "No README.md and no license declared.",
+          "evidence": "/readme 404; license null"
+        }
+      ],
+      "media": {
+        "found_counts": {
+          "jpg": 104,
+          "png": 89,
+          "svg": 18,
+          "glb": 16,
+          "pdf": 14,
+          "dxf": 13,
+          "blend": 1,
+          "hdr": 2
+        },
+        "found": [
+          {
+            "path": "deliverables/contractor-as-drawn/share/exterior_aerial.jpg",
+            "bytes": 61449,
+            "use": "hero aerial render",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/deliverables/contractor-as-drawn/share/exterior_aerial.jpg"
+          },
+          {
+            "path": "deliverables/contractor-as-drawn/share/exterior_front.jpg",
+            "bytes": 43521,
+            "use": "street elevation render",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/deliverables/contractor-as-drawn/share/exterior_front.jpg"
+          },
+          {
+            "path": "deliverables/contractor-as-drawn/share/khach.jpg",
+            "bytes": 204594,
+            "use": "living-room render",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/deliverables/contractor-as-drawn/share/khach.jpg"
+          },
+          {
+            "path": "deliverables/contractor-as-drawn/share/bep_an.jpg",
+            "bytes": 216021,
+            "use": "kitchen/dining render",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/deliverables/contractor-as-drawn/share/bep_an.jpg"
+          },
+          {
+            "path": "deliverables/contractor-as-drawn/share/san_thuong.jpg",
+            "bytes": 89674,
+            "use": "roof terrace render",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/deliverables/contractor-as-drawn/share/san_thuong.jpg"
+          },
+          {
+            "path": "deliverables/contractor-as-drawn/a3/plate_khach.png",
+            "bytes": 6019246,
+            "use": "A3 plate with render + title block; resize before shipping",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/deliverables/contractor-as-drawn/a3/plate_khach.png"
+          },
+          {
+            "path": "docs/contractor-as-drawn-light.html",
+            "bytes": 8362957,
+            "use": "self-contained 3D viewer; screenshot for a UI shot",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/docs/contractor-as-drawn-light.html"
+          },
+          {
+            "path": "docs/contractor-as-drawn-floors.html",
+            "bytes": 902029,
+            "use": "floor-by-floor 3D viewer",
+            "raw_url": "https://raw.githubusercontent.com/TukuCorp/freecad-blender/master/docs/contractor-as-drawn-floors.html"
+          }
+        ],
+        "recommendation": [
+          {
+            "copy_to": "media/freecad-blender/exterior-aerial.jpg",
+            "from": "deliverables/contractor-as-drawn/share/exterior_aerial.jpg",
+            "note": "61 KB, already web-sized"
+          },
+          {
+            "copy_to": "media/freecad-blender/living.jpg",
+            "from": "deliverables/contractor-as-drawn/share/khach.jpg",
+            "note": "205 KB"
+          },
+          {
+            "copy_to": "media/freecad-blender/kitchen.jpg",
+            "from": "deliverables/contractor-as-drawn/share/bep_an.jpg",
+            "note": "216 KB"
+          },
+          {
+            "copy_to": "media/freecad-blender/roof-terrace.jpg",
+            "from": "deliverables/contractor-as-drawn/share/san_thuong.jpg",
+            "note": "90 KB"
+          },
+          {
+            "copy_to": "media/freecad-blender/viewer-3d.jpg",
+            "from": "screenshot of docs/contractor-as-drawn-light.html",
+            "note": "1440×900 screenshot captured in _sq2/shots/viewer/desktop.png"
+          }
+        ],
+        "note": "All media is from the repo's own published deliverables. The A3 south-elevation plate is broken (raw XML text visible) — do not use it; use the room plates and share renders."
+      },
+      "pane": {
+        "eyebrow": "HOME DESIGN · PYTHON + BLENDER",
+        "title": "freecad-blender",
+        "caption_en": "One JSON spec, seven floors: plans, elevations, renders and a contractor PDF from a single build.",
+        "caption_vi": "Một tệp JSON, bảy tầng: mặt bằng, mặt đứng, phối cảnh và hồ sơ PDF cho nhà thầu từ một lần build.",
+        "primary_visual": {
+          "kind": "composite: real exterior render + 7-storey stack + output pipeline",
+          "canvas": "360 × 208 viewBox with an <image> slot; keep the render clipped to a rounded 200 × 126 frame",
+          "layout": "Left: a proportional 7-bar storey stack with real names and heights. Right: the exterior_aerial render with a caption chip. Bottom: a four-step output pipeline.",
+          "nodes": [
+            "7 STOREYS",
+            "Roof 3.2 m",
+            "F5 3.4 m",
+            "F4 3.4 m",
+            "F3 3.4 m",
+            "F2 3.4 m",
+            "Mezz 3.2",
+            "Ground 3.8",
+            "4.0 × 25 m plot",
+            "+20.60 m · 12 rendered views",
+            "exterior_aerial · Blender 4.1 EEVEE",
+            "JSON spec",
+            "compiler",
+            "plans",
+            "Blender 4.1",
+            "PDF + GLB"
+          ],
+          "flow": [
+            "designs/*.json → compiler → checks → plans/elevations → Blender 4.1 EEVEE → PDF + GLB viewer"
+          ],
+          "style_notes": [
+            "The storey stack is the data graphic: bar heights are proportional to the real 3.8 / 3.2 / 3.4 m storey heights.",
+            "Use the real render, not a traced illustration. The aerial already reads at 200 px wide.",
+            "Name the engine 'Blender 4.1 EEVEE' on the image chip; do not label the pane FreeCAD, because that pipeline is retired."
+          ],
+          "preview_file": "_sq2/previews.html"
+        },
+        "stat_tiles": [
+          {
+            "value": "7",
+            "label": "storeys"
+          },
+          {
+            "value": "4.0 × 25 m",
+            "label": "plot"
+          },
+          {
+            "value": "204",
+            "label": "tests passing"
+          },
+          {
+            "value": "12",
+            "label": "published renders"
+          }
+        ],
+        "supporting_media": [
+          "media/freecad-blender/living.jpg",
+          "media/freecad-blender/kitchen.jpg",
+          "media/freecad-blender/roof-terrace.jpg",
+          "media/freecad-blender/viewer-3d.jpg"
+        ],
+        "source_notes": [
+          "AGENTS.md: https://github.com/TukuCorp/freecad-blender/blob/master/AGENTS.md",
+          "activeContext.md: https://github.com/TukuCorp/freecad-blender/blob/master/activeContext.md",
+          "designs/contractor-as-drawn.json: https://github.com/TukuCorp/freecad-blender/blob/master/designs/contractor-as-drawn.json",
+          "Published viewer: https://tukucorp.github.io/freecad-blender/"
+        ]
+      }
+    },
+    {
+      "name": "reopt-pysam",
+      "full_name": "TukuCorp/reopt-pysam",
+      "url": "https://github.com/TukuCorp/reopt-pysam",
+      "homepage": null,
+      "description": null,
+      "description_status": "VERIFIED null on GitHub. The README's first line is the usable description: 'Techno-economic optimization and finance modeling for solar, wind, storage, and corporate PPA workflows in Vietnam using NREL REopt.jl plus PySAM.'",
+      "default_branch": "main",
+      "created_at": "2026-02-02T04:36:48Z",
+      "pushed_at": "2026-10-22T22:42:13Z",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "license": null,
+      "primary_language": "HTML",
+      "languages": {
+        "HTML": {
+          "bytes": 2597823,
+          "pct": 49.46
+        },
+        "Python": {
+          "bytes": 2470113,
+          "pct": 47.03
+        },
+        "Julia": {
+          "bytes": 117533,
+          "pct": 2.24
+        },
+        "PowerShell": {
+          "bytes": 57147,
+          "pct": 1.09
+        },
+        "JavaScript": {
+          "bytes": 10090,
+          "pct": 0.19
+        }
+      },
+      "tree": {
+        "entries": 741,
+        "blobs": 649,
+        "truncated": false,
+        "markdown_files": 122,
+        "python_files": 290,
+        "top_dirs": {
+          "reports": 148,
+          "scripts": 133,
+          "tests": 110,
+          "src": 86,
+          "research": 59,
+          "scenarios": 52,
+          "data": 43,
+          "plans": 43,
+          "(root file)": 22,
+          "docs": 17,
+          "legacy": 17,
+          "examples": 4,
+          "ceba-review": 3,
+          ".github": 2,
+          "assets": 2
+        },
+        "extensions": {
+          "py": 290,
+          "md": 122,
+          "html": 112,
+          "json": 76,
+          "jl": 9,
+          "jsonl": 8,
+          "ps1": 7,
+          "txt": 6,
+          "csv": 6,
+          "toml": 3,
+          "js": 2,
+          "gz": 2,
+          "yml": 1,
+          "gitignore": 1,
+          "example": 1,
+          "gitkeep": 1,
+          "xlsx": 1,
+          "typed": 1
+        }
+      },
+      "commits": {
+        "total": 244,
+        "recent": [
+          {
+            "sha": "ebc8bc451c",
+            "date": "2026-10-22T22:42:10Z",
+            "first_line": "Untrack local Claude settings and log files"
+          },
+          {
+            "sha": "3e525c670c",
+            "date": "2026-10-07T22:05:40Z",
+            "first_line": "auto backup 2026-10-08_05:05"
+          },
+          {
+            "sha": "7986e73d24",
+            "date": "2026-10-03T04:31:54Z",
+            "first_line": "Add PPA platform fee evidence brief v3"
+          },
+          {
+            "sha": "2fe19a1f15",
+            "date": "2026-09-06T08:29:07Z",
+            "first_line": "refactor(settlement): delete dead case-2 strike duplicate (step 7)"
+          },
+          {
+            "sha": "6d7e0dd985",
+            "date": "2026-09-06T08:15:59Z",
+            "first_line": "refactor(settlement): samsung onto the typed seam via shared translators (step 6)"
+          },
+          {
+            "sha": "3a264fa8ca",
+            "date": "2026-09-06T08:01:53Z",
+            "first_line": "refactor(settlement): case-2 buyer settlement over the typed core (step 5)"
+          },
+          {
+            "sha": "25bd616895",
+            "date": "2026-09-06T07:42:38Z",
+            "first_line": "refactor(settlement): green-path callers onto the typed seam (step 4)"
+          },
+          {
+            "sha": "9ec0939086",
+            "date": "2026-09-06T07:22:49Z",
+            "first_line": "feat(settlement): typed engine variants over the list-level workhorse (step 3)"
+          },
+          {
+            "sha": "567ffa894c",
+            "date": "2026-09-06T07:10:12Z",
+            "first_line": "feat(settlement): strike resolvers and typed SettlementInputs builder (step 2)"
+          },
+          {
+            "sha": "63404e63aa",
+            "date": "2026-09-06T06:58:19Z",
+            "first_line": "feat(settlement): typed HourlySeries, MarketReference, resolve_market_reference (step 1)"
+          }
+        ]
+      },
+      "readme": {
+        "present": true,
+        "path": "README.md",
+        "size_bytes": 13263,
+        "url": "https://github.com/TukuCorp/reopt-pysam/blob/main/README.md",
+        "summary": "A Vietnam-specific techno-economic and finance model for solar, wind, storage and corporate PPA deals. One DealConfig drives two first-class analysis modes: onsite BTM PV+BESS sizing/dispatch against EVN TOU, and offsite/DPPA developer finance with CfD settlement and strike search. REopt solves via the NREL web API; PySAM 7.1 models developer/single-owner finance; a legacy Julia/REopt.jl path handles offline solves and the Decree 57/243 export-cap constraint."
+      },
+      "functionality": [
+        "Onsite mode: run_onsite(deal_config) → OnsiteResult; post-processes a pre-solved REopt results dict and never invokes the Julia solver implicitly.",
+        "Offsite/DPPA mode: run_offsite_dppa(deal_config) → OffsiteDppaResult; PySAM developer finance + CfD settlement + strike-price search.",
+        "Registry routes registered cases (DPPA_SAMSUNG_TTC, DPPA_CASE_1_NINHSIM) or a generic_vn_dppa fallback flagged 'directional'.",
+        "Vietnam preprocessing applies 8,760-hour EVN TOU rates, zeros US incentives, sets CIT 20% / 25-year defaults, 0.681 tCO2e/MWh grid emissions and Decree 57 export rules.",
+        "Ships four scenario templates: commercial rooftop PV, industrial PV+storage, off-grid microgrid, hospital resilience.",
+        "Four-layer test suite: data validation, unit tests, Julia↔Python cross-validation, integration/regression."
+      ],
+      "architecture": [
+        "DealConfig → run_onsite → REopt results → OnsiteResult (dispatch, bill savings, delivered fraction).",
+        "DealConfig → run_offsite_dppa → orchestrator registry → PySAM generation/finance → CfD settlement → strike sweep → OffsiteDppaResult.",
+        "src/python/reopt_pysam_vn/analysis/ is the public API; integration/ case modules are deprecated as direct entry points.",
+        "src/python/reopt_pysam_vn/reopt/preprocess.py applies Vietnam defaults; data/vietnam/ holds versioned policy JSON.",
+        "legacy/julia/ is off the primary path and not in CI; it exists for offline local solves and the Decree 57/243 export-cap JuMP constraint."
+      ],
+      "verified_facts": [
+        {
+          "label": "VERIFIED",
+          "fact": "Two analysis modes from one DealConfig: onsite BTM and offsite DPPA.",
+          "evidence": "README.md and docs/onsite_vs_offsite.md"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "Vietnam defaults include 8,760-hour TOU, CIT 20%, 25-year analysis, 0.681 tCO2e/MWh and a 20% export cap.",
+          "evidence": "README.md 'What it does'"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "Four scenario templates and a four-layer test suite.",
+          "evidence": "README.md tables; scenarios/templates/"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "244 commits; latest 2026-10-22, 'Untrack local Claude settings and log files'.",
+          "evidence": "GitHub commits API + Link last page"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "741 tree entries; 290 Python files; 112 HTML files; 122 Markdown files.",
+          "evidence": "git/trees HEAD recursive"
+        },
+        {
+          "label": "VERIFIED",
+          "fact": "HTML is 49.46% of bytes and Python 47.03%; Julia legacy is 2.24%.",
+          "evidence": "GitHub languages API"
+        },
+        {
+          "label": "NOT FOUND",
+          "fact": "No PNG/JPG/SVG images in the repo.",
+          "evidence": "tree extension scan returned 0 image files"
+        },
+        {
+          "label": "NOT FOUND",
+          "fact": "No repository description and no license declared.",
+          "evidence": "meta.json description/license null"
+        }
+      ],
+      "caveats": [
+        "README carries a security note: an NREL Developer API key was historically committed and must be rotated. Do not put key or account details in the pane.",
+        "The tracked Samsung-TTC example report is client-facing and contains deal-specific numbers. Do not screenshot or republish those numbers on the public site.",
+        "Samsung-TTC parity is currently xfail'ed/local-only; do not claim bit-for-bit parity as a current passing result."
+      ],
+      "media": {
+        "found": [],
+        "found_counts": {
+          "images": 0,
+          "html_files": 112
+        },
+        "recommendation": [],
+        "note": "Use an inline SVG two-mode diagram. The 112 HTML files include charts, but the tracked example is a client deal with specific figures; crop nothing from it for a public pane."
+      },
+      "pane": {
+        "eyebrow": "ENERGY FINANCE · PYTHON 47%",
+        "title": "reopt-pysam",
+        "caption_en": "Two deal modes from one descriptor: onsite PV+BESS sizing, or offsite DPPA finance and strike search.",
+        "caption_vi": "Hai chế độ phân tích từ một cấu hình: định cỡ PV+BESS tại chỗ, hoặc tài chính DPPA và tìm giá thực hiện cho dự án ngoài cơ sở.",
+        "primary_visual": {
+          "kind": "inline SVG two-mode architecture diagram",
+          "canvas": "360 × 208 viewBox",
+          "layout": "Left: one DealConfig box. Middle: split into onsite (top) and offsite DPPA (bottom). Right: the two result objects. Centre band: the Vietnam assumption layer.",
+          "nodes": [
+            "ONE DEALCONFIG · TWO MODES",
+            "DealConfig",
+            "one descriptor",
+            "ONSITE · BTM",
+            "REopt PV + BESS",
+            "vs EVN TOU",
+            "OnsiteResult",
+            "dispatch · bill savings",
+            "delivered fraction",
+            "OFFSITE · DPPA",
+            "PySAM finance + CfD",
+            "strike search",
+            "OffsiteDppaResult",
+            "recommended position",
+            "buyer / developer split",
+            "VIETNAM LAYER",
+            "8,760-h EVN TOU",
+            "20% export cap",
+            "0.681 tCO2e/MWh",
+            "CIT 20% · 25 yr",
+            "registry: Samsung · Ninhsim · generic fallback",
+            "4 templates · 4-layer tests · 244 commits"
+          ],
+          "flow": [
+            "DealConfig → ONSITE (REopt PV+BESS vs EVN TOU) → OnsiteResult",
+            "DealConfig → OFFSITE (PySAM finance + CfD + strike search) → OffsiteDppaResult"
+          ],
+          "style_notes": [
+            "The split is the story: one input, two branches, two typed results. Keep the Vietnam layer as a shared band rather than repeating it in both branches.",
+            "Use v-box for the neutral stages and v-box-accent for the DealConfig and result boxes; v-flow for the arrows.",
+            "Do not add a chart of deal results; the honest visual here is the architecture, not client numbers."
+          ],
+          "preview_file": "_sq2/previews.html"
+        },
+        "stat_tiles": [
+          {
+            "value": "2",
+            "label": "modes"
+          },
+          {
+            "value": "4",
+            "label": "templates"
+          },
+          {
+            "value": "4-layer",
+            "label": "tests"
+          },
+          {
+            "value": "244",
+            "label": "commits"
+          }
+        ],
+        "supporting_media": [],
+        "source_notes": [
+          "README: https://github.com/TukuCorp/reopt-pysam/blob/main/README.md",
+          "docs/onsite_vs_offsite.md: https://github.com/TukuCorp/reopt-pysam/blob/main/docs/onsite_vs_offsite.md",
+          "analysis/onsite.py: https://github.com/TukuCorp/reopt-pysam/blob/main/src/python/reopt_pysam_vn/analysis/onsite.py",
+          "analysis/offsite_dppa.py: https://github.com/TukuCorp/reopt-pysam/blob/main/src/python/reopt_pysam_vn/analysis/offsite_dppa.py"
+        ]
+      }
+    }
+  ]
+}

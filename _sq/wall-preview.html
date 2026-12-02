@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="logging-glass" data-theme="logging-glass" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/glass.css">
+  <link rel="stylesheet" href="../assets/panes.css">
+  <link rel="stylesheet" href="../assets/visuals.css">
+  <link rel="stylesheet" href="../assets/sidequest.css">
+  <style>
+    body { padding: 16px; }
+    .stage-grid { height: calc(100vh - 32px); }
+    .wall-card .pane-head { min-height: 30px; padding: 4px 8px; }
+    .wall-card .pane-title { font-size: 0.68rem; }
+    .wall-card .pane-body { padding: 6px 8px; gap: 3px; }
+    .wall-card .sq-src { font-size: 0.58rem; }
+    .wall-card .sq-note { margin: 0; margin-top: auto; font-family: var(--f-mono); font-size: 0.58rem; color: var(--muted); }
+    .wall-card .sq-site { font-size: 0.64rem; }
+  </style>
+</head>
+<body>
+  <main class="stage-grid"><div class="tiles" id="tiles"></div></main>
+  <script src="../assets/panes.js"></script>
+  <script src="../assets/repos.js"></script>
+  <script>
+    var D = window.REPOS, tiles = document.getElementById('tiles');
+    var ids = [];
+    D.accounts.forEach(function (a) { a.repos.forEach(function (r) { ids.push(a.login + '/' + r.name); }); });
+    ids.forEach(function (key) {
+      var acc = key.split('/')[0], name = key.split('/')[1];
+      var r = D.accounts.filter(function (a) { return a.login === acc; })[0].repos.filter(function (x) { return x.name === name; })[0];
+      var el = document.createElement('section');
+      el.className = 'pane wall-card';
+      el.id = 'pane-' + key.replace(/[^a-z0-9]/gi, '-');
+      el.innerHTML = '<div class="pane-head"><span class="pane-title">' + name + '</span><div class="pane-head-r"><span class="pane-tag">' + (r.lang || '') + '</span></div></div>' +
+        '<div class="pane-body"><div class="sq-src">' + acc + '</div><p class="sq-note">' + (r.lang || 'no language') + ' · ' + r.pushed + '</p>' +
+        (r.site ? '<a class="sq-site" href="' + r.site + '">↗ site</a>' : '') + '</div>';
+      tiles.appendChild(el);
+    });
+    var tuk = D.accounts[0].repos.map(function (r) { return 'tukucorp-' + r.name; });
+    var tum = D.accounts[1].repos.map(function (r) { return 'tukumalu-' + r.name; });
+    var tah = D.accounts[2].repos.map(function (r) { return 'tah-allotrope-' + r.name; });
+    function col(list) { return list.length === 1 ? list[0] : ['down', 1 / list.length, list[0], col(list.slice(1))]; }
+    function row(list) { return list.length === 1 ? list[0] : ['right', 0.5, list[0], row(list.slice(1))]; }
+    var grid = function (list, cols) {
+      var per = Math.ceil(list.length / cols), parts = [];
+      for (var i = 0; i < cols; i++) { var p = list.slice(i * per, (i + 1) * per); if (p.length) parts.push(col(p)); }
+      return row(parts);
+    };
+    var tree = ['right', 0.5, grid(tuk, 3), ['right', 0.56, col(tum.slice(0, 4)), ['right', 0.5, col(tum.slice(4)), col(tah)]]];
+    var t = Panes.fromSpec(tree);
+    Panes.render(tiles, t, { weight: function () { return 1; } });
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQ2 repo pane previews</title>
+<style>
+  body { margin: 0; background: #0b0d12; color: #e8eaed; font-family: "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  .sub { color: #9aa0a6; font-size: 13px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  .pane { background: #11141b; border: 1px solid #232936; border-radius: 14px; padding: 16px 16px 14px; }
+  .tag { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #5eead4; margin-bottom: 4px; }
+  .title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  svg { display: block; width: 100%; height: auto; }
+  .cap { font-size: 12.5px; line-height: 1.45; color: #b7bdc7; margin: 10px 0 0; }
+  .stats { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .stat { font-size: 10px; color: #9aa0a6; border: 1px solid #242a36; border-radius: 6px; padding: 3px 7px; }
+  .stat b { color: #e8eaed; font-weight: 600; }
+  .note { color: #7c8594; font-size: 11px; margin-top: 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sidequest repo panes — visual draft</h1>
+  <div class="sub">360 px-wide SVG drafts at pane scale. Real folders, counts and stages only; captions kept to one line.</div>
+  <div class="grid">
+
+    <div class="pane">
+      <div class="tag">Tooling · Python 84%</div>
+      <div class="title">tstack</div>
+      <svg viewBox="0 0 360 208" role="img" aria-label="tstack mirror pipeline and skill counts">
+        <defs><marker id="t-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#2dd4bf"/></marker></defs>
+        <g font-family="Segoe UI, system-ui, sans-serif">
+          <rect x="6" y="16" width="98" height="80" rx="7" fill="#171c27" stroke="#2b3344"/>
+          <text x="14" y="28" fill="#8b95a5" font-size="7.4" letter-spacing="1">LIVE MACHINE</text>
+          <text x="14" y="42" fill="#e8eaed" font-size="7.8">.claude</text>
+          <text x="14" y="54" fill="#e8eaed" font-size="7.8">.codex</text>
+          <text x="14" y="66" fill="#e8eaed" font-size="7.8">opencode/</text>
+          <text x="14" y="78" fill="#e8eaed" font-size="7.8">.hermes</text>
+          <text x="14" y="90" fill="#e8eaed" font-size="7.8">.gemini (agy)</text>
+
+          <path d="M104 56H118" stroke="#2dd4bf" stroke-width="1.3" marker-end="url(#t-ar)"/>
+
+          <rect x="120" y="20" width="94" height="22" rx="5" fill="#123b34" stroke="#2dd4bf"/>
+          <text x="167" y="32" fill="#e8eaed" font-size="8.2" text-anchor="middle">sync.py</text>
+          <text x="167" y="40" fill="#7fe8d8" font-size="6.4" text-anchor="middle">copy + redact</text>
+          <path d="M167 42V48" stroke="#2dd4bf" stroke-width="1.2" marker-end="url(#t-ar)"/>
+          <rect x="120" y="48" width="94" height="17" rx="4" fill="#171c27" stroke="#2b3344"/>
+          <text x="167" y="59" fill="#dfe3e9" font-size="7.4" text-anchor="middle">sanitize configs</text>
+          <path d="M167 65V71" stroke="#2dd4bf" stroke-width="1.2" marker-end="url(#t-ar)"/>
+          <rect x="120" y="71" width="94" height="17" rx="4" fill="#171c27" stroke="#2b3344"/>
+          <text x="167" y="82" fill="#dfe3e9" font-size="7.4" text-anchor="middle">secret scan</text>
+
+          <path d="M214 56H228" stroke="#2dd4bf" stroke-width="1.3" marker-end="url(#t-ar)"/>
+          <rect x="230" y="16" width="124" height="80" rx="7" fill="#171c27" stroke="#2b3344"/>
+          <text x="238" y="28" fill="#8b95a5" font-size="7.4" letter-spacing="1">PUBLIC REPO</text>
+          <text x="238" y="46" fill="#e8eaed" font-size="15">1,365</text>
+          <text x="286" y="46" fill="#8b95a5" font-size="7">entries</text>
+          <text x="238" y="60" fill="#9aa0a6" font-size="7.4">535 .md · 228 .py</text>
+          <text x="238" y="72" fill="#9aa0a6" font-size="7.4">9 test files</text>
+          <text x="238" y="84" fill="#5eead4" font-size="7.4">push only if clean</text>
+
+          <path d="M292 100H56" stroke="#485063" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="174" y="108" fill="#8b95a5" font-size="6.8" text-anchor="middle">restore.py · bootstrap.ps1</text>
+
+          <text x="8" y="126" fill="#8b95a5" font-size="7.2" letter-spacing="1">144 SKILLS ACROSS 5 HARNESSES</text>
+          <text x="8" y="140" fill="#dfe3e9" font-size="7.4">claude</text>
+          <rect x="58" y="132" width="190" height="10" rx="2" fill="#1d2432"/>
+          <rect x="58" y="132" width="137.75" height="10" rx="2" fill="#2dd4bf"/>
+          <text x="330" y="140" fill="#e8eaed" font-size="7.6" text-anchor="end">29</text>
+
+          <text x="8" y="154" fill="#dfe3e9" font-size="7.4">codex</text>
+          <rect x="58" y="146" width="190" height="10" rx="2" fill="#1d2432"/>
+          <rect x="58" y="146" width="171" height="10" rx="2" fill="#2dd4bf"/>
+          <text x="330" y="154" fill="#e8eaed" font-size="7.6" text-anchor="end">36</text>
+
+          <text x="8" y="168" fill="#dfe3e9" font-size="7.4">opencode</text>
+          <rect x="58" y="160" width="190" height="10" rx="2" fill="#1d2432"/>
+          <rect x="58" y="160" width="190" height="10" rx="2" fill="#5eead4"/>
+          <text x="330" y="168" fill="#e8eaed" font-size="7.6" text-anchor="end">40</text>
+
+          <text x="8" y="182" fill="#dfe3e9" font-size="7.4">hermes</text>
+          <rect x="58" y="174" width="190" height="10" rx="2" fill="#1d2432"/>
+          <rect x="58" y="174" width="28.5" height="10" rx="2" fill="#f3b562"/>
+          <text x="330" y="182" fill="#e8eaed" font-size="7.6" text-anchor="end">6</text>
+
+          <text x="8" y="196" fill="#dfe3e9" font-size="7.4">agy</text>
+          <rect x="58" y="188" width="190" height="10" rx="2" fill="#1d2432"/>
+          <rect x="58" y="188" width="156.75" height="10" rx="2" fill="#2dd4bf"/>
+          <text x="330" y="196" fill="#e8eaed" font-size="7.6" text-anchor="end">33</text>
+
+          <text x="8" y="207" fill="#6f7787" font-size="6.4">weekly task: Sundays 09:00 · 112 commits</text>
+        </g>
+      </svg>
+      <p class="cap">One sanitized mirror of five coding agents: 144 skills, secret-scanned before every push.</p>
+      <div class="stats"><span class="stat"><b>5</b> harnesses</span><span class="stat"><b>144</b> skills</span><span class="stat"><b>1,365</b> files</span><span class="stat"><b>112</b> commits</span></div>
+    </div>
+
+    <div class="pane">
+      <div class="tag">Home design · Python + Blender</div>
+      <div class="title">freecad-blender</div>
+      <svg viewBox="0 0 360 208" role="img" aria-label="seven-storey tube house and spec-to-deliverable pipeline">
+        <defs>
+          <clipPath id="f-clip"><rect x="146" y="8" width="206" height="128" rx="8"/></clipPath>
+          <marker id="f-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#2dd4bf"/></marker>
+        </defs>
+        <g font-family="Segoe UI, system-ui, sans-serif">
+          <text x="8" y="12" fill="#8b95a5" font-size="7.2" letter-spacing="1">7 STOREYS</text>
+          <rect x="8" y="18" width="58" height="17" rx="2" fill="#1d2432" stroke="#2b3344"/><text x="11" y="29.5" fill="#dfe3e9" font-size="6.6">Roof 3.2 m</text>
+          <rect x="8" y="36" width="58" height="18" rx="2" fill="#1d2432" stroke="#2b3344"/><text x="11" y="48" fill="#dfe3e9" font-size="6.6">F5 3.4 m</text>
+          <rect x="8" y="55" width="58" height="18" rx="2" fill="#1d2432" stroke="#2b3344"/><text x="11" y="67" fill="#dfe3e9" font-size="6.6">F4 3.4 m</text>
+          <rect x="8" y="74" width="58" height="18" rx="2" fill="#1d2432" stroke="#2b3344"/><text x="11" y="86" fill="#dfe3e9" font-size="6.6">F3 3.4 m</text>
+          <rect x="8" y="93" width="58" height="18" rx="2" fill="#1d2432" stroke="#2b3344"/><text x="11" y="105" fill="#dfe3e9" font-size="6.6">F2 3.4 m</text>
+          <rect x="8" y="112" width="58" height="16" rx="2" fill="#1d2432" stroke="#2b3344"/><text x="11" y="123" fill="#dfe3e9" font-size="6.6">Mezz 3.2</text>
+          <rect x="8" y="129" width="58" height="19" rx="2" fill="#123b34" stroke="#2dd4bf"/><text x="11" y="141" fill="#e8eaed" font-size="6.6">Ground 3.8</text>
+          <text x="8" y="161" fill="#8b95a5" font-size="6.8">4.0 × 25 m plot</text>
+          <text x="8" y="172" fill="#6f7787" font-size="6.2">+20.60 m · 12 renders</text>
+
+          <image href="media/freecad/exterior_aerial.jpg" x="146" y="8" width="206" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#f-clip)"/>
+          <rect x="146" y="8" width="206" height="128" rx="8" fill="none" stroke="#2b3344"/>
+          <rect x="146" y="116" width="206" height="20" fill="#0b0d12" opacity=".72"/>
+          <text x="154" y="129" fill="#dfe3e9" font-size="6.8">exterior_aerial · Blender 4.1 EEVEE</text>
+
+          <text x="8" y="190" fill="#8b95a5" font-size="6.8" letter-spacing=".8">JSON → COMPILE → CHECK → 2D → 3D → PDF / GLB</text>
+          <rect x="8" y="195" width="38" height="9" rx="2" fill="#1d2432"/><text x="27" y="201.5" fill="#9aa0a6" font-size="5.8" text-anchor="middle">spec</text>
+          <path d="M47 199.5H55" stroke="#2dd4bf" stroke-width="1" marker-end="url(#f-ar)"/>
+          <rect x="56" y="195" width="48" height="9" rx="2" fill="#1d2432"/><text x="80" y="201.5" fill="#9aa0a6" font-size="5.8" text-anchor="middle">compiler</text>
+          <path d="M105 199.5H113" stroke="#2dd4bf" stroke-width="1" marker-end="url(#f-ar)"/>
+          <rect x="114" y="195" width="42" height="9" rx="2" fill="#1d2432"/><text x="135" y="201.5" fill="#9aa0a6" font-size="5.8" text-anchor="middle">plans</text>
+          <path d="M157 199.5H165" stroke="#2dd4bf" stroke-width="1" marker-end="url(#f-ar)"/>
+          <rect x="166" y="195" width="52" height="9" rx="2" fill="#1d2432"/><text x="192" y="201.5" fill="#9aa0a6" font-size="5.8" text-anchor="middle">Blender</text>
+          <path d="M219 199.5H227" stroke="#2dd4bf" stroke-width="1" marker-end="url(#f-ar)"/>
+          <rect x="228" y="195" width="58" height="9" rx="2" fill="#123b34" stroke="#2dd4bf"/><text x="257" y="201.5" fill="#cfeee9" font-size="5.8" text-anchor="middle">PDF + GLB</text>
+        </g>
+      </svg>
+      <p class="cap">One JSON spec, seven floors: plans, elevations, renders and a contractor PDF from a single build.</p>
+      <div class="stats"><span class="stat"><b>7</b> storeys</span><span class="stat"><b>4.0×25 m</b> plot</span><span class="stat"><b>204</b> tests</span><span class="stat"><b>12</b> renders</span></div>
+    </div>
+
+    <div class="pane">
+      <div class="tag">Energy finance · Python 47%</div>
+      <div class="title">reopt-pysam</div>
+      <svg viewBox="0 0 360 208" role="img" aria-label="one deal config feeding onsite and offsite DPPA analysis">
+        <defs><marker id="r-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#2dd4bf"/></marker></defs>
+        <g font-family="Segoe UI, system-ui, sans-serif">
+          <text x="8" y="11" fill="#8b95a5" font-size="7.2" letter-spacing="1">ONE DEALCONFIG · TWO MODES</text>
+          <rect x="6" y="84" width="82" height="36" rx="6" fill="#123b34" stroke="#2dd4bf"/>
+          <text x="47" y="98" fill="#e8eaed" font-size="8.4" text-anchor="middle">DealConfig</text>
+          <text x="47" y="109" fill="#7fe8d8" font-size="6.4" text-anchor="middle">one descriptor</text>
+
+          <path d="M88 102H104" stroke="#2dd4bf" stroke-width="1.2"/>
+          <path d="M104 44V160" stroke="#2dd4bf" stroke-width="1.2"/>
+          <path d="M104 44H112" stroke="#2dd4bf" stroke-width="1.2" marker-end="url(#r-ar)"/>
+          <path d="M104 160H112" stroke="#2dd4bf" stroke-width="1.2" marker-end="url(#r-ar)"/>
+
+          <rect x="114" y="24" width="104" height="42" rx="5" fill="#171c27" stroke="#2b3344"/>
+          <text x="166" y="37" fill="#5eead4" font-size="6.6" text-anchor="middle" letter-spacing=".8">ONSITE · BTM</text>
+          <text x="166" y="50" fill="#e8eaed" font-size="7.6" text-anchor="middle">REopt PV + BESS</text>
+          <text x="166" y="60" fill="#9aa0a6" font-size="6.6" text-anchor="middle">vs EVN TOU</text>
+
+          <rect x="114" y="140" width="104" height="42" rx="5" fill="#171c27" stroke="#2b3344"/>
+          <text x="166" y="153" fill="#5eead4" font-size="6.6" text-anchor="middle" letter-spacing=".8">OFFSITE · DPPA</text>
+          <text x="166" y="166" fill="#e8eaed" font-size="7.3" text-anchor="middle">PySAM finance + CfD</text>
+          <text x="166" y="176" fill="#9aa0a6" font-size="6.6" text-anchor="middle">strike search</text>
+
+          <path d="M218 45H236" stroke="#2dd4bf" stroke-width="1.2" marker-end="url(#r-ar)"/>
+          <rect x="238" y="26" width="114" height="38" rx="5" fill="#171c27" stroke="#2b3344"/>
+          <text x="246" y="40" fill="#dfe3e9" font-size="7.6">OnsiteResult</text>
+          <text x="246" y="51" fill="#9aa0a6" font-size="6.4">dispatch · bill savings</text>
+          <text x="246" y="60" fill="#9aa0a6" font-size="6.4">delivered fraction</text>
+
+          <path d="M218 161H236" stroke="#2dd4bf" stroke-width="1.2" marker-end="url(#r-ar)"/>
+          <rect x="238" y="142" width="114" height="38" rx="5" fill="#171c27" stroke="#2b3344"/>
+          <text x="246" y="156" fill="#dfe3e9" font-size="7.6">OffsiteDppaResult</text>
+          <text x="246" y="167" fill="#9aa0a6" font-size="6.4">recommended position</text>
+          <text x="246" y="176" fill="#9aa0a6" font-size="6.4">buyer / developer split</text>
+
+          <text x="114" y="80" fill="#8b95a5" font-size="6.6" letter-spacing=".8">VIETNAM LAYER</text>
+          <rect x="114" y="86" width="116" height="15" rx="2" fill="#1d2432"/><text x="120" y="96.5" fill="#9aa0a6" font-size="6.3">8,760-h EVN TOU</text>
+          <rect x="236" y="86" width="116" height="15" rx="2" fill="#1d2432"/><text x="242" y="96.5" fill="#9aa0a6" font-size="6.3">20% export cap</text>
+          <rect x="114" y="105" width="116" height="15" rx="2" fill="#1d2432"/><text x="120" y="115.5" fill="#9aa0a6" font-size="6.3">0.681 tCO2e/MWh</text>
+          <rect x="236" y="105" width="116" height="15" rx="2" fill="#1d2432"/><text x="242" y="115.5" fill="#9aa0a6" font-size="6.3">CIT 20% · 25 yr</text>
+
+          <text x="8" y="197" fill="#6f7787" font-size="6.4">registry: Samsung · Ninhsim · generic fallback</text>
+          <text x="8" y="206" fill="#6f7787" font-size="6.4">4 templates · 4-layer tests · 244 commits</text>
+        </g>
+      </svg>
+      <p class="cap">Two deal modes from one descriptor: onsite PV+BESS sizing, or offsite DPPA finance and strike search.</p>
+      <div class="stats"><span class="stat"><b>2</b> modes</span><span class="stat"><b>4</b> templates</span><span class="stat"><b>4-layer</b> tests</span><span class="stat"><b>244</b> commits</span></div>
+    </div>
+
+  </div>
+  <p class="note">Preview only. The freecad image is fetched from TukuCorp/freecad-blender deliverables (exterior aerial, 2026-09-03 render). No site files changed.</p>
+</div>
+</body>
+</html>

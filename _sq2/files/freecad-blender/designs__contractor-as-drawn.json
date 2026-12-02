@@ -1,0 +1,2186 @@
+{
+  "meta": {
+    "name": "contractor-as-drawn",
+    "style": "modern-minimal",
+    "sections": [
+      {
+        "name": "long",
+        "label": "A-A",
+        "axis": "x",
+        "position_mm": 1500
+      },
+      {
+        "name": "cross_bed",
+        "label": "B-B",
+        "axis": "y",
+        "position_mm": 6900
+      }
+    ],
+    "views": [
+      {
+        "name": "exterior_front",
+        "kind": "exterior_front"
+      },
+      {
+        "name": "exterior_aerial",
+        "kind": "exterior_aerial"
+      },
+      {
+        "name": "gara",
+        "kind": "room",
+        "room_id": "gara"
+      },
+      {
+        "name": "khach",
+        "kind": "room",
+        "room_id": "khach"
+      },
+      {
+        "name": "lung",
+        "kind": "room",
+        "room_id": "sinh_hoat"
+      },
+      {
+        "name": "ngu_f2",
+        "kind": "room",
+        "room_id": "ngu_truoc_f2"
+      },
+      {
+        "name": "wc_f2",
+        "kind": "room",
+        "room_id": "wc_sau_f2"
+      },
+      {
+        "name": "ngu_f4",
+        "kind": "room",
+        "room_id": "ngu_sau_f4"
+      },
+      {
+        "name": "tho",
+        "kind": "room",
+        "room_id": "tho_f5"
+      },
+      {
+        "name": "bep_an",
+        "kind": "room",
+        "room_id": "bep_an"
+      },
+      {
+        "name": "hanh_lang_thang",
+        "kind": "room",
+        "room_id": "hall_stair"
+      },
+      {
+        "name": "san_thuong",
+        "kind": "room",
+        "room_id": "san_thuong_sau"
+      },
+      {
+        "name": "street",
+        "kind": "exterior_street"
+      }
+    ]
+  },
+  "site": {
+    "plot_width_mm": 3960,
+    "plot_depth_mm": 25000,
+    "wall_alignment": "inside",
+    "setbacks": {
+      "front_mm": 3500,
+      "rear_mm": 2500
+    },
+    "context": {
+      "neighbours": true,
+      "street_depth_mm": 6000,
+      "alley_width_mm": 4000,
+      "kerb_height_mm": 150,
+      "kerb_width_mm": 300,
+      "opposite_height_mm": 12000,
+      "opposite_depth_mm": 8000,
+      "neighbour_west_height_mm": 14000,
+      "neighbour_east_height_mm": 10500,
+      "neighbour_width_mm": 4000,
+      "neighbour_depth_mm": 20000
+    }
+  },
+  "storeys": [
+    {
+      "level": 0,
+      "name": "Ground",
+      "height_mm": 3800,
+      "stairs": {
+        "room": "stairwell",
+        "direction": "up",
+        "mode": "u_return"
+      },
+      "rooms": [
+        {
+          "id": "gara",
+          "type": "garage",
+          "name": "NƠI ĐỂ XE",
+          "level_mm": 0,
+          "rect": {
+            "x": 0,
+            "y": 3500,
+            "w": 3960,
+            "d": 4000
+          }
+        },
+        {
+          "id": "khach",
+          "type": "living",
+          "name": "P.KHÁCH",
+          "level_mm": 100,
+          "rect": {
+            "x": 0,
+            "y": 7500,
+            "w": 3960,
+            "d": 4800
+          }
+        },
+        {
+          "id": "stairwell",
+          "type": "stairwell",
+          "name": "THANG",
+          "rect": {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_stair",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 3005,
+            "y": 12300,
+            "w": 955,
+            "d": 4000
+          }
+        },
+        {
+          "id": "elevator",
+          "type": "elevator",
+          "name": "THANG MÁY",
+          "rect": {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800
+          }
+        },
+        {
+          "id": "hall_elev",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 16300,
+            "w": 1960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "wc_gf",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 18100,
+            "w": 3960,
+            "d": 1600
+          }
+        },
+        {
+          "id": "bep_an",
+          "type": "kitchen",
+          "name": "P. ĂN + BẾP",
+          "level_mm": 300,
+          "rect": {
+            "x": 0,
+            "y": 19700,
+            "w": 3960,
+            "d": 4100
+          }
+        }
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "between": [
+            "gara",
+            "khach"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "khach",
+            "stairwell"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "khach",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_stair",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "wc_gf"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_elev",
+            "wc_gf"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_gf",
+            "bep_an"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "gara",
+            "exterior"
+          ],
+          "side": "north",
+          "width_mm": 2500
+        },
+        {
+          "type": "window",
+          "between": [
+            "khach",
+            "exterior"
+          ],
+          "side": "west",
+          "width_mm": 1500,
+          "divisions": {
+            "columns": 2,
+            "rows": 1,
+            "mullion_mm": 50,
+            "transom_mm": 50
+          }
+        },
+        {
+          "type": "window",
+          "between": [
+            "bep_an",
+            "exterior"
+          ],
+          "side": "south",
+          "width_mm": 1500,
+          "divisions": {
+            "columns": 3,
+            "rows": 1,
+            "mullion_mm": 50,
+            "transom_mm": 50
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "x": 1300,
+          "y": 11200,
+          "w": 1800,
+          "d": 950,
+          "text": "Tiểu cảnh, ô lấy sáng",
+          "boxed": true
+        },
+        {
+          "x": 1580,
+          "y": 1150,
+          "w": 800,
+          "d": 700,
+          "text": "- 0.450",
+          "boxed": false
+        },
+        {
+          "x": 1280,
+          "y": 2050,
+          "w": 1400,
+          "d": 700,
+          "text": "SÂN TRƯỚC",
+          "boxed": false
+        },
+        {
+          "x": 1580,
+          "y": 24540,
+          "w": 800,
+          "d": 460,
+          "text": "+ 0.200",
+          "boxed": false
+        },
+        {
+          "x": 1430,
+          "y": 23900,
+          "w": 1100,
+          "d": 560,
+          "text": "SÂN SAU",
+          "boxed": false
+        }
+      ],
+      "facade_elements": [
+        {
+          "kind": "column",
+          "side": "north",
+          "x_mm": 300,
+          "z_mm": 0,
+          "w_mm": 300,
+          "h_mm": 3800,
+          "projection_mm": 250,
+          "id": "col_gf"
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 1200,
+          "z_mm": 200,
+          "w_mm": 150,
+          "h_mm": 3400,
+          "projection_mm": 120
+        },
+        {
+          "kind": "panel",
+          "side": "north",
+          "x_mm": 800,
+          "z_mm": 500,
+          "w_mm": 800,
+          "h_mm": 600,
+          "projection_mm": -60
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "name": "Mezzanine",
+      "height_mm": 3200,
+      "stairs": {
+        "room": "stairwell",
+        "direction": "up_and_down",
+        "mode": "u_return"
+      },
+      "rooms": [
+        {
+          "id": "stairwell",
+          "type": "stairwell",
+          "name": "THANG",
+          "rect": {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_stair",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 3005,
+            "y": 12300,
+            "w": 955,
+            "d": 4000
+          }
+        },
+        {
+          "id": "elevator",
+          "type": "elevator",
+          "name": "THANG MÁY",
+          "rect": {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800
+          }
+        },
+        {
+          "id": "hall_elev",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 16300,
+            "w": 1960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "sinh_hoat",
+          "type": "living",
+          "name": "P.SINH HOẠT",
+          "level_mm": 0,
+          "rect": {
+            "x": 0,
+            "y": 18100,
+            "w": 3960,
+            "d": 5700
+          }
+        }
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_stair",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "sinh_hoat"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_elev",
+            "sinh_hoat"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "window",
+          "between": [
+            "sinh_hoat",
+            "exterior"
+          ],
+          "side": "south",
+          "width_mm": 1500,
+          "divisions": {
+            "columns": 3,
+            "rows": 1,
+            "mullion_mm": 50,
+            "transom_mm": 50
+          }
+        }
+      ],
+      "voids": [
+        {
+          "x": 0,
+          "y": 7500,
+          "w": 3960,
+          "d": 4800,
+          "reason": ""
+        },
+        {
+          "x": 0,
+          "y": 3500,
+          "w": 3960,
+          "d": 4000,
+          "reason": ""
+        },
+        {
+          "x": 0,
+          "y": 500,
+          "w": 3960,
+          "d": 3000,
+          "reason": "SÂN TRƯỚC"
+        }
+      ],
+      "annotations": [
+        {
+          "x": 1300,
+          "y": 11200,
+          "w": 1800,
+          "d": 950,
+          "text": "Tiểu cảnh, ô lấy sáng",
+          "boxed": true
+        },
+        {
+          "x": 2560,
+          "y": 18600,
+          "w": 800,
+          "d": 600,
+          "text": "Lô gia",
+          "boxed": false
+        }
+      ],
+      "facade_elements": [
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 300,
+          "z_mm": 100,
+          "w_mm": 150,
+          "h_mm": 3000,
+          "projection_mm": 120
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 3500,
+          "z_mm": 100,
+          "w_mm": 150,
+          "h_mm": 3000,
+          "projection_mm": 120
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Floor 2",
+      "height_mm": 3400,
+      "stairs": {
+        "room": "stairwell",
+        "direction": "up_and_down",
+        "mode": "u_return"
+      },
+      "rooms": [
+        {
+          "id": "ban_cong_f2",
+          "type": "balcony",
+          "name": "BAN CÔNG",
+          "rect": {
+            "x": 0,
+            "y": 3500,
+            "w": 3960,
+            "d": 1400
+          },
+          "parapet_pattern": "slatted"
+        },
+        {
+          "id": "ngu_truoc_f2",
+          "type": "bedroom",
+          "name": "P.NGỦ",
+          "rect": {
+            "x": 0,
+            "y": 4900,
+            "w": 3960,
+            "d": 4000
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "wc_truoc_f2",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 8900,
+            "w": 1950,
+            "d": 1600
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "hall_wc_f2",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 1950,
+            "y": 8900,
+            "w": 2010,
+            "d": 1600
+          }
+        },
+        {
+          "id": "hall_front_f2",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 10500,
+            "w": 3960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "stairwell",
+          "type": "stairwell",
+          "name": "THANG",
+          "rect": {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_stair",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 3005,
+            "y": 12300,
+            "w": 955,
+            "d": 4000
+          }
+        },
+        {
+          "id": "elevator",
+          "type": "elevator",
+          "name": "THANG MÁY",
+          "rect": {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800
+          }
+        },
+        {
+          "id": "hall_elev",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 16300,
+            "w": 1960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "wc_sau_f2",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 18100,
+            "w": 3960,
+            "d": 1600
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "ngu_sau_f2",
+          "type": "bedroom",
+          "name": "P.NGỦ",
+          "rect": {
+            "x": 0,
+            "y": 19700,
+            "w": 3960,
+            "d": 4100
+          },
+          "level_mm": 0
+        }
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "between": [
+            "ban_cong_f2",
+            "ngu_truoc_f2"
+          ],
+          "width_mm": 900,
+          "align": "start"
+        },
+        {
+          "type": "window",
+          "between": [
+            "ban_cong_f2",
+            "ngu_truoc_f2"
+          ],
+          "width_mm": 1400,
+          "align": "end"
+        },
+        {
+          "type": "door",
+          "between": [
+            "ngu_truoc_f2",
+            "wc_truoc_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "ngu_truoc_f2",
+            "hall_wc_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_truoc_f2",
+            "hall_wc_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_truoc_f2",
+            "hall_front_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_wc_f2",
+            "hall_front_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f2",
+            "stairwell"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f2",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_stair",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "wc_sau_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_elev",
+            "wc_sau_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_sau_f2",
+            "ngu_sau_f2"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "window",
+          "between": [
+            "ngu_sau_f2",
+            "exterior"
+          ],
+          "side": "south",
+          "width_mm": 1500,
+          "divisions": {
+            "columns": 3,
+            "rows": 1,
+            "mullion_mm": 50,
+            "transom_mm": 50
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "x": 2560,
+          "y": 18600,
+          "w": 800,
+          "d": 600,
+          "text": "Lô gia",
+          "boxed": false
+        },
+        {
+          "x": 880,
+          "y": 10400,
+          "w": 2200,
+          "d": 1900,
+          "text": "Ô lấy sáng 2200",
+          "boxed": true
+        }
+      ],
+      "facade_elements": [
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 600,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 2000,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 3200,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "column",
+          "side": "north",
+          "x_mm": 300,
+          "z_mm": 0,
+          "w_mm": 250,
+          "h_mm": 3300,
+          "projection_mm": 200,
+          "id": "col_f2"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Floor 3",
+      "height_mm": 3400,
+      "stairs": {
+        "room": "stairwell",
+        "direction": "up_and_down",
+        "mode": "u_return"
+      },
+      "rooms": [
+        {
+          "id": "ban_cong_f3",
+          "type": "balcony",
+          "name": "BAN CÔNG",
+          "rect": {
+            "x": 0,
+            "y": 3500,
+            "w": 3960,
+            "d": 1400
+          },
+          "parapet_pattern": "slatted"
+        },
+        {
+          "id": "ngu_truoc_f3",
+          "type": "bedroom",
+          "name": "P.NGỦ",
+          "rect": {
+            "x": 0,
+            "y": 4900,
+            "w": 3960,
+            "d": 4000
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "wc_truoc_f3",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 8900,
+            "w": 1950,
+            "d": 1600
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "hall_wc_f3",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 1950,
+            "y": 8900,
+            "w": 2010,
+            "d": 1600
+          }
+        },
+        {
+          "id": "hall_front_f3",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 10500,
+            "w": 3960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "stairwell",
+          "type": "stairwell",
+          "name": "THANG",
+          "rect": {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_stair",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 3005,
+            "y": 12300,
+            "w": 955,
+            "d": 4000
+          }
+        },
+        {
+          "id": "elevator",
+          "type": "elevator",
+          "name": "THANG MÁY",
+          "rect": {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800
+          }
+        },
+        {
+          "id": "hall_elev",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 16300,
+            "w": 1960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "wc_sau_f3",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 18100,
+            "w": 3960,
+            "d": 1600
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "ngu_sau_f3",
+          "type": "bedroom",
+          "name": "P.NGỦ",
+          "rect": {
+            "x": 0,
+            "y": 19700,
+            "w": 3960,
+            "d": 4100
+          },
+          "level_mm": 0
+        }
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "between": [
+            "ban_cong_f3",
+            "ngu_truoc_f3"
+          ],
+          "width_mm": 900,
+          "align": "start"
+        },
+        {
+          "type": "window",
+          "between": [
+            "ban_cong_f3",
+            "ngu_truoc_f3"
+          ],
+          "width_mm": 1400,
+          "align": "end"
+        },
+        {
+          "type": "door",
+          "between": [
+            "ngu_truoc_f3",
+            "wc_truoc_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "ngu_truoc_f3",
+            "hall_wc_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_truoc_f3",
+            "hall_wc_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_truoc_f3",
+            "hall_front_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_wc_f3",
+            "hall_front_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f3",
+            "stairwell"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f3",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_stair",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "wc_sau_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_elev",
+            "wc_sau_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_sau_f3",
+            "ngu_sau_f3"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "window",
+          "between": [
+            "ngu_sau_f3",
+            "exterior"
+          ],
+          "side": "south",
+          "width_mm": 1500,
+          "divisions": {
+            "columns": 3,
+            "rows": 1,
+            "mullion_mm": 50,
+            "transom_mm": 50
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "x": 2560,
+          "y": 18600,
+          "w": 800,
+          "d": 600,
+          "text": "Lô gia",
+          "boxed": false
+        },
+        {
+          "x": 880,
+          "y": 10400,
+          "w": 2200,
+          "d": 1900,
+          "text": "Ô lấy sáng 2200",
+          "boxed": true
+        }
+      ],
+      "facade_elements": [
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 600,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 2000,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 3200,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "column",
+          "side": "north",
+          "x_mm": 300,
+          "z_mm": 0,
+          "w_mm": 250,
+          "h_mm": 3300,
+          "projection_mm": 200,
+          "id": "col_f3"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "name": "Floor 4",
+      "height_mm": 3400,
+      "stairs": {
+        "room": "stairwell",
+        "direction": "up_and_down",
+        "mode": "u_return"
+      },
+      "rooms": [
+        {
+          "id": "ban_cong_f4",
+          "type": "balcony",
+          "name": "BAN CÔNG",
+          "rect": {
+            "x": 0,
+            "y": 3500,
+            "w": 3960,
+            "d": 1400
+          },
+          "parapet_pattern": "slatted"
+        },
+        {
+          "id": "ngu_truoc_f4",
+          "type": "bedroom",
+          "name": "P.NGỦ",
+          "rect": {
+            "x": 0,
+            "y": 4900,
+            "w": 3960,
+            "d": 4000
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "wc_truoc_f4",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 8900,
+            "w": 1950,
+            "d": 1600
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "hall_wc_f4",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 1950,
+            "y": 8900,
+            "w": 2010,
+            "d": 1600
+          }
+        },
+        {
+          "id": "hall_front_f4",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 10500,
+            "w": 3960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "stairwell",
+          "type": "stairwell",
+          "name": "THANG",
+          "rect": {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_stair",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 3005,
+            "y": 12300,
+            "w": 955,
+            "d": 4000
+          }
+        },
+        {
+          "id": "elevator",
+          "type": "elevator",
+          "name": "THANG MÁY",
+          "rect": {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800
+          }
+        },
+        {
+          "id": "hall_elev",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 16300,
+            "w": 1960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "wc_sau_f4",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 18100,
+            "w": 3960,
+            "d": 1600
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "ngu_sau_f4",
+          "type": "bedroom",
+          "name": "P.NGỦ",
+          "rect": {
+            "x": 0,
+            "y": 19700,
+            "w": 3960,
+            "d": 4100
+          },
+          "level_mm": 0
+        }
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "between": [
+            "ban_cong_f4",
+            "ngu_truoc_f4"
+          ],
+          "width_mm": 900,
+          "align": "start"
+        },
+        {
+          "type": "window",
+          "between": [
+            "ban_cong_f4",
+            "ngu_truoc_f4"
+          ],
+          "width_mm": 1400,
+          "align": "end"
+        },
+        {
+          "type": "door",
+          "between": [
+            "ngu_truoc_f4",
+            "wc_truoc_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "ngu_truoc_f4",
+            "hall_wc_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_truoc_f4",
+            "hall_wc_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_truoc_f4",
+            "hall_front_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_wc_f4",
+            "hall_front_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f4",
+            "stairwell"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f4",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_stair",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "wc_sau_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_elev",
+            "wc_sau_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_sau_f4",
+            "ngu_sau_f4"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "window",
+          "between": [
+            "ngu_sau_f4",
+            "exterior"
+          ],
+          "side": "south",
+          "width_mm": 1500,
+          "divisions": {
+            "columns": 3,
+            "rows": 1,
+            "mullion_mm": 50,
+            "transom_mm": 50
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "x": 2560,
+          "y": 18600,
+          "w": 800,
+          "d": 600,
+          "text": "Lô gia",
+          "boxed": false
+        },
+        {
+          "x": 880,
+          "y": 10400,
+          "w": 2200,
+          "d": 1900,
+          "text": "Ô lấy sáng 2200",
+          "boxed": true
+        }
+      ],
+      "facade_elements": [
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 600,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 2000,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 3200,
+          "z_mm": 100,
+          "w_mm": 120,
+          "h_mm": 3200,
+          "projection_mm": 100
+        },
+        {
+          "kind": "column",
+          "side": "north",
+          "x_mm": 300,
+          "z_mm": 0,
+          "w_mm": 250,
+          "h_mm": 3300,
+          "projection_mm": 200,
+          "id": "col_f4"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "name": "Floor 5",
+      "height_mm": 3400,
+      "stairs": {
+        "room": "stairwell",
+        "direction": "up_and_down",
+        "mode": "u_return"
+      },
+      "rooms": [
+        {
+          "id": "ban_cong_f5",
+          "type": "balcony",
+          "name": "BAN CÔNG",
+          "rect": {
+            "x": 0,
+            "y": 3500,
+            "w": 3960,
+            "d": 1400
+          },
+          "parapet_pattern": "slatted"
+        },
+        {
+          "id": "tho_f5",
+          "type": "living",
+          "name": "P.THỜ",
+          "rect": {
+            "x": 0,
+            "y": 4900,
+            "w": 3960,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_front_f5",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 8900,
+            "w": 1960,
+            "d": 3400
+          }
+        },
+        {
+          "id": "wc_truoc_f5",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 1960,
+            "y": 8900,
+            "w": 2000,
+            "d": 1900
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "stairwell",
+          "type": "stairwell",
+          "name": "THANG",
+          "rect": {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_stair",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 3005,
+            "y": 12300,
+            "w": 955,
+            "d": 4000
+          }
+        },
+        {
+          "id": "elevator",
+          "type": "elevator",
+          "name": "THANG MÁY",
+          "rect": {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800
+          }
+        },
+        {
+          "id": "hall_elev",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 16300,
+            "w": 1960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "wc_sau_f5",
+          "type": "wc",
+          "name": "WC",
+          "rect": {
+            "x": 0,
+            "y": 18100,
+            "w": 3960,
+            "d": 1600
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "ngu_sau_f5",
+          "type": "bedroom",
+          "name": "P.NGỦ",
+          "rect": {
+            "x": 0,
+            "y": 19700,
+            "w": 3960,
+            "d": 4100
+          },
+          "level_mm": 0
+        }
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "between": [
+            "ban_cong_f5",
+            "tho_f5"
+          ],
+          "width_mm": 900,
+          "align": "start"
+        },
+        {
+          "type": "window",
+          "between": [
+            "ban_cong_f5",
+            "tho_f5"
+          ],
+          "width_mm": 1400,
+          "align": "end"
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f5",
+            "wc_truoc_f5"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "tho_f5",
+            "hall_front_f5"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_front_f5",
+            "stairwell"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_stair",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "wc_sau_f5"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_elev",
+            "wc_sau_f5"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "wc_sau_f5",
+            "ngu_sau_f5"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "window",
+          "between": [
+            "ngu_sau_f5",
+            "exterior"
+          ],
+          "side": "south",
+          "width_mm": 1500,
+          "divisions": {
+            "columns": 3,
+            "rows": 1,
+            "mullion_mm": 50,
+            "transom_mm": 50
+          }
+        }
+      ],
+      "voids": [
+        {
+          "x": 1960,
+          "y": 10800,
+          "w": 2000,
+          "d": 1500,
+          "reason": "Ô lấy sáng"
+        }
+      ],
+      "annotations": [
+        {
+          "x": 2560,
+          "y": 18600,
+          "w": 800,
+          "d": 600,
+          "text": "Lô gia",
+          "boxed": false
+        }
+      ],
+      "facade_elements": [
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 800,
+          "z_mm": 100,
+          "w_mm": 150,
+          "h_mm": 3100,
+          "projection_mm": 120
+        },
+        {
+          "kind": "fin",
+          "side": "north",
+          "x_mm": 3000,
+          "z_mm": 100,
+          "w_mm": 150,
+          "h_mm": 3100,
+          "projection_mm": 120
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "name": "Roof Terrace",
+      "height_mm": 3200,
+      "stairs": {
+        "room": "stairwell",
+        "direction": "down",
+        "mode": "u_return"
+      },
+      "rooms": [
+        {
+          "id": "san_thuong_truoc",
+          "type": "terrace",
+          "name": "SÂN THƯỢNG",
+          "rect": {
+            "x": 0,
+            "y": 3500,
+            "w": 3960,
+            "d": 8800
+          },
+          "level_mm": 0
+        },
+        {
+          "id": "stairwell",
+          "type": "stairwell",
+          "name": "THANG",
+          "rect": {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        },
+        {
+          "id": "hall_stair",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 3005,
+            "y": 12300,
+            "w": 955,
+            "d": 4000
+          }
+        },
+        {
+          "id": "elevator",
+          "type": "elevator",
+          "name": "THANG MÁY",
+          "rect": {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800
+          }
+        },
+        {
+          "id": "hall_elev",
+          "type": "hall",
+          "name": "HÀNH LANG",
+          "rect": {
+            "x": 0,
+            "y": 16300,
+            "w": 1960,
+            "d": 1800
+          }
+        },
+        {
+          "id": "san_thuong_sau",
+          "type": "terrace",
+          "name": "SÂN THƯỢNG",
+          "rect": {
+            "x": 0,
+            "y": 18100,
+            "w": 3960,
+            "d": 5700
+          },
+          "level_mm": 0
+        }
+      ],
+      "openings": [
+        {
+          "type": "door",
+          "between": [
+            "san_thuong_truoc",
+            "stairwell"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "san_thuong_truoc",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_stair"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "stairwell",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_stair",
+            "elevator"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "hall_elev"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "elevator",
+            "san_thuong_sau"
+          ],
+          "width_mm": 900
+        },
+        {
+          "type": "door",
+          "between": [
+            "hall_elev",
+            "san_thuong_sau"
+          ],
+          "width_mm": 900
+        }
+      ],
+      "roof": {
+        "type": "flat",
+        "overhang_mm": 300,
+        "rect": {
+          "x": 0,
+          "y": 12300,
+          "w": 3960,
+          "d": 5800
+        },
+        "voids": [
+          {
+            "x": 0,
+            "y": 12300,
+            "w": 3005,
+            "d": 4000
+          }
+        ],
+        "structures": [
+          {
+            "x": 1960,
+            "y": 16300,
+            "w": 2000,
+            "d": 1800,
+            "height_mm": 2000,
+            "name": "Ô KỸ THUẬT THANG MÁY"
+          }
+        ]
+      },
+      "annotations": [
+        {
+          "x": 0,
+          "y": 12300,
+          "w": 3005,
+          "d": 4000,
+          "text": "Ô lấy sáng",
+          "boxed": true
+        }
+      ],
+      "facade_elements": [
+        {
+          "kind": "band",
+          "side": "north",
+          "x_mm": 0,
+          "z_mm": 2800,
+          "w_mm": 3960,
+          "h_mm": 200,
+          "projection_mm": 150
+        },
+        {
+          "kind": "awning",
+          "side": "north",
+          "x_mm": 1000,
+          "z_mm": 2200,
+          "w_mm": 1960,
+          "h_mm": 150,
+          "projection_mm": 400
+        }
+      ]
+    }
+  ],
+  "finishes": {
+    "by_element": {
+      "wall": "plaster_painted",
+      "floor": "ceramic_tile",
+      "ceiling": "plaster_painted",
+      "parapet": "concrete_formed",
+      "frame": "aluminium",
+      "glass": "glass_clear",
+      "leaf": "wood_board",
+      "neighbour": "plaster_painted",
+      "street": "concrete_formed",
+      "ground": "concrete_formed"
+    },
+    "by_room_type": {
+      "living": "wood_board",
+      "bedroom": "wood_board",
+      "bathroom": "ceramic_tile",
+      "wc": "ceramic_tile",
+      "kitchen": "ceramic_tile"
+    },
+    "overrides": {}
+  }
+}
