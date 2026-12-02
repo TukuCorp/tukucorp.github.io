@@ -14,13 +14,13 @@
     en: {
       name: 'Tung Ho', role: 'Country Director, Allotrope Vietnam', btnReshape: 'Reshape', mDark: 'Dark', mLight: 'Light', sideSpaces: 'Spaces',
       tRight: 'Split right (Ctrl Shift O)', tDown: 'Split down (Ctrl Shift E)', tZoom: 'Zoom (Ctrl Shift Z)', tUnzoom: 'Unzoom (Ctrl Shift Z)',
-      tClose: 'Close pane (Ctrl Shift X)', tResize: 'Resize panes', footLoc: 'Tung Ho · Ho Chi Minh City', ccHudMeta: '4 spaces · 2017 → now',
+      tClose: 'Close pane (Ctrl Shift X)', tResize: 'Resize panes', footLoc: 'Tung Ho · Ho Chi Minh City', ccHudMeta: '5 spaces · 2017 → now',
       panes: 'panes'
     },
     vi: {
       name: 'Hồ Anh Tùng', role: 'Giám đốc Quốc gia, Allotrope Việt Nam', btnReshape: 'Đổi khung', mDark: 'Tối', mLight: 'Sáng', sideSpaces: 'Không gian',
       tRight: 'Chia sang phải (Ctrl Shift O)', tDown: 'Chia xuống dưới (Ctrl Shift E)', tZoom: 'Phóng to (Ctrl Shift Z)', tUnzoom: 'Thu lại (Ctrl Shift Z)',
-      tClose: 'Đóng khung (Ctrl Shift X)', tResize: 'Chỉnh cỡ khung', footLoc: 'Hồ Anh Tùng · TP. Hồ Chí Minh', ccHudMeta: '4 không gian · 2017 → nay',
+      tClose: 'Đóng khung (Ctrl Shift X)', tResize: 'Chỉnh cỡ khung', footLoc: 'Hồ Anh Tùng · TP. Hồ Chí Minh', ccHudMeta: '5 không gian · 2017 → nay',
       panes: 'khung'
     }
   };

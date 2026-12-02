@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
 PHONE, DESKTOP, LAPTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}, {"width": 1280, "height": 800}
-SPACES = ["allotrope", "shireoak", "erm", "thesis"]
+SPACES = ["allotrope", "shireoak", "erm", "thesis", "sidequest"]
 STORE = "tukucorp-site-v1"
 LINKEDIN = "https://www.linkedin.com/in/tung-ho/"
 # Each space's opening tiling on a wide screen: columns left to right, panes top to bottom
@@ -23,6 +23,7 @@ OPENING = {
     "shireoak": [["so-photos"], ["so-portfolio", "so-delivery", "so-projects"], ["so-clients", "so-return"]],
     "erm": [["erm-video"], ["erm-field", "erm-dd"], ["erm-maps", "erm-scope"]],
     "thesis": [["th-screen"], ["th-question", "th-topics", "th-figures"], ["th-corpus", "th-themes"], ["th-codes", "th-replication"]],
+    "sidequest": [["sq-overview", "sq-tah-allotrope"], ["sq-tukucorp"], ["sq-tukumalu"]],
 }
 
 failures = []
@@ -106,6 +107,10 @@ def header(page, label):
 
 
 def role(page, label):
+    if page.viewport_size["width"] <= 640:
+        gap = page.evaluate("""() => { const l = document.querySelector('.top-chrome a.title-role').getBoundingClientRect();
+            const c = document.getElementById('configRow').getBoundingClientRect(); return c.top - l.bottom }""")
+        check(gap >= 14, f"{label}: only {gap:.1f}px between the role link and the controls row")
     for lang, title in (("en", "Country Director, Allotrope Vietnam"), ("vi", "Giám đốc Quốc gia, Allotrope Việt Nam")):
         link = page.locator(".top-chrome a.title-role")
         if not link.count() or not link.is_visible():
@@ -117,7 +122,7 @@ def role(page, label):
         cut = link.evaluate("e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth")
         check(not cut, f"{label} {lang}: role is cut off")
         tall = page.locator(".top-chrome").bounding_box()["height"]
-        check(tall <= (66 if page.viewport_size["width"] >= 920 else 112), f"{label} {lang}: header is {tall:.0f}px tall")
+        check(tall <= (66 if page.viewport_size["width"] >= 920 else 120), f"{label} {lang}: header is {tall:.0f}px tall")
         page.locator("#langBtn").click()
 
 

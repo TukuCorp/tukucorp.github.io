@@ -111,8 +111,8 @@ def main():
         # 1b. Four career spaces; panes are mostly visual, load their media and fit without scrolling
         ctx, page = fresh(DESKTOP)
         names = page.locator(".nav-btn[data-space]").all_inner_texts()
-        check([n.split()[1] for n in names] == ["Allotrope", "Shire", "ERM", "Master"], f"spaces: {names}")
-        for sid in ("allotrope", "shireoak", "erm", "thesis"):
+        check([n.split()[1] for n in names] == ["Allotrope", "Shire", "ERM", "Master", "Sidequest"], f"spaces: {names}")
+        for sid in ("allotrope", "shireoak", "erm", "thesis", "sidequest"):
             if not page.locator(f'.nav-btn[data-space="{sid}"]').count():
                 check(False, f"space {sid} missing")
                 continue

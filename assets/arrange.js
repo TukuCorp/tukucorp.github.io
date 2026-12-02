@@ -45,6 +45,7 @@ window.Arrange = (function () {
 
   /* space: {tree, panes, heroes}; heroes name the pane that gets the big slot in each tiling */
   function all(space) {
+    if (space.tilings) return space.tilings; // a space can bring its own five arrangements
     var ids = space.panes.map(function (p) { return p.id; }), heroes = space.heroes || ids;
     function lead(i) {
       var hero = heroes[i % heroes.length];

@@ -119,5 +119,5 @@ window.SPACES = (function () {
     ]
   };
 
-  return [window.ALLOTROPE, shireoak, erm, thesis];
+  return [window.ALLOTROPE, shireoak, erm, thesis, window.SIDEQUEST];
 })();
