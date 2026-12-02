@@ -18,7 +18,7 @@ SPACES = {
     "shireoak": ["so-portfolio", "so-delivery", "so-projects", "so-clients"],
     "erm": ["erm-video", "erm-field", "erm-dd", "erm-maps", "erm-scope"],
     "thesis": ["th-question", "th-screen", "th-topics", "th-figures", "th-corpus", "th-themes", "th-codes", "th-replication"],
-    "sidequest": ["sq-overview", "sq-tukucorp", "sq-tukumalu", "sq-tah-allotrope"],
+    "sidequest": ["sq-overview", "sq-tah-allotrope", "sq-tstack", "sq-freecad-blender", "sq-reopt-pysam"],
 }
 OPTIONAL = {"so-photos", "so-return"}  # appear once photos are supplied
 

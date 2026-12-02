@@ -1,38 +1,16 @@
-/* Sidequest: one pane per GitHub account, one row per public repo. */
+/* Sidequest: overview of three GitHub accounts, the tah-allotrope calendar, and three repo panes. */
 .sq-src { flex: none; font-family: var(--f-mono); font-size: 0.66rem; line-height: 1.3; }
 .sq-src a { color: var(--muted); text-decoration: none; }
 .sq-src a:hover, .sq-src a:focus-visible { color: var(--accent); text-decoration: underline; }
 .sq-lbar { flex: none; display: block; width: 100%; height: 4px; border-radius: 2px; overflow: hidden; }
-.sq-list { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.sq-row { flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 2px; border-top: 1px solid var(--line); border-radius: 3px; }
-.sq-row:first-child { border-top: 0; }
-.sq-row:hover { background: var(--raised); }
-.sq-open {
-  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px;
-  color: var(--ink); text-decoration: none; font-family: var(--f-mono); font-size: 0.72rem; line-height: 1.2; padding: 2px 0;
-}
-.sq-open:hover .sq-name, .sq-open:focus-visible .sq-name { color: var(--accent); text-decoration: underline; }
-.sq-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--muted)); box-shadow: 0 0 0 1px var(--line); }
-.sq-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sq-badge {
-  flex: none; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--amber);
-  border: 1px solid var(--line); border-radius: 3px; padding: 0 3px;
-}
-.sq-meta {
-  margin-left: auto; flex: none; display: flex; align-items: center; gap: 6px;
-  color: var(--muted); font-size: 0.62rem; font-variant-numeric: tabular-nums;
-}
-.sq-site { flex: none; padding: 0 2px; color: var(--muted); text-decoration: none; font-family: var(--f-mono); font-size: 0.7rem; }
-.sq-site:hover, .sq-site:focus-visible { color: var(--accent); }
-@container (max-width: 330px) { .sq-date { display: none; } }
-@container (max-width: 250px) { .sq-lang { display: none; } }
 
+/* overview: totals, one square per repo, languages, profiles */
 .sq-kpis { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 #pane-sq-overview .pane-body { gap: 4px; }
 .sq-kpi { background: var(--raised); border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.4); padding: 4px 6px; }
 .sq-kpi b { display: block; font-family: var(--f-mono); font-size: 1rem; line-height: 1.1; font-weight: 600; color: var(--ink); }
 .sq-kpi span { display: block; font-family: var(--f-mono); font-size: 0.56rem; line-height: 1.3; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-.sq-chart { flex: 1 1 0; min-height: 42px; max-height: 240px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.sq-chart { flex: 1 1 0; min-height: 24px; max-height: 240px; display: flex; flex-direction: column; justify-content: space-evenly; }
 .sq-ow { flex: 0 0 auto; min-height: 14px; display: flex; align-items: center; gap: 8px; }
 .sq-ologin { flex: none; width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--f-mono); font-size: 0.58rem; color: var(--muted); }
 .sq-units { flex: 1 1 auto; height: 12px; min-width: 0; }
@@ -40,7 +18,63 @@
 .sq-langs { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 10px; font-family: var(--f-mono); font-size: 0.62rem; color: var(--muted); }
 .sq-lg { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .sq-lg b { margin-left: auto; font-weight: 500; color: var(--ink); }
+.sq-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--muted)); box-shadow: 0 0 0 1px var(--line); }
 .sq-cap { font-size: 0.7rem; line-height: 1.28; }
 .sq-profiles { flex: none; margin-top: auto; display: flex; flex-wrap: wrap; gap: 2px 8px; font-family: var(--f-mono); font-size: 0.6rem; }
 .sq-profiles a { color: var(--muted); text-decoration: none; }
 .sq-profiles a:hover, .sq-profiles a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+/* tah-allotrope: stat row, contribution calendar, monthly bars */
+#pane-sq-tah-allotrope .pane-body { gap: 5px; padding: 8px 12px 10px; }
+.sq-heat-top { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.sq-heat-kpi { min-width: 0; background: var(--raised); border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.4); padding: 3px 6px; }
+.sq-heat-kpi b { display: block; font-family: var(--f-mono); font-size: 0.98rem; line-height: 1.08; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sq-heat-kpi span { display: block; font-family: var(--f-mono); font-size: 0.53rem; line-height: 1.25; color: var(--muted); text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sq-heat-wrap { flex: 1 1 0; min-height: 58px; position: relative; }
+.sq-heat-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sq-month-wrap { flex: none; width: 100%; max-width: 360px; margin: 0 auto; }
+.sq-month-wrap svg { display: block; width: 100%; height: auto; }
+.sq-heat-foot { flex: none; margin: 0; font-family: var(--f-mono); font-size: 0.6rem; line-height: 1.35; color: var(--muted); }
+.sq-heat-foot a { color: var(--muted); text-decoration: none; }
+.sq-heat-foot a:hover, .sq-heat-foot a:focus-visible { color: var(--accent); text-decoration: underline; }
+.sq-cell { shape-rendering: geometricPrecision; }
+.sq-lv0 { fill: var(--line); }
+.sq-lv1 { fill: var(--accent); fill-opacity: 0.24; }
+.sq-lv2 { fill: var(--accent); fill-opacity: 0.45; }
+.sq-lv3 { fill: var(--accent); fill-opacity: 0.7; }
+.sq-lv4 { fill: var(--accent); }
+.sq-month { font-size: 6.4px; fill: var(--muted); }
+.sq-wd { font-size: 6.1px; fill: var(--muted); }
+.sq-bar { fill: var(--accent); fill-opacity: 0.62; }
+.sq-bar-hot { fill: var(--amber); fill-opacity: 0.9; }
+.sq-val { font-size: 5.9px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.sq-val-hot { fill: var(--amber); }
+.sq-mname { font-size: 5.9px; fill: var(--muted); }
+.sq-axis { stroke: var(--line); stroke-width: 0.8; }
+
+/* the three repo panes: one diagram, stat chips, one caption */
+.sq-viz { flex: 1 1 0; min-height: 0; }
+.sq-viz > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sq-eyebrow { font-size: 7px; fill: var(--muted); letter-spacing: 0.8px; }
+.sq-txt { font-size: 7.8px; fill: var(--ink); }
+.sq-sub { font-size: 6.9px; fill: var(--muted); }
+.sq-hot { font-size: 7.1px; fill: var(--accent); letter-spacing: 0.5px; }
+.sq-big { font-size: 15px; fill: var(--ink); }
+.sq-lbl { font-size: 7.6px; fill: var(--ink); }
+.sq-num { font-size: 7.6px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.sq-stk { font-size: 6.8px; fill: var(--ink); }
+.sq-chip { font-size: 7px; fill: #e8eef4; }
+.sq-pipe { font-size: 6px; fill: var(--muted); }
+.sq-rule { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+.sq-stats { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.sq-stat {
+  background: var(--raised); border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.4);
+  padding: 2px 5px; font-family: var(--f-mono); color: var(--muted); min-width: 0;
+}
+.sq-stat b { display: block; font-size: 0.8rem; line-height: 1.15; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sq-stat span { display: block; font-size: 0.5rem; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 300px) {
+  .sq-stat { padding: 2px 3px; }
+  .sq-stat b { font-size: 0.72rem; }
+  .sq-heat-kpi span { text-transform: none; }
+}

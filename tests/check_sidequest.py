@@ -1,4 +1,4 @@
-"""Browser checks for the Sidequest space: every public repo is a working link, nothing overflows.
+"""Browser checks for the Sidequest space: five panes, a real contribution calendar, three repo diagrams.
 
     python -X utf8 tests/check_sidequest.py [base-url]
 
@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
+PANES = ["sq-overview", "sq-tah-allotrope", "sq-tstack", "sq-freecad-blender", "sq-reopt-pysam"]
 
 failures = []
 
@@ -33,30 +34,64 @@ def main():
             page = ctx.new_page()
             page.set_default_timeout(5000)
             page.on("pageerror", lambda e: failures.append(f"{label}: JS error: {e}"))
+            broken = []
+            page.on("response", lambda r: broken.append(r.url) if r.status >= 400 else None)
             page.goto(BASE + "?space=sidequest")
             page.wait_for_timeout(500)
 
-            data = page.evaluate("window.REPOS")
-            want = [(a["login"], r["name"], r["url"], r["site"]) for a in data["accounts"] for r in a["repos"]]
-            rows = page.evaluate("""[...document.querySelectorAll('#pane-sq-tukucorp .sq-row, #pane-sq-tukumalu .sq-row, #pane-sq-tah-allotrope .sq-row')]
-                .map(r => { const a = r.querySelector('.sq-open'), s = r.querySelector('.sq-site');
-                return [a.getAttribute('href'), a.textContent.trim(), s && s.getAttribute('href')] })""")
-            check(len(rows) == len(want) == 23, f"{label}: {len(rows)} repo rows, want {len(want)}")
-            links = [(r[0], r[2]) for r in rows]
-            check(sorted(links) == sorted((u, s) for _, _, u, s in want), f"{label}: links differ from repos.js")
-            check(len({r[0] for r in rows}) == len(rows), f"{label}: duplicate repo links")
-            for owner, count in (("tukucorp", 12), ("tukumalu", 7), ("tah-allotrope", 4)):
-                n = page.locator(f"#pane-sq-{owner} .sq-row").count()
-                check(n == count, f"{label}: {owner} shows {n} rows, want {count}")
-                hrefs = page.evaluate(f"[...document.querySelectorAll('#pane-sq-{owner} .sq-open')].map(a => a.href)")
-                check(all(h.lower().startswith(f"https://github.com/{owner}/") for h in hrefs), f"{label}: {owner} has a link outside the account")
+            visible = page.evaluate("[...document.querySelectorAll('.pane:not([hidden])')].map(e => e.id.slice(5))")
+            check(sorted(visible) == sorted(PANES), f"{label}: panes are {sorted(visible)}")
 
-            for pid in ("sq-overview", "sq-tukucorp", "sq-tukumalu", "sq-tah-allotrope"):
+            for pid in PANES:
                 pane = page.locator(f"#pane-{pid}")
                 check(pane.is_visible(), f"{label}: {pid} is not tiled")
                 check(page.evaluate(f"!!document.querySelector('#pane-{pid} .pane-body svg')"), f"{label}: {pid} has no visual")
                 over = page.evaluate(f"(() => {{ const b = document.querySelector('#pane-{pid} .pane-body'); return b.scrollHeight - b.clientHeight }})()")
                 check(over <= 2, f"{label}: {pid} body scrolls by {over}px")
+
+            # The calendar: 346 in-span days, 179 active, counts summing to 823
+            cal = page.evaluate("""(() => {
+                const grid = [...document.querySelectorAll('#pane-sq-tah-allotrope .sq-heat rect.sq-cell')].filter(r => !r.classList.contains('sq-leg'));
+                const titles = grid.filter(r => r.querySelector('title')).map(r => r.querySelector('title').textContent);
+                const vals = titles.map(s => Number((s.match(/: (\\d+) /) || [])[1] || 0));
+                const bbox = grid.map(r => [+r.getAttribute('x'), +r.getAttribute('y'), +r.getAttribute('width'), +r.getAttribute('height')]);
+                return { cells: grid.length, titled: titles.length, sum: vals.reduce((a, b) => a + b, 0), bbox };
+            })()""")
+            check(cal["cells"] == 346, f"{label}: {cal['cells']} calendar days, want 346")
+            check(cal["titled"] == 179, f"{label}: {cal['titled']} active-day titles, want 179")
+            check(cal["sum"] == 823, f"{label}: calendar counts sum to {cal['sum']}, want 823")
+            check(all(x >= 0 and y >= 0 and x + w <= 302.01 and y + h <= 74.01 for x, y, w, h in cal["bbox"]), f"{label}: calendar cell outside the viewBox")
+            months = page.locator("#pane-sq-tah-allotrope .sq-month").count()
+            check(10 <= months <= 14, f"{label}: {months} month labels")
+            bars = page.locator("#pane-sq-tah-allotrope .sq-months rect.sq-bar").count()
+            check(bars == 13, f"{label}: {bars} monthly bars, want 13")
+            text = page.locator("#pane-sq-tah-allotrope .pane-body").inner_text()
+            for word in ("823", "179", "15", "22 Dec 2025", "github.com/tah-allotrope"):
+                check(word in text, f"{label}: tah heatmap text is missing {word!r}")
+            link = page.locator('#pane-sq-tah-allotrope a[href="https://github.com/tah-allotrope"]')
+            check(link.count() == 1 and link.get_attribute("target") == "_blank", f"{label}: tah profile link")
+
+            # The three repo panes: the real link, real numbers and real labels, one caption each
+            repos = {
+                "sq-tstack": ("https://github.com/TukuCorp/tstack", ["144", "1,365", "112", "sync.py", "secret scan", "agy"]),
+                "sq-freecad-blender": ("https://github.com/TukuCorp/freecad-blender", ["7 STOREYS", "4.0 × 25 m", "+20.60", "Blender 4.1", "204"]),
+                "sq-reopt-pysam": ("https://github.com/TukuCorp/reopt-pysam", ["DealConfig", "OnsiteResult", "OffsiteDppaResult", "244", "VIETNAM LAYER"]),
+            }
+            for pid, (url, words) in repos.items():
+                href = page.locator(f'#pane-{pid} a[href="{url}"]')
+                check(href.count() >= 1 and href.first.get_attribute("target") == "_blank", f"{label}: {pid} repo link")
+                body = page.locator(f"#pane-{pid} .pane-body").inner_text()
+                for word in words:
+                    check(word in body, f"{label}: {pid} is missing {word!r}")
+                caps = page.locator(f"#pane-{pid} .viz-cap")
+                check(caps.count() == 1, f"{label}: {pid} has {caps.count()} captions")
+                check(len(caps.inner_text()) < 190, f"{label}: {pid} caption is too long")
+            check(page.locator('#pane-sq-freecad-blender svg image').count() == 1, f"{label}: freecad render missing")
+            outside = page.evaluate("""[...document.querySelectorAll('#pane-sq-tah-allotrope svg, #pane-sq-tstack svg, #pane-sq-freecad-blender svg, #pane-sq-reopt-pysam svg')]
+                .flatMap(svg => { const vb = svg.viewBox.baseVal; return [...svg.querySelectorAll('text')].flatMap(t => {
+                    const b = t.getBBox(); return (b.x < -0.5 || b.y < -0.5 || b.x + b.width > vb.width + 0.5 || b.y + b.height > vb.height + 0.5) ? [t.textContent.trim()] : []; }) })""")
+            check(not outside, f"{label}: text outside its diagram {outside[:3]}")
+            check(not broken, f"{label}: broken requests {sorted(set(broken))[:3]}")
             check(page.evaluate("document.documentElement.scrollWidth") <= viewport["width"], f"{label}: sideways scroll")
             ctx.close()
 

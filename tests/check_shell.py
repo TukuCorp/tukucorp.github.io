@@ -23,7 +23,7 @@ OPENING = {
     "shireoak": [["so-photos"], ["so-portfolio", "so-delivery", "so-projects"], ["so-clients", "so-return"]],
     "erm": [["erm-video"], ["erm-field", "erm-dd"], ["erm-maps", "erm-scope"]],
     "thesis": [["th-screen"], ["th-question", "th-topics", "th-figures"], ["th-corpus", "th-themes"], ["th-codes", "th-replication"]],
-    "sidequest": [["sq-overview", "sq-tah-allotrope"], ["sq-tukucorp"], ["sq-tukumalu"]],
+    "sidequest": [["sq-overview", "sq-tstack"], ["sq-freecad-blender"], ["sq-tah-allotrope"], ["sq-reopt-pysam"]],
 }
 
 failures = []
