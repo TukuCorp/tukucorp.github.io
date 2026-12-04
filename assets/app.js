@@ -329,7 +329,7 @@
   setInterval(clock, 30000);
 
   /* ---------------- pokedev sprites (151 Gen-1 sheet, 16x10) ---------------- */
-  var DEX_PARTY = { allotrope: 25, shireoak: 1, erm: 131, thesis: 65, sidequest: 137 };
+  var DEX_PARTY = { allotrope: 149, shireoak: 65, erm: 6, thesis: 130, sidequest: 143 };
   var dexCurrent = DEX_PARTY[state.space] || 25;
   function spritePos(num) {
     var i = Math.max(1, Math.min(151, num)) - 1;
