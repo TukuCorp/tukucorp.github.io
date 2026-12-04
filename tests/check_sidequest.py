@@ -71,11 +71,16 @@ def main():
             link = page.locator('#pane-sq-tah-allotrope a[href="https://github.com/tah-allotrope"]')
             check(link.count() == 1 and link.get_attribute("target") == "_blank", f"{label}: tah profile link")
 
+            # Default layout: pokedev on phone, logging-glass on desktop
+            expected_layout = "pokedev" if label == "phone" else "logging-glass"
+            actual_layout = page.evaluate("document.documentElement.getAttribute('data-layout')")
+            check(actual_layout == expected_layout, f"{label}: default layout is {actual_layout!r}, want {expected_layout!r}")
+
             # The three repo panes: the real link, real numbers and real labels, one caption each
             repos = {
-                "sq-tstack": ("https://github.com/TukuCorp/tstack", ["144", "1,365", "112", "sync.py", "secret scan", "agy"]),
+                "sq-tstack": ("https://github.com/TukuCorp/tstack", ["24", "1,365", "112", "sync.py", "secret scan", "agy"]),
                 "sq-freecad-blender": ("https://github.com/TukuCorp/freecad-blender", ["7 STOREYS", "4.0 × 25 m", "+20.60", "Blender 4.1", "204"]),
-                "sq-reopt-pysam": ("https://github.com/TukuCorp/reopt-pysam", ["DealConfig", "OnsiteResult", "OffsiteDppaResult", "244", "VIETNAM LAYER"]),
+                "sq-reopt-pysam": ("https://github.com/TukuCorp/reopt-pysam", ["DealConfig", "ONSITE · BTM", "OFFSITE · DPPA", "244", "VIETNAM LAYER"]),
             }
             for pid, (url, words) in repos.items():
                 href = page.locator(f'#pane-{pid} a[href="{url}"]')
@@ -87,6 +92,7 @@ def main():
                 check(caps.count() == 1, f"{label}: {pid} has {caps.count()} captions")
                 check(len(caps.inner_text()) < 190, f"{label}: {pid} caption is too long")
             check(page.locator('#pane-sq-freecad-blender svg image').count() == 1, f"{label}: freecad render missing")
+            check(page.locator('#pane-sq-reopt-pysam svg image').count() == 1, f"{label}: reopt chart image missing")
             outside = page.evaluate("""[...document.querySelectorAll('#pane-sq-tah-allotrope svg, #pane-sq-tstack svg, #pane-sq-freecad-blender svg, #pane-sq-reopt-pysam svg')]
                 .flatMap(svg => { const vb = svg.viewBox.baseVal; return [...svg.querySelectorAll('text')].flatMap(t => {
                     const b = t.getBBox(); return (b.x < -0.5 || b.y < -0.5 || b.x + b.width > vb.width + 0.5 || b.y + b.height > vb.height + 0.5) ? [t.textContent.trim()] : []; }) })""")

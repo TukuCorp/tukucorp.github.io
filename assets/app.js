@@ -31,10 +31,17 @@
   function ids(space) { return space.panes.map(function (p) { return p.id; }); }
   function loadState() {
     var s = JSON.parse(JSON.stringify(DEFAULTS));
+    var hasSavedLayout = false;
     try {
       var saved = JSON.parse(localStorage.getItem(STORE));
-      if (saved) Object.keys(s).forEach(function (k) { if (saved[k] !== undefined) s[k] = saved[k]; });
+      if (saved) {
+        if (saved.layout !== undefined) hasSavedLayout = true;
+        Object.keys(s).forEach(function (k) { if (saved[k] !== undefined) s[k] = saved[k]; });
+      }
     } catch (e) {}
+    if (!hasSavedLayout && window.matchMedia && window.matchMedia('(max-width: 919px)').matches) {
+      s.layout = 'pokedev';
+    }
     s.layout = RENAMED[s.layout] || s.layout;
     if (LAYOUTS.indexOf(s.layout) === -1) s.layout = DEFAULTS.layout;
     if (!s.modes || typeof s.modes !== 'object') s.modes = {};

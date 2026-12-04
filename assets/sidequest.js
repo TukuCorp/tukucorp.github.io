@@ -170,12 +170,12 @@ window.SIDEQUEST = (function () {
   }
   function caption(t, en, vi) { return '<p class="viz-cap sq-cap">' + t(en, vi) + '</p>'; }
 
-  /* tstack: the mirror pipeline above, skill bars below */
+  /* tstack: the mirror pipeline above, custom skill bars below */
   function tstack(t) {
-    var bars = [['claude', 29], ['codex', 36], ['opencode', 40], ['hermes', 6], ['agy', 33]];
+    var bars = [['claude', 18], ['codex', 21], ['opencode', 21], ['hermes', 16], ['agy', 21]];
     var rows = '', y = 134;
     bars.forEach(function (b) {
-      var w = b[1] / 40 * 190, fill = b[0] === 'hermes' ? 'v-amber-fill' : 'v-accent-fill';
+      var w = b[1] / 24 * 190, fill = b[0] === 'hermes' ? 'v-amber-fill' : 'v-accent-fill';
       rows += '<text class="sq-lbl" x="8" y="' + (y + 8) + '">' + b[0] + '</text>' +
         '<rect class="v-track" x="58" y="' + y + '" width="190" height="10" rx="2"/>' +
         '<rect class="' + fill + '" x="58" y="' + y + '" width="' + w.toFixed(1) + '" height="10" rx="2"/>' +
@@ -184,7 +184,7 @@ window.SIDEQUEST = (function () {
     });
     return src('https://github.com/TukuCorp/tstack', 'github.com/TukuCorp/tstack') +
       '<div class="viz sq-viz"><svg viewBox="0 0 360 208" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
-      esc(t('tstack mirror pipeline and skill counts across five harnesses', 'Quy trình sao lưu tstack và số kỹ năng của năm công cụ')) + '">' +
+      esc(t('tstack mirror pipeline and custom skill counts across five harnesses', 'Quy trình sao lưu tstack và số kỹ năng tự viết của năm công cụ')) + '">' +
       '<defs><marker id="sq-t-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="v-accent-fill" d="M0 0L6 3L0 6z"/></marker></defs>' +
       '<rect class="v-box" x="6" y="14" width="98" height="80" rx="7"/>' +
       '<text class="sq-eyebrow" x="14" y="27">LIVE MACHINE</text>' +
@@ -211,11 +211,11 @@ window.SIDEQUEST = (function () {
       '<text class="sq-hot" x="238" y="83">' + esc(t('push only if clean', 'sạch mới đẩy lên')) + '</text>' +
       '<path class="v-flow-dash" d="M292 100H56" marker-end="url(#sq-t-ar)"/>' +
       '<text class="sq-sub" x="174" y="108" text-anchor="middle">restore.py · bootstrap.ps1</text>' +
-      '<text class="sq-eyebrow" x="8" y="124">144 SKILLS ACROSS 5 HARNESSES</text>' + rows +
+      '<text class="sq-eyebrow" x="8" y="124">24 CUSTOM SKILLS · MIRRORED TO 5 HARNESSES</text>' + rows +
       '</svg></div>' +
-      stats([['5', t('harnesses', 'công cụ')], ['144', t('skills', 'kỹ năng')], ['1,365', t('entries', 'mục')], ['112', t('commits', 'commit')]]) +
-      caption(t, 'One sanitized mirror of five coding agents: 144 skills, secret-scanned before every push.',
-        'Một bản sao đã khử thông tin mật của năm agent lập trình: 144 kỹ năng, quét khoá bí mật trước mỗi lần đẩy mã.');
+      stats([['5', t('harnesses', 'công cụ')], ['24', t('custom skills', 'kỹ năng tự viết')], ['1,365', t('entries', 'mục')], ['112', t('commits', 'commit')]]) +
+      caption(t, 'One sanitized mirror of five coding agents: 24 custom skills, secret-scanned before every push.',
+        'Một bản sao đã khử thông tin mật của năm agent lập trình: 24 kỹ năng tự viết, quét khoá bí mật trước mỗi lần đẩy mã.');
   }
 
   /* freecad-blender: proportional seven-storey stack beside a real Blender render */
@@ -258,44 +258,40 @@ window.SIDEQUEST = (function () {
         'Một tệp JSON, bảy tầng: mặt bằng, mặt đứng, phối cảnh và hồ sơ PDF cho nhà thầu từ một lần build.');
   }
 
-  /* reopt-pysam: one descriptor feeding two deal modes, over a shared Vietnam layer */
+  /* reopt-pysam: DealConfig & Vietnam layer on the left, real strike-sweep chart on the right */
   function reopt(t) {
     return src('https://github.com/TukuCorp/reopt-pysam', 'github.com/TukuCorp/reopt-pysam') +
       '<div class="viz sq-viz"><svg viewBox="0 0 360 208" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
-      esc(t('One DealConfig feeding onsite and offsite DPPA analysis', 'Một DealConfig dẫn tới phân tích tại chỗ và DPPA ngoài cơ sở')) + '">' +
-      '<title>registry: Samsung · Ninhsim · generic fallback</title>' +
-      '<defs><marker id="sq-r-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="v-accent-fill" d="M0 0L6 3L0 6z"/></marker></defs>' +
-      '<text class="sq-eyebrow" x="8" y="11">ONE DEALCONFIG · TWO MODES</text>' +
-      '<rect class="v-box-accent" x="6" y="84" width="82" height="36" rx="6"/>' +
-      '<text class="sq-txt" x="47" y="98" text-anchor="middle">DealConfig</text>' +
-      '<text class="sq-sub" x="47" y="109" text-anchor="middle">' + esc(t('one descriptor', 'một cấu hình')) + '</text>' +
-      '<path class="sq-rule" d="M88 102H104"/>' +
-      '<path class="sq-rule" d="M104 44V160"/>' +
-      '<path class="sq-rule" d="M104 44H111" marker-end="url(#sq-r-ar)"/>' +
-      '<path class="sq-rule" d="M104 160H111" marker-end="url(#sq-r-ar)"/>' +
-      '<rect class="v-box" x="114" y="24" width="104" height="42" rx="5"/>' +
-      '<text class="sq-hot" x="166" y="37" text-anchor="middle">ONSITE · BTM</text>' +
-      '<text class="sq-txt" x="166" y="50" text-anchor="middle">REopt PV + BESS</text>' +
-      '<text class="sq-sub" x="166" y="60" text-anchor="middle">vs EVN TOU</text>' +
-      '<rect class="v-box" x="114" y="140" width="104" height="42" rx="5"/>' +
-      '<text class="sq-hot" x="166" y="153" text-anchor="middle">OFFSITE · DPPA</text>' +
-      '<text class="sq-txt" x="166" y="166" text-anchor="middle">PySAM + CfD</text>' +
-      '<text class="sq-sub" x="166" y="176" text-anchor="middle">' + esc(t('strike search', 'tìm giá thực hiện')) + '</text>' +
-      '<path class="sq-rule" d="M218 45H235" marker-end="url(#sq-r-ar)"/>' +
-      '<rect class="v-box-accent" x="238" y="26" width="114" height="38" rx="5"/>' +
-      '<text class="sq-txt" x="246" y="40">OnsiteResult</text>' +
-      '<text class="sq-sub" x="246" y="51">dispatch · bill savings</text>' +
-      '<text class="sq-sub" x="246" y="60">delivered fraction</text>' +
-      '<path class="sq-rule" d="M218 161H235" marker-end="url(#sq-r-ar)"/>' +
-      '<rect class="v-box-accent" x="238" y="142" width="114" height="38" rx="5"/>' +
-      '<text class="sq-txt" x="246" y="156">OffsiteDppaResult</text>' +
-      '<text class="sq-sub" x="246" y="167">' + esc(t('recommended position', 'vị thế đề xuất')) + '</text>' +
-      '<text class="sq-sub" x="246" y="176">' + esc(t('buyer / developer split', 'chia phần mua / phát triển')) + '</text>' +
-      '<text class="sq-eyebrow" x="114" y="80">VIETNAM LAYER</text>' +
-      '<rect class="v-track" x="114" y="86" width="116" height="15" rx="2"/><text class="sq-sub" x="120" y="96.5">8,760-h EVN TOU</text>' +
-      '<rect class="v-track" x="236" y="86" width="116" height="15" rx="2"/><text class="sq-sub" x="242" y="96.5">20% export cap</text>' +
-      '<rect class="v-track" x="114" y="105" width="116" height="15" rx="2"/><text class="sq-sub" x="120" y="115.5">0.681 tCO2e/MWh</text>' +
-      '<rect class="v-track" x="236" y="105" width="116" height="15" rx="2"/><text class="sq-sub" x="242" y="115.5">CIT 20% · 25 yr</text>' +
+      esc(t('reopt-pysam: DealConfig feeding onsite and offsite DPPA analysis, with a real strike-sweep chart',
+        'reopt-pysam: DealConfig dẫn tới phân tích tại chỗ và DPPA ngoài cơ sở, kèm biểu đồ quét giá thực hiện')) + '">' +
+      '<defs><clipPath id="sq-r-clip"><rect x="132" y="16" width="222" height="132" rx="8"/></clipPath>' +
+      '<marker id="sq-r-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="v-accent-fill" d="M0 0L6 3L0 6z"/></marker></defs>' +
+      '<text class="sq-eyebrow" x="6" y="11">DEALCONFIG · 2 MODES</text>' +
+      '<rect class="v-box-accent" x="6" y="18" width="116" height="28" rx="5"/>' +
+      '<text class="sq-txt" x="64" y="30" text-anchor="middle">DealConfig</text>' +
+      '<text class="sq-sub" x="64" y="40" text-anchor="middle">' + esc(t('one descriptor', 'một cấu hình')) + '</text>' +
+      '<path class="sq-rule" d="M64 46V53" marker-end="url(#sq-r-ar)"/>' +
+      '<rect class="v-box" x="6" y="55" width="116" height="30" rx="5"/>' +
+      '<text class="sq-hot" x="14" y="67">ONSITE · BTM</text>' +
+      '<text class="sq-sub" x="14" y="78">REopt PV+BESS vs TOU</text>' +
+      '<rect class="v-box" x="6" y="91" width="116" height="30" rx="5"/>' +
+      '<text class="sq-hot" x="14" y="103">OFFSITE · DPPA</text>' +
+      '<text class="sq-sub" x="14" y="114">PySAM + CfD strike</text>' +
+      '<text class="sq-eyebrow" x="6" y="135">VIETNAM LAYER</text>' +
+      '<text class="sq-sub" x="6" y="147">8,760-h EVN TOU · 20% cap</text>' +
+      '<text class="sq-sub" x="6" y="158">0.681 tCO2e/MWh · CIT 20%</text>' +
+      '<image href="media/sq-reopt-strike.webp" x="132" y="16" width="222" height="132" preserveAspectRatio="xMidYMid meet" clip-path="url(#sq-r-clip)"/>' +
+      '<rect x="132" y="16" width="222" height="132" rx="8" fill="none" stroke="var(--line)"/>' +
+      '<rect x="132" y="128" width="222" height="20" fill="#08131f" opacity="0.78" clip-path="url(#sq-r-clip)"/>' +
+      '<text class="sq-chip" x="140" y="141.5">strike_sweep · PySAM + CfD</text>' +
+      '<text class="sq-eyebrow" x="132" y="162">' + esc(t('STRIKE SWEEP · BUYER VS DEVELOPER', 'QUÉT GIÁ THỰC HIỆN · MUA VS PHÁT TRIỂN')) + '</text>' +
+      '<rect class="v-box" x="6" y="176" width="54" height="14" rx="2"/><text class="sq-pipe" x="33" y="185.5" text-anchor="middle">DealConfig</text>' +
+      '<path class="sq-rule" d="M61 183H69" marker-end="url(#sq-r-ar)"/>' +
+      '<rect class="v-box" x="71" y="176" width="66" height="14" rx="2"/><text class="sq-pipe" x="104" y="185.5" text-anchor="middle">REopt / PySAM</text>' +
+      '<path class="sq-rule" d="M138 183H146" marker-end="url(#sq-r-ar)"/>' +
+      '<rect class="v-box" x="148" y="176" width="60" height="14" rx="2"/><text class="sq-pipe" x="178" y="185.5" text-anchor="middle">EVN + CfD</text>' +
+      '<path class="sq-rule" d="M209 183H217" marker-end="url(#sq-r-ar)"/>' +
+      '<rect class="v-box-accent" x="219" y="176" width="84" height="14" rx="2"/><text class="sq-pipe" x="261" y="185.5" text-anchor="middle">Dispatch + NPV</text>' +
       '</svg></div>' +
       stats([['2', t('modes', 'chế độ')], ['4', t('templates', 'mẫu')], ['4-layer', t('tests', 'kiểm thử')], ['244', t('commits', 'commit')]]) +
       caption(t, 'Two deal modes from one descriptor: onsite PV+BESS sizing, or offsite DPPA finance and strike search.',
@@ -304,18 +300,18 @@ window.SIDEQUEST = (function () {
 
   var ov = { id: 'sq-overview', title: ['Overview', 'Tổng quan'], tag: String(D.total), weight: 1.8, body: overview };
   var tah = { id: 'sq-tah-allotrope', title: ['tah-allotrope', 'tah-allotrope'], tag: num(T.total), weight: 1.35, body: tahPane };
-  var ts = { id: 'sq-tstack', title: ['tstack', 'tstack'], tag: '144 ' + 'skills', weight: 1.35, body: tstack };
+  var ts = { id: 'sq-tstack', title: ['tstack', 'tstack'], tag: '24 ' + 'skills', weight: 1.35, body: tstack };
   var fc = { id: 'sq-freecad-blender', title: ['freecad-blender', 'freecad-blender'], tag: '7 ' + 'floors', weight: 1.5, body: freecad };
   var re = { id: 'sq-reopt-pysam', title: ['reopt-pysam', 'reopt-pysam'], tag: '2 ' + 'modes', weight: 1.4, body: reopt };
 
   /* Five tilings; the heatmap and the three repo panes keep a wide slot wherever they sit */
   var O = 'sq-overview', A = 'sq-tah-allotrope', S = 'sq-tstack', F = 'sq-freecad-blender', R = 'sq-reopt-pysam';
   var tilings = [
+    ['down', 0.45, ['right', 0.34, O, ['right', 0.5, F, R]], ['right', 0.5, A, S]],
     ['down', 0.5, ['right', 0.5, O, A], ['right', 0.34, S, ['right', 0.5, F, R]]],
     ['right', 0.46, ['down', 0.55, A, S], ['down', 0.5, O, ['down', 0.5, F, R]]],
     ['right', 0.5, ['down', 0.5, O, F], ['down', 0.55, A, ['down', 0.5, S, R]]],
-    ['down', 0.55, ['right', 0.34, S, ['right', 0.5, A, O]], ['right', 0.5, F, R]],
-    ['down', 0.45, ['right', 0.34, O, ['right', 0.5, F, R]], ['right', 0.5, A, S]]
+    ['down', 0.55, ['right', 0.34, S, ['right', 0.5, A, O]], ['right', 0.5, F, R]]
   ];
 
   return {
