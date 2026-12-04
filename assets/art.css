@@ -87,12 +87,6 @@
 @media (max-width: 540px) {
   :root[data-layout="pokedev"] .dex-serial { display: none; }
   :root[data-layout="pokedev"] .dex-grille { display: none; }
-  :root[data-layout="pokedev"] .art-pokedex-bot { padding: 6px 8px; gap: 6px; }
-  :root[data-layout="pokedev"] .dex-party { gap: 4px; }
-  :root[data-layout="pokedev"] .dex-slot { width: 32px; height: 32px; }
-  :root[data-layout="pokedev"] .dex-slot .dex-spr { width: 28px; height: 28px; }
-  :root[data-layout="pokedev"] .dex-d-btn { width: 24px; height: 26px; }
-  :root[data-layout="pokedev"] .dex-round { width: 28px; height: 28px; font-size: 0.7rem; }
 }
 :root[data-layout="pokedev"] .dex-serial {
   font-family: var(--f-mono);
@@ -168,9 +162,30 @@
 :root[data-layout="pokedev"] .dex-b { background: #ffd07a; color: #241908; }
 :root[data-layout="pokedev"] .dex-grille { display: block; flex: none; }
 
-@media (max-width: 400px) {
-  :root[data-layout="pokedev"] .dex-grille { display: none; }
+/* Phones: d-pad and A/B cannot share one row with five party sprites (they ran past the
+   right edge at 360px). Two rows: party on top, controls underneath, each row fits at 320px. */
+@media (max-width: 560px) {
   :root[data-layout="pokedev"] .dex-serial { display: none; }
+  :root[data-layout="pokedev"] .dex-grille { display: none; }
+  :root[data-layout="pokedev"] .art-pokedex-bot {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas: "party party" "dpad ab";
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 10px;
+  }
+  :root[data-layout="pokedev"] .dex-party {
+    grid-area: party;
+    justify-self: center;
+    min-width: 0;
+    max-width: 100%;
+    gap: 5px;
+  }
+  :root[data-layout="pokedev"] .dex-slot { flex: none; }
+  :root[data-layout="pokedev"] .dex-dpad { grid-area: dpad; justify-self: start; }
+  :root[data-layout="pokedev"] .dex-ab { grid-area: ab; justify-self: end; }
 }
 
 /* ---------------- WIN98 DESKTOP & TASKBAR ART ---------------- */
