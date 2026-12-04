@@ -24,6 +24,76 @@
   gap: 8px;
 }
 :root[data-layout="pokedev"] .dex-lens-svg { display: block; height: 34px; width: auto; max-width: 150px; }
+:root[data-layout="pokedev"] .dex-top-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
+:root[data-layout="pokedev"] .dex-spr {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background-image: url('../media/dex-sprites.webp');
+  background-size: 1600% 1000%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+:root[data-layout="pokedev"] .dex-enc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 9px 0 3px;
+  background: #1a2c24;
+  border: 2px solid #4d1220;
+  border-radius: 8px;
+  color: #b7f5d2;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+:root[data-layout="pokedev"] .dex-enc:hover { border-color: #ffd07a; color: #ffd07a; }
+:root[data-layout="pokedev"] .dex-enc.pop .dex-spr { animation: dex-pop 0.24s ease-out; }
+:root[data-layout="pokedev"] .dex-party {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+:root[data-layout="pokedev"] .dex-slot {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #b7cb98;
+  border: 2px solid #16221c;
+  border-radius: 7px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+:root[data-layout="pokedev"][data-mode="dark"] .dex-slot { background: #26342e; border-color: #0e1612; }
+:root[data-layout="pokedev"] .dex-slot:hover { border-color: #ffd07a; }
+:root[data-layout="pokedev"] .dex-slot[aria-current="true"] {
+  border-color: #ffd07a;
+  box-shadow: 0 0 0 1px #ffd07a, inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+:root[data-layout="pokedev"] .dex-slot[aria-current="true"] .dex-spr { animation: dex-bob 1.6s ease-in-out infinite; }
+@keyframes dex-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes dex-pop { 0% { transform: scale(0.72); } 65% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-layout="pokedev"] .dex-slot[aria-current="true"] .dex-spr,
+  :root[data-layout="pokedev"] .dex-enc.pop .dex-spr { animation: none; }
+}
+@media (max-width: 540px) {
+  :root[data-layout="pokedev"] .dex-serial { display: none; }
+  :root[data-layout="pokedev"] .dex-grille { display: none; }
+  :root[data-layout="pokedev"] .art-pokedex-bot { padding: 6px 8px; gap: 6px; }
+  :root[data-layout="pokedev"] .dex-party { gap: 4px; }
+  :root[data-layout="pokedev"] .dex-slot { width: 32px; height: 32px; }
+  :root[data-layout="pokedev"] .dex-slot .dex-spr { width: 28px; height: 28px; }
+  :root[data-layout="pokedev"] .dex-d-btn { width: 24px; height: 26px; }
+  :root[data-layout="pokedev"] .dex-round { width: 28px; height: 28px; font-size: 0.7rem; }
+}
 :root[data-layout="pokedev"] .dex-serial {
   font-family: var(--f-mono);
   font-size: 0.68rem;

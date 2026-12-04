@@ -59,9 +59,9 @@
   </header>
 
   <!-- Layout-only art: Pokedex handheld top bezel & hinge -->
-  <div class="art-only art-pokedex-top" aria-hidden="true">
+  <div class="art-only art-pokedex-top">
     <div class="dex-lens-row">
-      <svg class="dex-lens-svg" viewBox="0 0 180 42" width="180" height="42">
+      <svg class="dex-lens-svg" viewBox="0 0 180 42" width="180" height="42" aria-hidden="true">
         <circle cx="22" cy="21" r="18" fill="#e5f4ec" stroke="#4d1220" stroke-width="2.5"/>
         <circle cx="22" cy="21" r="13" fill="#2396a8"/>
         <circle cx="17" cy="16" r="4.5" fill="#bdf4fb" opacity="0.9"/>
@@ -70,9 +70,15 @@
         <circle cx="88" cy="14" r="5" fill="#8ee06a" stroke="#4d1220" stroke-width="1.5"/>
         <rect x="52" y="26" width="118" height="4" rx="2" fill="#641b2b"/>
       </svg>
-      <span class="dex-serial">DEX-04 // VN</span>
+      <div class="dex-top-r">
+        <button class="dex-enc" id="dexEncounter" type="button" title="Wild encounter" aria-label="Wild encounter: cycle sprite">
+          <span class="dex-spr" id="dexEncSpr" aria-hidden="true"></span>
+          <span class="dex-enc-id" id="dexEncId">#025</span>
+        </button>
+        <span class="dex-serial" aria-hidden="true">DEX-04 // VN</span>
+      </div>
     </div>
-    <svg class="dex-hinge-svg" viewBox="0 0 400 14" preserveAspectRatio="none">
+    <svg class="dex-hinge-svg" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 12 L135 12 L160 2 L400 2" fill="none" stroke="#4d1220" stroke-width="3"/>
       <path d="M0 10 L134 10 L159 0 L400 0" fill="none" stroke="#c94b5d" stroke-width="1.5"/>
     </svg>
@@ -115,13 +121,14 @@
         <div class="tiles" id="tiles"></div>
       </main>
 
-      <!-- Layout-only art: Pokedex handheld bottom controls (D-pad, A/B, speaker grille) -->
+      <!-- Layout-only art: Pokedex handheld bottom controls (D-pad, party bar, A/B, speaker grille) -->
       <div class="art-only art-pokedex-bot" aria-label="Handheld controls">
         <div class="dex-dpad">
           <button class="dex-d-btn" type="button" data-dex-step="-1" aria-label="Previous space">◀</button>
           <span class="dex-d-mid" aria-hidden="true"></span>
           <button class="dex-d-btn" type="button" data-dex-step="1" aria-label="Next space">▶</button>
         </div>
+        <div class="dex-party" id="dexParty" role="group" aria-label="Space party"></div>
         <div class="dex-ab">
           <button class="dex-round dex-b" type="button" data-dex-act="reshape" aria-label="Reshape">B</button>
           <button class="dex-round dex-a" type="button" data-dex-act="split" aria-label="Split pane">A</button>

@@ -161,7 +161,7 @@
       b.setAttribute('aria-pressed', id === zoom ? 'true' : 'false');
       b.classList.toggle('closed', open.indexOf(id) === -1);
     });
-    each('.cc-slot[data-space]', function (b) { b.setAttribute('aria-current', b.getAttribute('data-space') === sp.id ? 'true' : 'false'); });
+    each('.cc-slot[data-space], .dex-slot[data-space]', function (b) { b.setAttribute('aria-current', b.getAttribute('data-space') === sp.id ? 'true' : 'false'); });
     Panes.updateTools(tiles, open.length, sp.panes.length, !!zoom, { right: d.tRight, down: d.tDown, zoom: d.tZoom, unzoom: d.tUnzoom, close: d.tClose });
     each('[data-cc-act="split"], [data-dex-act="split"]', function (b) { b.disabled = open.length >= sp.panes.length; });
     $('stageStatus').textContent = name(sp.name) + ' · ' + state.layout + ' · ' + currentMode() + ' · ' + open.length + ' ' + d.panes;
@@ -183,6 +183,7 @@
   function openSpace(id) {
     state.space = id;
     view().zoom = false;
+    setEncounter(DEX_PARTY[id] || 25, false);
     renderNav();
     redraw();
   }
@@ -286,10 +287,17 @@
   on('[data-set-layout]', function (b) { setLayout(b.getAttribute('data-set-layout')); });
   on('[data-set-mode]', function (b) { setMode(b.getAttribute('data-set-mode')); });
   on('button[data-space]', function (b) { openSpace(b.getAttribute('data-space')); });
-  on('#reshapeBtn, #w98StartBtn, [data-dex-act="reshape"], [data-cc-act="reshape"]', reshape);
+  on('#reshapeBtn, #w98StartBtn, [data-dex-act="reshape"], [data-cc-act="reshape"]', function () {
+    reshape();
+    if (state.layout === 'pokedev') wildEncounter();
+  });
   on('#langBtn', toggleLang);
   on('[data-dex-step]', function (b) { stepSpace(parseInt(b.getAttribute('data-dex-step'), 10)); });
-  on('[data-dex-act="split"], [data-cc-act="split"]', function () { paneAct(view().focus, 'right'); });
+  on('[data-dex-act="split"], [data-cc-act="split"]', function () {
+    paneAct(view().focus, 'right');
+    if (state.layout === 'pokedev') wildEncounter();
+  });
+  on('#dexEncounter', wildEncounter);
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
@@ -320,7 +328,46 @@
   clock();
   setInterval(clock, 30000);
 
+  /* ---------------- pokedev sprites (151 Gen-1 sheet, 16x10) ---------------- */
+  var DEX_PARTY = { allotrope: 25, shireoak: 1, erm: 131, thesis: 65, sidequest: 137 };
+  var dexCurrent = DEX_PARTY[state.space] || 25;
+  function spritePos(num) {
+    var i = Math.max(1, Math.min(151, num)) - 1;
+    return ((i % 16) / 15 * 100).toFixed(4) + '% ' + (Math.floor(i / 16) / 9 * 100).toFixed(4) + '%';
+  }
+  function setEncounter(num, animate) {
+    dexCurrent = num;
+    var spr = $('dexEncSpr'), idEl = $('dexEncId'), btn = $('dexEncounter');
+    if (spr) spr.style.backgroundPosition = spritePos(num);
+    if (idEl) idEl.textContent = '#' + String(num).padStart(3, '0');
+    if (btn && animate) {
+      btn.classList.remove('pop');
+      void btn.offsetWidth;
+      btn.classList.add('pop');
+    }
+  }
+  function wildEncounter() {
+    var next = dexCurrent;
+    while (next === dexCurrent) next = 1 + Math.floor(Math.random() * 151);
+    setEncounter(next, true);
+  }
+  function buildDexParty() {
+    var host = $('dexParty');
+    if (!host) return;
+    host.innerHTML = SPACES.map(function (sp) {
+      var n = DEX_PARTY[sp.id] || 25;
+      return '<button class="dex-slot" type="button" data-space="' + sp.id + '" title="' + name(sp.name) + ' · #' + String(n).padStart(3, '0') +
+        '" aria-label="' + name(sp.name) + '"><span class="dex-spr" style="background-position:' + spritePos(n) + '" aria-hidden="true"></span></button>';
+    }).join('');
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-space]');
+      if (b) openSpace(b.getAttribute('data-space'));
+    });
+    setEncounter(DEX_PARTY[state.space] || 25, false);
+  }
+
   buildPanes();
+  buildDexParty();
   writeContent();
   renderNav();
   apply();
