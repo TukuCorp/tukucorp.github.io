@@ -1,0 +1,24 @@
+{
+  "task": "contribution calendar refresh",
+  "claims": [
+    {
+      "id": "page",
+      "claim": "the Sidequest calendar draws exactly what the data file holds, in its box, with no overlapping month labels",
+      "run": "python -X utf8 tests/check_sidequest.py",
+      "expect_output": "^0 failure"
+    },
+    {
+      "id": "panes",
+      "claim": "pane layouts still pass",
+      "run": "python -X utf8 tests/check_panes.py",
+      "expect_output": "^0 failure"
+    },
+    {
+      "id": "guard",
+      "claim": "--push refuses to run over uncommitted work",
+      "run": "d=$(mktemp -d) && git clone -q . \"$d/c\" && mkdir -p \"$d/c/scripts\" && cp scripts/update_contributions.py \"$d/c/scripts/\" && cd \"$d/c\" && echo x >> README.md && python -X utf8 scripts/update_contributions.py --push",
+      "expect_exit": 1,
+      "expect_output": "not pushing: there are uncommitted changes"
+    }
+  ]
+}

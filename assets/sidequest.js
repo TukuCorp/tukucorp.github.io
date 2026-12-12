@@ -1,5 +1,5 @@
 /* Sidequest: three GitHub accounts, one tah-allotrope contribution calendar, and three visual repo panes.
-   Repo data in repos.js; the calendar was fetched 2026-12-02 into the same file. */
+   Repo data in repos.js; scripts/update_contributions.py refreshes the calendar in the same file. */
 window.SIDEQUEST = (function () {
   var D = window.REPOS, T = window.TAH;
   var LANG = { HTML: '#e34c26', TypeScript: '#3178c6', JavaScript: '#e8d44d', Python: '#3572a5', C: '#8a8a8a' };
@@ -68,7 +68,8 @@ window.SIDEQUEST = (function () {
   function level(n) { return n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 5 ? 3 : 4; }
 
   function calendar(t) {
-    var X = 22, PAD = 5.58, CELL = 4.8, TOP = 13;
+    /* A full year is up to 53 columns; shrink the step so they all fit the 302-wide box */
+    var X = 22, PAD = Math.min(5.58, (302 - X) / T.weeks.length), CELL = PAD * 0.86, TOP = 13;
     var cells = '', months = '', prevMonth = '', prevX = null;
     T.weeks.forEach(function (w, i) {
       var first = dayISO(w[0], 0), inside = false, monthKey = null;
@@ -79,7 +80,7 @@ window.SIDEQUEST = (function () {
         if (out) return;
         var lv = level(c), x = X + i * PAD, y = TOP + r * PAD;
         cells += '<rect class="sq-cell sq-lv' + lv + '" x="' + x.toFixed(2) + '" y="' + y.toFixed(2) +
-          '" width="' + CELL + '" height="' + CELL + '" rx="1"' +
+          '" width="' + CELL.toFixed(2) + '" height="' + CELL.toFixed(2) + '" rx="1"' +
           (c ? '><title>' + esc(iso + ': ' + c + ' ' + t('contribution', 'đóng góp') + (c === 1 ? '' : 's')) + '</title></rect>' : '/>');
       });
       if (!inside) return;
@@ -87,8 +88,8 @@ window.SIDEQUEST = (function () {
       if (monthKey && monthKey !== prevMonth) {
         var label = MONTH[Number(monthKey.slice(5, 7)) - 1];
         var xm = X + i * PAD, anchor = 'start';
-        if (xm > 270) { anchor = 'end'; }
-        if (prevX === null || xm - prevX >= PAD * 3.6) {
+        if (xm > 288) { anchor = 'end'; } /* a label is about 13 wide */
+        if (prevX === null || xm - (anchor === 'end' ? 13 : 0) - prevX >= PAD * 3.6) {
           months += '<text class="sq-month" x="' + xm.toFixed(2) + '" y="8" text-anchor="' + anchor + '">' + label + '</text>';
           prevMonth = monthKey;
           prevX = xm;
@@ -109,6 +110,12 @@ window.SIDEQUEST = (function () {
       'Đóng góp của tah-allotrope: ' + num(T.total) + ' trong ' + T.spanDays + ' ngày, ngày cao nhất ' + T.maxDay);
     return '<svg class="sq-heat" viewBox="0 0 302 74" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(aria) + '">' +
       months + weekdays + cells + legend + '</svg>';
+  }
+
+  /* '2026-12-02' as '2 Dec 2026' or '2/12/2026' */
+  function dayName(t, iso) {
+    var p = iso.split('-').map(Number);
+    return t(p[2] + ' ' + MONTH[p[1] - 1] + ' ' + p[0], p[2] + '/' + p[1] + '/' + p[0]);
   }
 
   /* Monthly totals, computed from the embedded daily counts */
@@ -137,16 +144,16 @@ window.SIDEQUEST = (function () {
         '" width="' + bw.toFixed(2) + '" height="' + h.toFixed(2) + '" rx="1"/>';
       if (r.n) out += '<text class="sq-val' + (hot ? ' sq-val-hot' : '') + '" x="' + (x + bw / 2).toFixed(2) + '" y="' + (y - 2.2).toFixed(2) + '" text-anchor="middle">' + r.n + '</text>';
       var mon = MONTH[Number(r.key.slice(5, 7)) - 1];
-      var lab = i === 0 ? mon + ' 25' : i === rows.length - 1 ? mon + ' 26' : mon;
+      var lab = i === 0 || i === rows.length - 1 ? mon + ' ' + r.key.slice(2, 4) : mon;
       out += '<text class="sq-mname" x="' + (x + bw / 2).toFixed(2) + '" y="52" text-anchor="middle">' + lab + '</text>';
     });
     out += '<line class="sq-axis" x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '"/>';
     return '<svg class="sq-months" viewBox="0 0 302 56" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
-      esc(t('Contributions per month, December 2025 to December 2026', 'Đóng góp theo tháng, tháng 12/2025 đến tháng 12/2026')) + '">' + out + '</svg>';
+      esc(t('Contributions per month, ', 'Đóng góp theo tháng, ') + dayName(t, T.start) + ' → ' + dayName(t, T.end)) + '">' + out + '</svg>';
   }
 
   function tahPane(t) {
-    var range = t('22 Dec 2025 → 2 Dec 2026', '22/12/2025 → 2/12/2026');
+    var range = dayName(t, T.start) + ' → ' + dayName(t, T.end);
     return '<div class="sq-heat-top">' +
       '<div class="sq-heat-kpi"><b>' + num(T.total) + '</b><span>' + esc(t('contributions', 'đóng góp')) + '</span></div>' +
       '<div class="sq-heat-kpi"><b>' + T.activeDays + '</b><span>' + esc(t('active days', 'ngày có đóng góp')) + '</span></div>' +
@@ -155,8 +162,8 @@ window.SIDEQUEST = (function () {
       '<div class="sq-month-wrap">' + monthBars(t) + '</div>' +
       '<p class="sq-heat-foot">' + esc(range) + ' · ' + T.publicCommits + ' ' + esc(t('public commits', 'commit công khai')) +
       ' · <a href="' + esc(T.url) + '" target="_blank" rel="noopener">github.com/' + esc(T.user) + ' ↗</a></p>' +
-      '<p class="viz-cap sq-cap">' + t('Each square is a day, darker for more contributions; the calendar was fetched on 2 Dec 2026.',
-        'Mỗi ô là một ngày, càng đậm càng nhiều đóng góp; lịch lấy ngày 2/12/2026.') + '</p>';
+      '<p class="viz-cap sq-cap">' + t('Each square is a day, darker for more contributions; the calendar was fetched on ',
+        'Mỗi ô là một ngày, càng đậm càng nhiều đóng góp; lịch lấy ngày ') + dayName(t, T.fetched) + '.' + '</p>';
   }
 
   /* ---------------- shared bits for the three repo panes ---------------- */

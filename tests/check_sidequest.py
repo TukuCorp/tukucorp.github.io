@@ -5,6 +5,7 @@
 Defaults to the local index.html. Exit 1 on any failure.
 """
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -20,6 +21,10 @@ failures = []
 def check(ok, msg):
     if not ok:
         failures.append(msg)
+
+
+def day(d):
+    return f"{d.day} {d:%b %Y}"
 
 
 def main():
@@ -49,7 +54,14 @@ def main():
                 over = page.evaluate(f"(() => {{ const b = document.querySelector('#pane-{pid} .pane-body'); return b.scrollHeight - b.clientHeight }})()")
                 check(over <= 2, f"{label}: {pid} body scrolls by {over}px")
 
-            # The calendar: 346 in-span days, 179 active, counts summing to 823
+            # The calendar: what is drawn has to match the data file, and the file has to match itself
+            tah = page.evaluate("window.TAH")
+            start, end = date.fromisoformat(tah["start"]), date.fromisoformat(tah["end"])
+            span = (end - start).days + 1
+            in_span = [c for w, days in tah["weeks"] for i, c in enumerate(days)
+                       if start <= date.fromisoformat(w) + timedelta(days=i) <= end]
+            check(len(in_span) == span == tah["spanDays"] <= 366, f"{label}: {len(in_span)} days of data for a {span}-day range")
+            check(sum(in_span) == tah["total"] > 0, f"{label}: daily counts sum to {sum(in_span)}, total says {tah['total']}")
             cal = page.evaluate("""(() => {
                 const grid = [...document.querySelectorAll('#pane-sq-tah-allotrope .sq-heat rect.sq-cell')].filter(r => !r.classList.contains('sq-leg'));
                 const titles = grid.filter(r => r.querySelector('title')).map(r => r.querySelector('title').textContent);
@@ -57,16 +69,20 @@ def main():
                 const bbox = grid.map(r => [+r.getAttribute('x'), +r.getAttribute('y'), +r.getAttribute('width'), +r.getAttribute('height')]);
                 return { cells: grid.length, titled: titles.length, sum: vals.reduce((a, b) => a + b, 0), bbox };
             })()""")
-            check(cal["cells"] == 346, f"{label}: {cal['cells']} calendar days, want 346")
-            check(cal["titled"] == 179, f"{label}: {cal['titled']} active-day titles, want 179")
-            check(cal["sum"] == 823, f"{label}: calendar counts sum to {cal['sum']}, want 823")
+            check(cal["cells"] == span, f"{label}: {cal['cells']} calendar days, want {span}")
+            check(cal["titled"] == tah["activeDays"], f"{label}: {cal['titled']} active-day titles, want {tah['activeDays']}")
+            check(cal["sum"] == tah["total"], f"{label}: calendar counts sum to {cal['sum']}, want {tah['total']}")
             check(all(x >= 0 and y >= 0 and x + w <= 302.01 and y + h <= 74.01 for x, y, w, h in cal["bbox"]), f"{label}: calendar cell outside the viewBox")
             months = page.locator("#pane-sq-tah-allotrope .sq-month").count()
             check(10 <= months <= 14, f"{label}: {months} month labels")
+            clash = page.evaluate("""(() => { const b = [...document.querySelectorAll('#pane-sq-tah-allotrope .sq-month')].map(t => [t.textContent, t.getBBox()]);
+                return b.slice(1).filter((m, i) => m[1].x < b[i][1].x + b[i][1].width + 1).map(m => m[0]) })()""")
+            check(not clash, f"{label}: month labels overlap at {clash}")
             bars = page.locator("#pane-sq-tah-allotrope .sq-months rect.sq-bar").count()
-            check(bars == 13, f"{label}: {bars} monthly bars, want 13")
+            want_bars = (end.year - start.year) * 12 + end.month - start.month + 1
+            check(bars == want_bars, f"{label}: {bars} monthly bars, want {want_bars}")
             text = page.locator("#pane-sq-tah-allotrope .pane-body").inner_text()
-            for word in ("823", "179", "15", "22 Dec 2025", "github.com/tah-allotrope"):
+            for word in (f"{tah['total']:,}", str(tah["activeDays"]), str(tah["streak"]), day(start), day(end), "github.com/tah-allotrope"):
                 check(word in text, f"{label}: tah heatmap text is missing {word!r}")
             link = page.locator('#pane-sq-tah-allotrope a[href="https://github.com/tah-allotrope"]')
             check(link.count() == 1 and link.get_attribute("target") == "_blank", f"{label}: tah profile link")

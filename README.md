@@ -18,6 +18,7 @@ The site is a static HTML, CSS, and vanilla JavaScript application with no build
 | `assets/` | Modular JS (`app.js`, `panes.js`, `charts3d.js`, `charts-allotrope.js`, `repos.js`, `content.js`, `data.js`) and CSS (`base.css`, `glass.css`, `panes.css`, `reel.css`, `art.css`) |
 | `media/` | Sprites and static media assets |
 | `tests/` | Python verification suite (`check_site.py`, `check_panes.py`, `check_shell.py`, `check_sidequest.py`, `check_media.py`) |
+| `scripts/` | `update_contributions.py`, which refreshes the Sidequest contribution calendar |
 | `reports/` | Verification logs and rendered screenshots |
 
 ## Local preview and checks
@@ -39,3 +40,12 @@ python tests/check_shell.py
 python tests/check_sidequest.py
 python tests/check_media.py
 ```
+
+## Refreshing the contribution calendar
+
+```powershell
+python scripts/update_contributions.py          # rewrite the data in assets/repos.js
+python scripts/update_contributions.py --push   # also run the Sidequest check, commit and push
+```
+
+It shows the last year of `tah-allotrope`'s public GitHub calendar. With `--push` it first catches up with `origin/main`, and stops if files are uncommitted, local commits are unpushed, or the check fails.
