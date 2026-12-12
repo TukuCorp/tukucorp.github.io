@@ -4,19 +4,11 @@ Personal website for Tung Ho (clean energy finance, Vietnam), published via GitH
 
 The site is a static HTML, CSS, and vanilla JavaScript application with no build step. Desktop visitors get an interactive pane-based sidequest layout with 3D and Allotrope charts; mobile screens default to the PokeDev interactive view with a 151-sprite party bar and touch controls sized down to 320px width.
 
-```mermaid
-flowchart LR
-    HTML["index.html"]
-    Assets["assets/ (panes, charts3d, repos, styles)"]
-    Media["media/ (sprites and images)"]
-    Tests["tests/ (Python DOM and layout checks)"]
-    Pages["GitHub Pages"]
-
-    HTML --> Assets
-    HTML --> Media
-    Assets --> Pages
-    Tests -. verifies .-> HTML
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg">
+  <img alt="Architecture diagram" src=".github/assets/architecture-light.svg">
+</picture>
 
 ## Repository layout
 
