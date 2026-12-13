@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wife + Baby Health — 2026-12-13</title>
+<style>
+:root{--paper:#faf6f0;--card:#fffdf9;--ink:#2b2620;--mut:#6f6455;--line:#e7ddd2;
+--mom:#b85c38;--mom2:#7a8b6f;--baby:#1f7a8c;--baby2:#d9a441;--red:#b42318;--redbg:#fdf0ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Segoe UI',Tahoma,-apple-system,sans-serif;font-size:16.5px;line-height:1.5}
+h1,h2,h3,.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.topbar{position:sticky;top:0;z-index:50;background:#fffdf9;border-bottom:2px solid var(--ink);
+display:flex;align-items:center;gap:10px;padding:8px 14px}
+.topbar .brand{font-family:-apple-system,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.langbtn{font-family:-apple-system,sans-serif;font-size:16px;font-weight:700;border:2px solid var(--ink);
+background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:44px}
+.langbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.hero h1{font-size:34px;line-height:1.15;margin:6px 0 8px}
+.hero p{margin:4px 0;color:var(--mut)}
+.pill{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-size:14px;margin:2px 3px 2px 0;font-family:-apple-system,sans-serif}
+h2{font-size:24px;margin:34px 0 12px;border-bottom:3px solid var(--ink);padding-bottom:6px}
+h2.momh{border-color:var(--mom)} h2.babyh{border-color:var(--baby)}
+h3{font-size:17px;margin:18px 0 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mom);border-radius:12px;padding:12px}
+.tile.baby{border-top-color:var(--baby)}
+.tile.warn{border-top-color:var(--red);background:var(--redbg)}
+.tile .lab{font-family:-apple-system,sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.tile .val{font-size:26px;font-weight:800;font-family:-apple-system,sans-serif;margin:4px 0 2px}
+.tile .sub{font-size:13px;color:var(--mut);font-family:-apple-system,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card.mom{border-left:6px solid var(--mom)} .card.baby{border-left:6px solid var(--baby)}
+.card.red{border:2px solid var(--red);background:var(--redbg)}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-family:-apple-system,sans-serif;font-size:13px;margin:4px 0 8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.axislbl{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:12px;color:var(--mut)}
+ul{margin:6px 0;padding-left:20px} li{margin:4px 0}
+.bar{height:14px;background:#efe7dc;border-radius:7px;overflow:hidden;margin:6px 0 2px}
+.barfill{height:100%}
+.labrow{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;font-family:-apple-system,sans-serif;font-size:14px;margin:8px 0}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.road .card{margin:0}
+.chip{display:inline-block;font-family:-apple-system,sans-serif;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff}
+.badge{display:inline-block;font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.bv{background:#1e7d46;color:#fff} .bp{background:#d9a441;color:#2b2620} .bc{background:#8a7f72;color:#fff}
+.fn{font-size:13px;font-family:-apple-system,sans-serif;color:var(--mut)}
+.fn a{color:var(--baby);word-break:break-word}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.check{list-style:none;padding-left:0} .check li::before{content:"☐ ";font-weight:700}
+.note{font-size:14px;color:var(--mut);font-family:-apple-system,sans-serif}
+@media(max-width:700px){.grid2,.road{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}
+.hero h1{font-size:27px}.labrow{grid-template-columns:110px 1fr 84px}}
+@media(max-width:420px){.topbar{padding:8px 10px}.langbtn{padding:8px 14px}}
+@media print{.topbar{position:static}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand"><span class="en">Mom + Baby · 13 Dec 2026</span><span class="vi" hidden>Mẹ + Bé · 13/12/2026</span></span>
+  <span class="spacer"></span>
+  <button class="langbtn" id="btnEN" aria-pressed="true">EN</button>
+  <button class="langbtn" id="btnVI" aria-pressed="false">VI</button>
+</div>
+<div class="wrap">
+
+<header class="hero">
+  <h1><span class="en">Linh &amp; baby — health, last 30 days</span><span class="vi" hidden>Linh &amp; bé — sức khoẻ, 30 ngày qua</span></h1>
+  <p><span class="en">Report date 13 Dec 2026 · Mom&rsquo;s log to 12 Dec · Baby&rsquo;s log to 5 Dec · HCMC</span><span class="vi" hidden>Ngày báo cáo 13/12/2026 · Nhật ký mẹ đến 12/12 · Nhật ký bé đến 05/12 · TP.HCM</span></p>
+  <p><span class="pill"><span class="en">Linh — 7 months postpartum, not breastfeeding</span><span class="vi" hidden>Linh — 7 tháng sau sinh, không cho bú</span></span>
+     <span class="pill"><span class="en">Baby boy — born 8 May 2026 (219 days)</span><span class="vi" hidden>Bé trai — sinh 08/05/2026 (219 ngày)</span></span>
+     <span class="pill">Enfamil Enspire Optimum</span></p>
+  <p class="note"><span class="en">Mom&rsquo;s scores are observer-rated (partner fills the nightly form). Trend within the same observer is the signal — not a validated self-report. [1]</span><span class="vi" hidden>Điểm của mẹ do người quan sát ghi (chồng điền phiếu hằng đêm). Chỉ xu hướng theo cùng một người quan sát mới có ý nghĩa — không phải phiếu tự chấm đã chuẩn hoá. [1]</span></p>
+</header>
+
+<!-- ============ DASHBOARD ============ -->
+<h2 class="sans"><span class="en">At a glance</span><span class="vi" hidden>Tổng quan nhanh</span></h2>
+<div class="grid2">
+  <section>
+    <h3 style="color:var(--mom)"><span class="en">Mom — Linh</span><span class="vi" hidden>Mẹ — Linh</span></h3>
+    <div class="tiles">
+      <div class="tile"><div class="lab"><span class="en">Sleep / night</span><span class="vi" hidden>Ngủ / đêm</span></div><div class="val">7.65 h</div><div class="sub"><span class="en">mean, last 14 d · 0 nights &lt;7 h</span><span class="vi" hidden>trung bình 14 ngày · 0 đêm &lt;7 giờ</span><br><span class="en">30 d mean</span><span class="vi" hidden>Trung bình 30 ngày</span> 7.26 h</div></div>
+      <div class="tile"><div class="lab"><span class="en">Distress load</span><span class="vi" hidden>Mức khó chịu</span></div><div class="val">2.15<span style="font-size:15px;color:var(--mut)"> /18</span></div><div class="sub"><span class="en">last 14 d · was 3.77 in mid-Nov</span><span class="vi" hidden>14 ngày · giữa tháng 11 là 3,77</span></div></div>
+      <div class="tile"><div class="lab">EPDS · GAD-7</div><div class="val">3 · 3</div><div class="sub"><span class="en">5 Dec · item 10 = 0</span><span class="vi" hidden>05/12 · mục 10 = 0</span></div></div>
+      <div class="tile"><div class="lab"><span class="en">Day sweat</span><span class="vi" hidden>Mồ hôi ngày</span></div><div class="val">1.31<span style="font-size:15px;color:var(--mut)"> /3</span></div><div class="sub"><span class="en">night sweat</span><span class="vi" hidden>mồ hôi đêm</span> 0.46/3</div></div>
+      <div class="tile warn"><div class="lab"><span class="en">Blood pressure</span><span class="vi" hidden>Huyết áp</span></div><div class="val">0 / 92</div><div class="sub"><span class="en">days ever recorded</span><span class="vi" hidden>ngày từng ghi</span></div></div>
+      <div class="tile"><div class="lab"><span class="en">Weight</span><span class="vi" hidden>Cân nặng</span></div><div class="val">54.5 kg</div><div class="sub"><span class="en">10 Dec · BMI 20.8 (23 Nov)</span><span class="vi" hidden>10/12 · BMI 20,8 (23/11)</span></div></div>
+    </div>
+  </section>
+  <section>
+    <h3 style="color:var(--baby)"><span class="en">Baby — boy, 7 months</span><span class="vi" hidden>Bé — trai, 7 tháng</span></h3>
+    <div class="tiles">
+      <div class="tile baby"><div class="lab"><span class="en">Milk / day</span><span class="vi" hidden>Sữa / ngày</span></div><div class="val">945.7<span style="font-size:15px;color:var(--mut)"> ml</span></div><div class="sub"><span class="en">last 14 d · 30 d: </span><span class="vi" hidden>14 ngày · 30 ngày: </span>911.5 ml</div></div>
+      <div class="tile baby"><div class="lab"><span class="en">Feeds / day</span><span class="vi" hidden>Số cữ / ngày</span></div><div class="val">4</div><div class="sub"><span class="en">all daytime now</span><span class="vi" hidden>nay toàn ban ngày</span></div></div>
+      <div class="tile baby"><div class="lab"><span class="en">Night milk</span><span class="vi" hidden>Sữa đêm</span></div><div class="val">0 ml</div><div class="sub"><span class="en">last 14 d · 18:00–06:00</span><span class="vi" hidden>14 ngày · 18:00–06:00</span></div></div>
+      <div class="tile baby"><div class="lab"><span class="en">Overnight gap*</span><span class="vi" hidden>Khoảng đêm*</span></div><div class="val">~13 h</div><div class="sub"><span class="en">last feed ~17:00 → first ~06:30</span><span class="vi" hidden>cữ cuối ~17:00 → cữ đầu ~06:30</span></div></div>
+      <div class="tile baby warn"><div class="lab"><span class="en">Last weight</span><span class="vi" hidden>Cân nặng gần nhất</span></div><div class="val">7.3 kg</div><div class="sub"><span class="en">11 Nov · nanny sheet, unverified · 68 cm</span><span class="vi" hidden>11/11 · tờ bảo mẫu, chưa xác thực · 68 cm</span></div></div>
+      <div class="tile baby warn"><div class="lab"><span class="en">Sleep / day</span><span class="vi" hidden>Ngủ / ngày</span></div><div class="val" style="font-size:19px"><span class="en">NOT MEASURED</span><span class="vi" hidden>CHƯA ĐO</span></div><div class="sub"><span class="en">no sleep times in Nov–Dec logs</span><span class="vi" hidden>không có giờ ngủ trong nhật ký tháng 11–12</span></div></div>
+    </div>
+    <p class="note">* <span class="en">Feed gap — not measured baby sleep. Sleep target 12–16 h/24 h at 4–12 months. [7]</span><span class="vi" hidden>Khoảng giữa hai cữ — không phải giấc ngủ đo được của bé. Mục tiêu ngủ 12–16 giờ/24 giờ ở tuổi 4–12 tháng. [7]</span></p>
+  </section>
+</div>
+
+<div class="card">
+  <h3><span class="en">The short version</span><span class="vi" hidden>Ngắn gọn</span></h3>
+  <ul>
+    <li><strong><span class="en">Mom is steadier.</span><span class="vi" hidden>Mẹ ổn định hơn.</span></strong> <span class="en">Sleep 7.65 h, distress 2.15/18 last 14 d. One bad day: 12 Dec (distress 6, note: fight with husband).</span><span class="vi" hidden>Ngủ 7.65 giờ, mức khó chịu 2.15/18 trong 14 ngày. Một ngày xấu: 12/12 (mức khó chịu 6, ghi chú: cãi nhau với chồng).</span></li>
+    <li><strong><span class="en">Day sweat is the stubborn symptom.</span><span class="vi" hidden>Mồ hôi ngày vẫn dai dẳng nhất.</span></strong> <span class="en">Night sweat mostly stopped. Since the 3 Dec TCM switch: day sweat lower, wrist pain 0 — early signal, small numbers, not proof. [2]</span><span class="vi" hidden>Mồ hôi đêm gần như hết. Kể từ khi đổi thuốc Bắc 03/12: mồ hôi ngày thấp hơn, đau cổ tay bằng 0 — tín hiệu sớm, số ngày ít, chưa phải bằng chứng. [2]</span></li>
+    <li><strong><span class="en">Two safety checks are still missing.</span><span class="vi" hidden>Hai kiểm tra an toàn vẫn còn thiếu.</span></strong> <span class="en">Blood pressure never logged at home; potassium never rechecked after the 23 Nov panel, while licorice ran ~10 g/day for 3 months (now 6 g/day). Ferritin last checked 30 Jul.</span><span class="vi" hidden>Chưa từng ghi huyết áp ở nhà; chưa kiểm tra lại kali sau xét nghiệm 23/11, trong khi cam thảo đã dùng ~10 g/ngày trong 3 tháng (nay 6 g/ngày). Ferritin kiểm lần cuối 30/07.</span></li>
+    <li><strong><span class="en">Baby milk is steady, daytime-only.</span><span class="vi" hidden>Sữa của bé ổn định, chỉ ban ngày.</span></strong> <span class="en">945.7 ml/day, 4 feeds, no night milk since 15 Nov. Solids not started in the logs yet — readiness (sits with support, steady head, reaches for food) is not recorded anywhere. [3]</span><span class="vi" hidden>945,7 ml/ngày, 4 cữ, không sữa đêm kể từ 15/11. Chưa bắt đầu ăn dặm trong nhật ký — dấu hiệu sẵn sàng (ngồi có hỗ trợ, đầu vững, với tay lấy đồ ăn) chưa được ghi ở đâu. [3]</span></li>
+    <li><strong><span class="en">Baby vaccine due now.</span><span class="vi" hidden>Bé đến hạn tiêm.</span></strong> <span class="en">Bexsero (MenB) dose 2 was due from 7 Dec. Influenza status not found in record.</span><span class="vi" hidden>Mũi 2 Bexsero (MenB) đáng lẽ tiêm từ 07/12. Trạng thái cúm không tìm thấy trong hồ sơ.</span></li>
+  </ul>
+</div>
+
+<!-- ============ MOM ============ -->
+<h2 class="momh"><span class="en">Mom — trends &amp; healthcheck</span><span class="vi" hidden>Mẹ — xu hướng &amp; khám sức khoẻ</span></h2>
+
+<div class="card mom">
+  <h3><span class="en">Sleep — 30 days (13 Nov → 12 Dec, 26 logged days)</span><span class="vi" hidden>Ngủ — 30 ngày (13/11 → 12/12, ghi 26 ngày)</span></h3>
+  <div class="legend"><span><i style="background:#7a8b6f"></i><span class="en">Sleep hours/night</span><span class="vi" hidden>Giờ ngủ/đêm</span></span><span><i style="background:#b85c38"></i><span class="en">7 h adult reference line</span><span class="vi" hidden>Mốc 7 giờ cho người lớn</span></span></div>
+  <svg viewBox="0 0 660 210" role="img" aria-hidden="true" class="chart"><line x1="34" y1="157.4" x2="648" y2="157.4" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="161.4" text-anchor="end" font-size="11" fill="#8a7f72">6</text><line x1="34" y1="112.3" x2="648" y2="112.3" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="116.3" text-anchor="end" font-size="11" fill="#8a7f72">7</text><line x1="34" y1="67.1" x2="648" y2="67.1" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="71.1" text-anchor="end" font-size="11" fill="#8a7f72">8</text><line x1="34" y1="22.0" x2="648" y2="22.0" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="26.0" text-anchor="end" font-size="11" fill="#8a7f72">9</text><line x1="34" y1="112.3" x2="648" y2="112.3" stroke="#b85c38" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="36" y="97.3" width="28" height="14" fill="#fffdf9" opacity="0.85"/><text x="40" y="108.3" font-size="11" fill="#b85c38">7 h</text><polyline points="34.0,134.9 58.6,134.9 83.1,157.4 107.7,157.4 132.2,112.3 156.8,112.3 181.4,112.3 205.9,112.3 230.5,157.4 255.0,22.0 279.6,112.3 304.2,112.3" fill="none" stroke="#7a8b6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><polyline points="353.3,89.7 377.8,67.1 402.4,67.1 427.0,112.3 451.5,67.1 476.1,112.3 500.6,112.3 525.2,67.1 549.8,89.7 574.3,67.1 598.9,89.7 623.4,67.1 648.0,67.1" fill="none" stroke="#7a8b6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="648.0" cy="67.1" r="3.5" fill="#7a8b6f"/></svg><div class="axislbl"><span>13 Nov</span><span>12 Dec</span></div>
+  <p class="note"><span class="en">Every night under 7 h fell between 13–24 Nov. None since. Sleep quality still flat at 3.0/5. Adult target ≥7 h regularly. [6]</span><span class="vi" hidden>Mọi đêm dưới 7 giờ đều nằm trong 13–24/11. Từ đó không còn đêm nào. Chất lượng ngủ vẫn dậm chân tại 3,0/5. Mục tiêu người lớn: ≥7 giờ đều đặn. [6]</span></p>
+</div>
+
+<div class="card mom">
+  <h3><span class="en">Nightly distress load /18 — daily, last 30 d</span><span class="vi" hidden>Mức khó chịu mỗi đêm /18 — theo ngày, 30 ngày qua</span></h3>
+  <div class="legend"><span><i style="background:#b85c38"></i><span class="en">Distress (thermal+anxiety+rumination+fatigue+tearfulness+appetite)</span><span class="vi" hidden>Khó chịu (nóng lạnh + lo âu + nghĩ nhiều + mệt + dễ khóc + ăn uống)</span></span></div>
+  <svg viewBox="0 0 660 190" role="img" aria-hidden="true" class="chart"><line x1="34" y1="160.0" x2="648" y2="160.0" stroke="#e7ddd2"/><text x="29" y="164.0" text-anchor="end" font-size="11" fill="#8a7f72">0</text><line x1="34" y1="121.7" x2="648" y2="121.7" stroke="#e7ddd2"/><text x="29" y="125.7" text-anchor="end" font-size="11" fill="#8a7f72">2.5</text><line x1="34" y1="83.3" x2="648" y2="83.3" stroke="#e7ddd2"/><text x="29" y="87.3" text-anchor="end" font-size="11" fill="#8a7f72">5</text><line x1="34" y1="45.0" x2="648" y2="45.0" stroke="#e7ddd2"/><text x="29" y="49.0" text-anchor="end" font-size="11" fill="#8a7f72">7.5</text><rect x="38.5" y="129.3" width="14.6" height="30.7" rx="3" fill="#b85c38"/><text x="45.8" y="124.3" text-anchor="middle" font-size="11" fill="#5b5348">2</text><rect x="62.1" y="114.0" width="14.6" height="46.0" rx="3" fill="#b85c38"/><text x="69.4" y="109.0" text-anchor="middle" font-size="11" fill="#5b5348">3</text><rect x="85.7" y="83.3" width="14.6" height="76.7" rx="3" fill="#b85c38"/><text x="93.0" y="78.3" text-anchor="middle" font-size="11" fill="#5b5348">5</text><rect x="109.3" y="129.3" width="14.6" height="30.7" rx="3" fill="#b85c38"/><text x="116.7" y="124.3" text-anchor="middle" font-size="11" fill="#5b5348">2</text><rect x="132.9" y="114.0" width="14.6" height="46.0" rx="3" fill="#b85c38"/><text x="140.3" y="109.0" text-anchor="middle" font-size="11" fill="#5b5348">3</text><rect x="156.6" y="98.7" width="14.6" height="61.3" rx="3" fill="#b85c38"/><text x="163.9" y="93.7" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="180.2" y="114.0" width="14.6" height="46.0" rx="3" fill="#b85c38"/><text x="187.5" y="109.0" text-anchor="middle" font-size="11" fill="#5b5348">3</text><rect x="203.8" y="114.0" width="14.6" height="46.0" rx="3" fill="#b85c38"/><text x="211.1" y="109.0" text-anchor="middle" font-size="11" fill="#5b5348">3</text><rect x="227.4" y="83.3" width="14.6" height="76.7" rx="3" fill="#b85c38"/><text x="234.7" y="78.3" text-anchor="middle" font-size="11" fill="#5b5348">5</text><rect x="251.0" y="68.0" width="14.6" height="92.0" rx="3" fill="#b85c38"/><text x="258.3" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">6</text><rect x="274.6" y="83.3" width="14.6" height="76.7" rx="3" fill="#b85c38"/><text x="282.0" y="78.3" text-anchor="middle" font-size="11" fill="#5b5348">5</text><rect x="298.3" y="37.3" width="14.6" height="122.7" rx="3" fill="#b85c38"/><text x="305.6" y="32.3" text-anchor="middle" font-size="11" fill="#5b5348">8</text><rect x="321.9" y="160.0" width="14.6" height="1.0" rx="3" fill="#b85c38"/><text x="329.2" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="345.5" y="68.0" width="14.6" height="92.0" rx="3" fill="#b85c38"/><text x="352.8" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">6</text><rect x="369.1" y="144.7" width="14.6" height="15.3" rx="3" fill="#b85c38"/><text x="376.4" y="139.7" text-anchor="middle" font-size="11" fill="#5b5348">1</text><rect x="392.7" y="129.3" width="14.6" height="30.7" rx="3" fill="#b85c38"/><text x="400.0" y="124.3" text-anchor="middle" font-size="11" fill="#5b5348">2</text><rect x="416.3" y="129.3" width="14.6" height="30.7" rx="3" fill="#b85c38"/><text x="423.7" y="124.3" text-anchor="middle" font-size="11" fill="#5b5348">2</text><rect x="439.9" y="144.7" width="14.6" height="15.3" rx="3" fill="#b85c38"/><text x="447.3" y="139.7" text-anchor="middle" font-size="11" fill="#5b5348">1</text><rect x="463.6" y="144.7" width="14.6" height="15.3" rx="3" fill="#b85c38"/><text x="470.9" y="139.7" text-anchor="middle" font-size="11" fill="#5b5348">1</text><rect x="487.2" y="144.7" width="14.6" height="15.3" rx="3" fill="#b85c38"/><text x="494.5" y="139.7" text-anchor="middle" font-size="11" fill="#5b5348">1</text><rect x="510.8" y="114.0" width="14.6" height="46.0" rx="3" fill="#b85c38"/><text x="518.1" y="109.0" text-anchor="middle" font-size="11" fill="#5b5348">3</text><rect x="534.4" y="129.3" width="14.6" height="30.7" rx="3" fill="#b85c38"/><text x="541.7" y="124.3" text-anchor="middle" font-size="11" fill="#5b5348">2</text><rect x="558.0" y="144.7" width="14.6" height="15.3" rx="3" fill="#b85c38"/><text x="565.3" y="139.7" text-anchor="middle" font-size="11" fill="#5b5348">1</text><rect x="581.6" y="144.7" width="14.6" height="15.3" rx="3" fill="#b85c38"/><text x="589.0" y="139.7" text-anchor="middle" font-size="11" fill="#5b5348">1</text><rect x="605.3" y="144.7" width="14.6" height="15.3" rx="3" fill="#b85c38"/><text x="612.6" y="139.7" text-anchor="middle" font-size="11" fill="#5b5348">1</text><rect x="628.9" y="68.0" width="14.6" height="92.0" rx="3" fill="#b42318"/><text x="636.2" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">6</text></svg><div class="axislbl"><span>13 Nov</span><span>12 Dec</span></div>
+  <p class="note"><span class="en">Late-Oct weekly mean was ~6.6/18 → ~2.1/18 in the last two weeks. Red bar = 12 Dec spike (6/18). One day — watch it, don't over-read it.</span><span class="vi" hidden>Trung bình tuần cuối tháng 10 ~6,6/18 → ~2,1/18 trong hai tuần gần nhất. Cột đỏ = ngày 12/12 tăng vọt (6/18). Một ngày thôi — theo dõi, đừng kết luận vội.</span></p>
+</div>
+
+<div class="grid2">
+  <div class="card mom">
+    <h3><span class="en">Day vs night sweat (0–3)</span><span class="vi" hidden>Mồ hôi ngày và đêm (0–3)</span></h3>
+    <div class="legend"><span><i style="background:#b85c38"></i><span class="en">Day sweat</span><span class="vi" hidden>Mồ hôi ngày</span></span><span><i style="background:#7a8b6f"></i><span class="en">Night sweat</span><span class="vi" hidden>Mồ hôi đêm</span></span></div>
+    <svg viewBox="0 0 660 210" role="img" aria-hidden="true" class="chart"><line x1="34" y1="180.0" x2="648" y2="180.0" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="184.0" text-anchor="end" font-size="11" fill="#8a7f72">0</text><line x1="34" y1="127.3" x2="648" y2="127.3" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="131.3" text-anchor="end" font-size="11" fill="#8a7f72">1</text><line x1="34" y1="74.7" x2="648" y2="74.7" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="78.7" text-anchor="end" font-size="11" fill="#8a7f72">2</text><line x1="34" y1="22.0" x2="648" y2="22.0" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="26.0" text-anchor="end" font-size="11" fill="#8a7f72">3</text><polyline points="34.0,74.7 58.6,74.7 83.1,74.7 107.7,127.3 132.2,127.3 156.8,74.7 181.4,127.3 205.9,127.3 230.5,74.7 255.0,22.0 279.6,127.3 304.2,74.7" fill="none" stroke="#b85c38" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><polyline points="353.3,22.0 377.8,74.7 402.4,127.3 427.0,180.0 451.5,127.3 476.1,127.3 500.6,127.3 525.2,127.3 549.8,127.3 574.3,127.3 598.9,127.3 623.4,127.3 648.0,22.0" fill="none" stroke="#b85c38" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="648.0" cy="22.0" r="3.5" fill="#b85c38"/><polyline points="34.0,127.3 58.6,180.0 83.1,180.0 107.7,180.0 132.2,180.0 156.8,180.0 181.4,180.0 205.9,180.0 230.5,180.0 255.0,74.7 279.6,180.0 304.2,127.3" fill="none" stroke="#7a8b6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><polyline points="353.3,180.0 377.8,180.0 402.4,180.0 427.0,180.0 451.5,22.0 476.1,127.3 500.6,180.0 525.2,180.0 549.8,127.3 574.3,127.3 598.9,180.0 623.4,180.0 648.0,180.0" fill="none" stroke="#7a8b6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="648.0" cy="180.0" r="3.5" fill="#7a8b6f"/></svg><div class="axislbl"><span>13 Nov</span><span>12 Dec</span></div>
+    <p class="note"><span class="en">Day sweat ≥2 on 10 of 25 days (30 d). Triggers named in notes: AC/wind after sweating → neck/shoulder/back pain.</span><span class="vi" hidden>Mồ hôi ngày ≥2 ở 10/25 ngày (30 ngày). Ghi chú nêu cơ chế: ra mồ hôi → gió máy lạnh → đau cổ vai lưng.</span></p>
+  </div>
+  <div class="card mom">
+    <h3><span class="en">EPDS &amp; GAD-7 — weekly, observer-rated</span><span class="vi" hidden>EPDS &amp; GAD-7 — hằng tuần, người quan sát chấm</span></h3>
+    <div class="legend"><span><i style="background:#b42318"></i><span class="en">EPDS</span><span class="vi" hidden>EPDS</span></span><span><i style="background:#7a8b6f"></i><span class="en">GAD-7</span><span class="vi" hidden>GAD-7</span></span></div>
+    <svg viewBox="0 0 660 210" role="img" aria-hidden="true" class="chart"><line x1="34" y1="180.0" x2="648" y2="180.0" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="184.0" text-anchor="end" font-size="11" fill="#8a7f72">0</text><line x1="34" y1="116.8" x2="648" y2="116.8" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="120.8" text-anchor="end" font-size="11" fill="#8a7f72">10</text><line x1="34" y1="53.6" x2="648" y2="53.6" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="57.6" text-anchor="end" font-size="11" fill="#8a7f72">20</text><line x1="34" y1="97.8" x2="648" y2="97.8" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="36" y="82.8" width="54" height="14" fill="#fffdf9" opacity="0.85"/><text x="40" y="93.8" font-size="11" fill="#b42318">EPDS 13</text><line x1="34" y1="116.8" x2="648" y2="116.8" stroke="#8a7f72" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="36" y="101.8" width="21" height="14" fill="#fffdf9" opacity="0.85"/><text x="40" y="112.8" font-size="11" fill="#8a7f72">10</text><polyline points="34.0,59.9 95.4,34.6 156.8,123.1 218.2,85.2 279.6,116.8 341.0,129.4 402.4,116.8 463.8,135.8 525.2,167.4 586.6,142.1 648.0,161.0" fill="none" stroke="#b42318" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="648.0" cy="161.0" r="3.5" fill="#b42318"/><polyline points="34.0,142.1 95.4,72.6 156.8,104.2 218.2,85.2 279.6,97.8 341.0,129.4 402.4,154.7 463.8,173.7 525.2,173.7 586.6,161.0 648.0,161.0" fill="none" stroke="#7a8b6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="648.0" cy="161.0" r="3.5" fill="#7a8b6f"/></svg><div class="axislbl"><span>8 Sep</span><span>5 Dec</span></div>
+    <p class="note"><span class="en">Sep peaks (EPDS 23, GAD-7 17 on 17 Sep) are far behind. Latest: EPDS 3, item 10 = 0 every check. Self-report cutoffs ≥11–13 don't strictly apply to observer scores. [5]</span><span class="vi" hidden>Đỉnh tháng 9 (EPDS 23, GAD-7 17 ngày 17/09) đã ở lại phía sau. Mới nhất: EPDS 3, mục 10 = 0 ở mọi lần chấm. Ngưỡng tự đánh giá ≥11–13 không áp dụng cứng cho điểm người quan sát. [5]</span></p>
+  </div>
+</div>
+
+<div class="card mom">
+  <h3><span class="en">23 Nov healthcheck (Raffles) — what to keep an eye on</span><span class="vi" hidden>Khám 23/11 (Raffles) — những điểm cần theo dõi</span></h3>
+  <div class="labrow"><span><span class="en">HDL cholesterol</span><span class="vi" hidden>Cholesterol HDL</span></span><span><div class="bar"><div class="barfill" style="width:74%;background:#d9a441"></div></div></span><span><strong>0.96</strong> mmol/L · <span class="en">women&rsquo;s cutoff 1.3</span><span class="vi" hidden>ngưỡng nữ 1,3</span> [9]</span></div>
+  <div class="labrow"><span>TSH</span><span><div class="bar"><div class="barfill" style="width:54%;background:#7a8b6f"></div></div></span><span>1.17 → <strong>2.42</strong> · <span class="en">still in range</span><span class="vi" hidden>vẫn trong giới hạn</span> [4]</span></div>
+  <div class="labrow"><span>Ferritin</span><span><div class="bar"><div class="barfill" style="width:38%;background:#b42318"></div></div></span><span>60.2 · <span class="en">30 Jul — stale</span><span class="vi" hidden>30/07 — đã cũ</span> [3]</span></div>
+  <div class="labrow"><span><span class="en">Potassium (K⁺)</span><span class="vi" hidden>Kali (K⁺)</span></span><span><div class="bar"><div class="barfill" style="width:4%;background:#b42318"></div></div></span><span><strong><span class="en">NOT TESTED</span><span class="vi" hidden>CHƯA XÉT NGHIỆM</span></strong></span></div>
+  <div class="labrow"><span><span class="en">Home blood pressure</span><span class="vi" hidden>Huyết áp tại nhà</span></span><span><div class="bar"><div class="barfill" style="width:4%;background:#b42318"></div></div></span><span><strong>0/92</strong> <span class="en">days</span><span class="vi" hidden>ngày</span></span></div>
+  <ul>
+    <li><strong>BI-RADS 3</strong> — <span class="en">probably benign (≤2% cancer). Repeat breast ultrasound</span><span class="vi" hidden>khả năng cao lành tính (≤2% ung thư). Siêu âm vú lại vào</span> <strong>May 2027</strong> <span class="en">— compare left 11 o&rsquo;clock first. [8]</span><span class="vi" hidden>— so sánh vị trí 11 giờ bên trái trước. [8]</span></li>
+    <li><strong>Pap NILM</strong> — <span class="en">inflammation only, no HPV test done. Add HPV (or HPV+Pap) at next gyn visit — q5 yr screening if negative. [10]</span><span class="vi" hidden>chỉ viêm, chưa làm HPV. Lần khám phụ khoa tới nên thêm HPV (hoặc HPV+Pap) — nếu âm tính thì chu kỳ 5 năm. [10]</span></li>
+    <li><span class="en">Normal: Hb 14.1, ALT/AST, eGFR 115, glucose 5.1, LDL 2.75, TG 1.20, hepatitis B immune. Clinic BP 115/80.</span><span class="vi" hidden>Bình thường: Hb 14,1; ALT/AST; eGFR 115; đường huyết 5,1; LDL 2,75; TG 1,20; miễn dịch viêm gan B. Huyết áp tại phòng khám 115/80.</span></li>
+    <li><strong>TCM (from 3 Dec, Dr Oanh)</strong> — <span class="en">licorice 10 → 6 g/day; minerals &amp; calming herbs dropped. Packets run out 16 Dec; re-check 17 Dec. Don't stack Formula D on top (licorice would hit 16 g/day).</span><span class="vi" hidden>cam thảo 10 → 6 g/ngày; bỏ nhóm khoáng chất và thuốc an thần. Thuốc hết 16/12; tái khám 17/12. Đừng chồng Formula D lên trên (cam thảo sẽ lên 16 g/ngày).</span></li>
+    <li><span class="en">Period started 10 Dec (ongoing). Log flow: product changes, clots, days. Heavy = soaking ≥1 product/hour, clots &gt;2.5 cm, &gt;7 days. [11]</span><span class="vi" hidden>Kỳ kinh bắt đầu 10/12 (đang diễn ra). Ghi lượng máu: số lần thay băng/vệ sinh, cục máu đông, số ngày. Nặng = thấm ≥1 miếng/giờ, cục &gt;2,5 cm, &gt;7 ngày. [11]</span></li>
+    <li><span class="en">Black stool followed iron days (20, 21, 29 Nov). Tarry black stool off iron, or with dizziness → prompt care. [12]</span><span class="vi" hidden>Phân đen sau các ngày uống sắt (20, 21, 29/11). Phân đen như hắc ín khi không uống sắt, hoặc kèm chóng mặt → đi khám ngay. [12]</span></li>
+  </ul>
+</div>
+
+<!-- ============ BABY ============ -->
+<h2 class="babyh"><span class="en">Baby — milk, sleep gap &amp; solids</span><span class="vi" hidden>Bé — sữa, khoảng đêm &amp; ăn dặm</span></h2>
+
+<div class="card baby">
+  <h3><span class="en">Daily milk — last 30 d (6 Nov → 5 Dec)</span><span class="vi" hidden>Sữa mỗi ngày — 30 ngày qua (06/11 → 05/12)</span></h3>
+  <div class="legend"><span><i style="background:#1f7a8c"></i><span class="en">Total ml/day</span><span class="vi" hidden>Tổng ml/ngày</span></span><span><i style="background:#d9a441"></i><span class="en">~960 ml/day AAP average ceiling at 6 mo [13]</span><span class="vi" hidden>~960 ml/ngày — trần trung bình AAP ở 6 tháng [13]</span></span></div>
+  <svg viewBox="0 0 660 210" role="img" aria-hidden="true" class="chart"><line x1="34" y1="180.0" x2="648" y2="180.0" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="184.0" text-anchor="end" font-size="11" fill="#8a7f72">700</text><line x1="34" y1="134.9" x2="648" y2="134.9" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="138.9" text-anchor="end" font-size="11" fill="#8a7f72">800</text><line x1="34" y1="89.7" x2="648" y2="89.7" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="93.7" text-anchor="end" font-size="11" fill="#8a7f72">900</text><line x1="34" y1="44.6" x2="648" y2="44.6" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="48.6" text-anchor="end" font-size="11" fill="#8a7f72">1000</text><line x1="34" y1="62.6" x2="648" y2="62.6" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="36" y="47.6" width="47" height="14" fill="#fffdf9" opacity="0.85"/><text x="40" y="58.6" font-size="11" fill="#d9a441">960 ml</text><polyline points="34.0,94.2 55.2,94.2 76.3,150.7 97.5,80.7 118.7,103.3 139.9,107.8 161.0,89.7 182.2,98.7 203.4,125.8 224.6,143.9 245.7,89.7 266.9,85.2 288.1,80.7 309.2,62.6 330.4,80.7 351.6,80.7 372.8,80.7 393.9,62.6 415.1,71.7 436.3,53.6 457.4,53.6 478.6,89.7 499.8,53.6 521.0,94.2 542.1,60.4 563.3,62.6 584.5,80.7 605.7,96.5 626.8,44.6 648.0,62.6" fill="none" stroke="#1f7a8c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="648.0" cy="62.6" r="3.5" fill="#1f7a8c"/></svg><div class="axislbl"><span>6 Nov</span><span>5 Dec</span></div>
+  <p class="note"><span class="en">Mean 945.7 ml/day (14 d), range 885–1,000. Per-feed 230–260 ml is above the 180–240 ml 6-month guide range; total sits at the ceiling. Plan: let milk fall as meals start — don't push volume up. [13]</span><span class="vi" hidden>Trung bình 945,7 ml/ngày (14 ngày), dao động 885–1.000. Mỗi cữ 230–260 ml vượt khoảng hướng dẫn 180–240 ml ở 6 tháng; tổng sát trần. Kế hoạch: để sữa giảm khi bắt đầu ăn dặm — không ép tăng thêm. [13]</span></p>
+</div>
+
+<div class="grid2">
+  <div class="card baby">
+    <h3><span class="en">Night milk (18:00–06:00) — gone since 15 Nov</span><span class="vi" hidden>Sữa đêm (18:00–06:00) — hết từ 15/11</span></h3>
+    <div class="legend"><span><i style="background:#1f7a8c"></i><span class="en">Night ml/day</span><span class="vi" hidden>Ml đêm/ngày</span></span></div>
+    <svg viewBox="0 0 660 190" role="img" aria-hidden="true" class="chart"><line x1="34" y1="160.0" x2="648" y2="160.0" stroke="#e7ddd2"/><text x="29" y="164.0" text-anchor="end" font-size="11" fill="#8a7f72">0</text><line x1="34" y1="125.5" x2="648" y2="125.5" stroke="#e7ddd2"/><text x="29" y="129.5" text-anchor="end" font-size="11" fill="#8a7f72">50</text><line x1="34" y1="91.0" x2="648" y2="91.0" stroke="#e7ddd2"/><text x="29" y="95.0" text-anchor="end" font-size="11" fill="#8a7f72">100</text><line x1="34" y1="56.5" x2="648" y2="56.5" stroke="#e7ddd2"/><text x="29" y="60.5" text-anchor="end" font-size="11" fill="#8a7f72">150</text><line x1="34" y1="22.0" x2="648" y2="22.0" stroke="#e7ddd2"/><text x="29" y="26.0" text-anchor="end" font-size="11" fill="#8a7f72">200</text><rect x="37.9" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="44.2" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="58.4" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="64.7" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="78.8" y="32.3" width="12.7" height="127.7" rx="3" fill="#1f7a8c"/><text x="85.2" y="27.3" text-anchor="middle" font-size="11" fill="#5b5348">185</text><rect x="99.3" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="105.6" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="119.8" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="126.1" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="140.2" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="146.6" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="160.7" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="167.0" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="181.2" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="187.5" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="201.6" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="208.0" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="222.1" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="228.4" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="242.6" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="248.9" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="263.0" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="269.4" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="283.5" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="289.8" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="304.0" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="310.3" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="324.4" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="330.8" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="344.9" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="351.2" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="365.4" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="371.7" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="385.8" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="392.2" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="406.3" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="412.6" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="426.8" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="433.1" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="447.2" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="453.6" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="467.7" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="474.0" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="488.2" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="494.5" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="508.6" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="515.0" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="529.1" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="535.4" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="549.6" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="555.9" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="570.0" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="576.4" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="590.5" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="596.8" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="611.0" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="617.3" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text><rect x="631.4" y="160.0" width="12.7" height="1.0" rx="3" fill="#1f7a8c"/><text x="637.8" y="155.0" text-anchor="middle" font-size="11" fill="#5b5348">0</text></svg><div class="axislbl"><span>6 Nov</span><span>5 Dec</span></div>
+    <p class="note"><span class="en">Only 1 day with a night feed in 30 d (185 ml, 8 Nov). Age-consistent: by 2–4 mo most formula-fed babies no longer need a night feed. [13]</span><span class="vi" hidden>30 ngày chỉ 1 ngày có cữ đêm (185 ml, 08/11). Đúng tuổi: đến 2–4 tháng đa số bé bú sữa công thức không cần cữ đêm nữa. [13]</span></p>
+  </div>
+  <div class="card baby">
+    <h3><span class="en">Feeds per day</span><span class="vi" hidden>Số cữ mỗi ngày</span></h3>
+    <div class="legend"><span><i style="background:#1f7a8c"></i><span class="en">Feeds/day</span><span class="vi" hidden>Cữ/ngày</span></span></div>
+    <svg viewBox="0 0 660 190" role="img" aria-hidden="true" class="chart"><line x1="34" y1="160.0" x2="648" y2="160.0" stroke="#e7ddd2"/><text x="29" y="164.0" text-anchor="end" font-size="11" fill="#8a7f72">0</text><line x1="34" y1="114.0" x2="648" y2="114.0" stroke="#e7ddd2"/><text x="29" y="118.0" text-anchor="end" font-size="11" fill="#8a7f72">2</text><line x1="34" y1="68.0" x2="648" y2="68.0" stroke="#e7ddd2"/><text x="29" y="72.0" text-anchor="end" font-size="11" fill="#8a7f72">4</text><line x1="34" y1="22.0" x2="648" y2="22.0" stroke="#e7ddd2"/><text x="29" y="26.0" text-anchor="end" font-size="11" fill="#8a7f72">6</text><rect x="37.9" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="44.2" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="58.4" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="64.7" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="78.8" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="85.2" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="99.3" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="105.6" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="119.8" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="126.1" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="140.2" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="146.6" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="160.7" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="167.0" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="181.2" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="187.5" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="201.6" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="208.0" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="222.1" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="228.4" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="242.6" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="248.9" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="263.0" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="269.4" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="283.5" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="289.8" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="304.0" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="310.3" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="324.4" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="330.8" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="344.9" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="351.2" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="365.4" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="371.7" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="385.8" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="392.2" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="406.3" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="412.6" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="426.8" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="433.1" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="447.2" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="453.6" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="467.7" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="474.0" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="488.2" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="494.5" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="508.6" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="515.0" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="529.1" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="535.4" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="549.6" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="555.9" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="570.0" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="576.4" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="590.5" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="596.8" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="611.0" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="617.3" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text><rect x="631.4" y="68.0" width="12.7" height="92.0" rx="3" fill="#1f7a8c"/><text x="637.8" y="63.0" text-anchor="middle" font-size="11" fill="#5b5348">4</text></svg><div class="axislbl"><span>6 Nov</span><span>5 Dec</span></div>
+    <p class="note"><span class="en">Shape changed, total defended: late Oct ran 5 feeds + ~90–130 ml at night; now 4 daytime feeds.</span><span class="vi" hidden>Hình thức đổi, tổng được giữ: cuối tháng 10 là 5 cữ + ~90–130 ml ban đêm; nay 4 cữ ban ngày.</span></p>
+  </div>
+</div>
+
+<div class="card baby">
+  <h3><span class="en">Overnight gap: last feed → first feed (last 14 nights)</span><span class="vi" hidden>Khoảng đêm: cữ cuối → cữ đầu (14 đêm gần nhất)</span></h3>
+  <div class="legend"><span><i style="background:#d9a441"></i><span class="en">Hours — feed gap, NOT measured sleep</span><span class="vi" hidden>Giờ — khoảng giữa hai cữ, KHÔNG phải giấc ngủ đo được</span></span></div>
+  <svg viewBox="0 0 660 210" role="img" aria-hidden="true" class="chart"><line x1="34" y1="180.0" x2="648" y2="180.0" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="184.0" text-anchor="end" font-size="11" fill="#8a7f72">10</text><line x1="34" y1="116.8" x2="648" y2="116.8" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="120.8" text-anchor="end" font-size="11" fill="#8a7f72">12</text><line x1="34" y1="53.6" x2="648" y2="53.6" stroke="#e7ddd2" stroke-width="1"/><text x="29" y="57.6" text-anchor="end" font-size="11" fill="#8a7f72">14</text><polyline points="34.0,79.8 81.2,71.9 128.5,69.4 175.7,69.4 222.9,69.4 270.2,87.7 317.4,101.0 364.6,56.1 411.8,64.0 459.1,69.4 506.3,85.2 553.5,85.2 600.8,85.2 648.0,85.2" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="648.0" cy="85.2" r="3.5" fill="#d9a441"/></svg><div class="axislbl"><span>23 Nov</span><span>4 Dec</span></div>
+  <p class="note"><span class="en">12.5–13.9 h. Baby sleep total (target 12–16 h/24 h incl. naps) is unmeasured since nudges stopped being timed — log nap times from January. [7]</span><span class="vi" hidden>12,5–13,9 giờ. Tổng ngủ của bé (mục tiêu 12–16 giờ/24 giờ gồm ngủ ngày) chưa đo được kể từ khi không ghi giờ ngủ trưa — từ tháng 1 cần ghi giờ bắt đầu/kết thúc giấc ngủ ngày. [7]</span></p>
+</div>
+
+<div class="card baby">
+  <h3><span class="en">Solids readiness — check in person before starting</span><span class="vi" hidden>Sẵn sàng ăn dặm — kiểm tra trực tiếp trước khi bắt đầu</span></h3>
+  <ul class="check">
+    <li><span class="en">Sits with support in a high chair / feeding seat</span><span class="vi" hidden>Ngồi có hỗ trợ trên ghế ăn</span></li>
+    <li><span class="en">Steady head control</span><span class="vi" hidden>Đầu vững, giữ thẳng</span></li>
+    <li><span class="en">Opens mouth, watches / reaches for food</span><span class="vi" hidden>Há miệng, nhìn / với tay lấy đồ ăn</span></li>
+    <li><span class="en">Roughly doubled birth weight (3.45 kg → 6.9 kg+) — weight alone is not readiness</span><span class="vi" hidden>Gần gấp đôi cân nặng lúc sinh (3,45 kg → ≥6,9 kg) — cân nặng một mình chưa đủ</span></li>
+  </ul>
+  <p class="note"><span class="en">None recorded Nov–Dec; solids not logged through 5 Dec. If ready: start S1 (1 breakfast, milk first, iron-rich first food, one new food at a time). If not: wait and recheck weekly. [14] Allergen ladder per plan: egg wk1 Mon, peanut wk1 Thu, then dairy, wheat, sesame, fish, soy, shrimp — weekly rotation once tolerated, kept off vaccine/sick days. [15]</span><span class="vi" hidden>Chưa ghi nhận trong tháng 11–12; chưa ăn dặm trong nhật ký đến 05/12. Nếu sẵn sàng: bắt đầu S1 (1 bữa sáng, sữa trước, món giàu sắt đầu tiên, mỗi lần một món mới). Nếu chưa: chờ và kiểm tra lại hằng tuần. [14] Lộ trình dị nguyên theo kế hoạch: trứng tuần 1 thứ Hai, đậu phộng tuần 1 thứ Năm, rồi sữa, lúa mì, mè, cá, đậu nành, tôm — duy trì hằng tuần khi đã dung nạp, tránh ngày tiêm/sick. [15]</span></p>
+  <p class="note"><span class="en">Growth anchor is shaky: 7.3 kg/68 cm on 11 Nov (nanny sheet, unverified); a 9 Dec plan claims 7.9 kg/69 cm — unreconciled. Head circumference never recorded. Re-weigh on a calibrated scale this week. [13]</span><span class="vi" hidden>Mốc tăng trưởng chưa chắc: 7,3 kg/68 cm ngày 11/11 (tờ bảo mẫu, chưa xác thực); một kế hoạch ngày 09/12 ghi 7,9 kg/69 cm — chưa đối chiếu. Vòng đầu chưa từng ghi. Cân lại bằng cân chuẩn trong tuần này. [13]</span></p>
+</div>
+
+<!-- ============ ROADMAP ============ -->
+<h2 class="sans"><span class="en">Mom + baby — next 1–3 months</span><span class="vi" hidden>Mẹ + bé — 1–3 tháng tới</span></h2>
+<div class="road">
+  <div class="card" style="border-top:6px solid var(--red)">
+    <span class="chip" style="background:var(--red)"><span class="en">NOW — this week</span><span class="vi" hidden>NGAY — tuần này</span></span>
+    <ul>
+      <li><strong><span class="en">17 Dec AM: TCM re-check.</span><span class="vi" hidden>Sáng 17/12: tái khám thuốc Bắc.</span></strong> <span class="en">Packets end 16 Dec. Ask: stop Formula D? Licorice 6 g end date? Sweat rebound plan? [2]</span><span class="vi" hidden>Thuốc hết 16/12. Hỏi: dừng hẳn Formula D? Ngày kết thúc cam thảo 6 g? Kế hoạch nếu mồ hôi quay lại? [2]</span></li>
+      <li><strong><span class="en">Book K⁺ (+Mg, creatinine), ferritin + CBC, BP cuff week.</span><span class="vi" hidden>Đặt lịch K⁺ (+Mg, creatinine), ferritin + công thức máu, tuần đo huyết áp.</span></strong> <span class="en">Morning+evening home BP × 1 week. [2][3]</span><span class="vi" hidden>Đo huyết áp tại nhà sáng+chiều × 1 tuần. [2][3]</span></li>
+      <li><strong><span class="en">Baby: re-weigh (weight+length+head circ.) and book Bexsero dose 2.</span><span class="vi" hidden>Bé: cân lại (nặng + dài + vòng đầu) và đặt mũi 2 Bexsero.</span></strong> <span class="en">Confirm influenza + MenACWY with VNVC.</span><span class="vi" hidden>Xác nhận cúm + MenACWY với VNVC.</span></li>
+      <li><span class="en">Check solids readiness in person; start S1 only if ready.</span><span class="vi" hidden>Kiểm tra sẵn sàng ăn dặm trực tiếp; chỉ bắt đầu S1 khi sẵn sàng.</span></li>
+      <li><span class="en">Log this period's flow (changes, clots, days).</span><span class="vi" hidden>Ghi lượng máu kỳ này (thay băng, cục đông, số ngày).</span></li>
+    </ul>
+  </div>
+  <div class="card" style="border-top:6px solid var(--baby2)">
+    <span class="chip" style="background:var(--baby2);color:var(--ink)"><span class="en">WEEKS 1–4</span><span class="vi" hidden>TUẦN 1–4</span></span>
+    <ul>
+      <li><span class="en">Mid-Jan 2027: TSH + FT4 recheck (6–8 wks after 23 Nov); ask about TPO antibodies. [4]</span><span class="vi" hidden>Giữa tháng 1/2027: xét nghiệm lại TSH + FT4 (6–8 tuần sau 23/11); hỏi về kháng thể TPO. [4]</span></li>
+      <li><span class="en">Baby S1→S2: 1→2 meals, milk ~900 ml/day; iron food daily (fortified cereal → meat/fish/egg). [14]</span><span class="vi" hidden>Bé S1→S2: 1→2 bữa, sữa ~900 ml/ngày; món giàu sắt mỗi ngày (ngũ cốc bổ sung sắt → thịt/cá/trứng). [14]</span></li>
+      <li><span class="en">Log baby nap start/end from January; weekly milestone ticks (roll, lean-on-hands sit, babble, name response). [7][16]</span><span class="vi" hidden>Ghi giờ ngủ ngày của bé từ tháng 1; điểm mốc hằng tuần (lăn, ngồi chống tay, ê a, quay đầu khi gọi tên). [7][16]</span></li>
+      <li><span class="en">Keep nightly mom log: sweat rebound (3–16 Dec window), stool colour, BP once cuff used, weekly EPDS/GAD-7.</span><span class="vi" hidden>Duy trì nhật ký đêm của mẹ: mồ hôi quay lại (cửa sổ 03–16/12), màu phân, huyết áp khi dùng máy, EPDS/GAD-7 hằng tuần.</span></li>
+      <li><span class="en">Book next gyn visit: HPV or HPV+Pap (never done). [10]</span><span class="vi" hidden>Đặt khám phụ khoa tới: HPV hoặc HPV+Pap (chưa từng làm). [10]</span></li>
+    </ul>
+  </div>
+  <div class="card" style="border-top:6px solid var(--mom2)">
+    <span class="chip" style="background:var(--mom2)"><span class="en">MONTHS 2–3</span><span class="vi" hidden>THÁNG 2–3</span></span>
+    <ul>
+      <li><span class="en">Feb 2027: fasting lipids recheck after 2–3 mo aerobic ≥120–150 min/week. [9] + eye exam (right eye 9/10 with glasses, 23 Nov).</span><span class="vi" hidden>Tháng 2/2027: xét nghiệm mỡ máu nhịn ăn lại sau 2–3 tháng vận động aerobic ≥120–150 phút/tuần. [9] + khám mắt (mắt phải 9/10 khi đeo kính, 23/11).</span></li>
+      <li><span class="en">Baby S3 (Feb–Mar): 3 meals, milk ~720 ml/day. 9-month milestone window ~8 Feb 2027: sits without support, gets to sitting, hand-to-hand transfer. [16]</span><span class="vi" hidden>Bé S3 (tháng 2–3): 3 bữa, sữa ~720 ml/ngày. Cửa sổ mốc 9 tháng ~08/02/2027: ngồi không hỗ trợ, tự chuyển sang tư thế ngồi, chuyển đồ tay này sang tay kia. [16]</span></li>
+      <li><span class="en">Mar–May 2027: 12-month postpartum baseline; ask about one-time Lp(a). May 2027: breast ultrasound vs 23 Nov 2026 (BI-RADS 3). [8]</span><span class="vi" hidden>Tháng 3–5/2027: khám mốc 12 tháng sau sinh; hỏi Lp(a) một lần. Tháng 5/2027: siêu âm vú so với 23/11/2026 (BI-RADS 3). [8]</span></li>
+      <li><span class="en">Iron ≥2 h away from decoction/calcium/milk. [3] Neck pain plan: strengthening exercise, not herbs alone. [17]</span><span class="vi" hidden>Sắt cách thuốc Bắc/canxi/sữa ≥2 giờ. [3] Đau cổ vai: tập mạnh cơ vùng cổ vai gáy, không chỉ thuốc. [17]</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ RED FLAGS ============ -->
+<h2 class="sans" style="border-color:var(--red);color:var(--red)"><span class="en">Get care promptly if…</span><span class="vi" hidden>Cần đi khám ngay nếu…</span></h2>
+<div class="grid2">
+  <div class="card red">
+    <h3 style="color:var(--red)"><span class="en">Mom</span><span class="vi" hidden>Mẹ</span></h3>
+    <ul>
+      <li><span class="en">EPDS item 10 &gt; 0, or EPDS ≥10 — call the clinician now, don't wait for 17 Dec.</span><span class="vi" hidden>EPDS mục 10 &gt; 0, hoặc EPDS ≥10 — gọi bác sĩ ngay, đừng chờ 17/12.</span></li>
+      <li><span class="en">Chest pain/pressure, fainting, palpitations, breathlessness, muscle weakness/cramps.</span><span class="vi" hidden>Đau/tức ngực, ngất, hồi hộp, khó thở, yếu cơ/nhiều chuột rút.</span></li>
+      <li><span class="en">Sudden severe headache, weakness/numbness, slurred speech, blurred vision.</span><span class="vi" hidden>Đau đầu dữ dội đột ngột, yếu/tê, nói ngọng, mờ mắt.</span></li>
+      <li><span class="en">Soaking ≥1 pad/tampon/hour, clots &gt;2.5 cm, bleeding &gt;7 days, bleeding through, dizzy/breathless with period. [11]</span><span class="vi" hidden>Thấm ≥1 băng/giờ, cục &gt;2,5 cm, ra máu &gt;7 ngày, thấm ra ngoài, chóng mặt/khó thở kèm kỳ kinh. [11]</span></li>
+      <li><span class="en">Tarry black stool off iron, vomiting blood, dizziness with stool-colour change. [12]</span><span class="vi" hidden>Phân đen hắc ín khi không uống sắt, nôn ra máu, chóng mặt kèm đổi màu phân. [12]</span></li>
+      <li><span class="en">New/fast-growing breast lump, bloody discharge, dimpled/red skin, armpit lump.</span><span class="vi" hidden>U vú mới/lớn nhanh, tiết dịch có máu, da lõm/đỏ, cục ở nách.</span></li>
+      <li><span class="en">Fever &gt;38.3 °C, pelvic pain, foul discharge, bleeding after sex or between periods.</span><span class="vi" hidden>Sốt &gt;38,3 °C, đau vùng chậu, dịch hôi, ra máu sau quan hệ hoặc giữa kỳ.</span></li>
+    </ul>
+  </div>
+  <div class="card red">
+    <h3 style="color:var(--red)"><span class="en">Baby</span><span class="vi" hidden>Bé</span></h3>
+    <ul>
+      <li><span class="en">Loses a skill he had, or misses several 9-month items (sits without support, babble, name response). [16]</span><span class="vi" hidden>Mất kỹ năng đã có, hoặc thiếu nhiều mốc 9 tháng (ngồi không hỗ trợ, ê a, quay đầu khi gọi tên). [16]</span></li>
+      <li><span class="en">Fewer than ~5 wet nappies/day, or &lt;~600 ml intake for 2+ days before solids established.</span><span class="vi" hidden>&lt;~5 tã ướt/ngày, hoặc uống &lt;~600 ml trong 2+ ngày trước khi ăn dặm ổn định.</span></li>
+      <li><span class="en">Tires during feeds — pauses for breath, sweating, pallor, fast breathing (not just losing interest).</span><span class="vi" hidden>Mệt khi bú — dừng để thở, ra mồ hôi, tái nhợt, thở nhanh (không chỉ mất hứng).</span></li>
+      <li><span class="en">Weight drops across two percentile lines, or no gain over a month on a calibrated scale.</span><span class="vi" hidden>Rớt qua hai đường bách phân vị, hoặc không tăng cân trong một tháng trên cân chuẩn.</span></li>
+      <li><span class="en">Fever with ear-pulling or crying when lying flat; snoring/pauses in breathing/very restless sleep.</span><span class="vi" hidden>Sốt kèm kéo tai hoặc khóc khi nằm; ngáy, ngưng thở, ngủ rất quấy.</span></li>
+      <li><span class="en">After a new food: hives, vomiting, swelling — stop it; struggling to breathe = emergency.</span><span class="vi" hidden>Sau món mới: nổi mề đay, nôn, sưng — dừng món đó ngay; khó thở = cấp cứu.</span></li>
+    </ul>
+    <p class="note"><span class="en">Baby list: local artifact/dataset thresholds — confirm at the visit.</span><span class="vi" hidden>Danh sách của bé: ngưỡng từ tài liệu/nội bộ — xác nhận lại lúc khám.</span></p>
+  </div>
+</div>
+
+<!-- ============ GAPS + SOURCES ============ -->
+<h2 class="sans"><span class="en">Data gaps &amp; sources</span><span class="vi" hidden>Chỗ còn thiếu &amp; nguồn</span></h2>
+<div class="card">
+  <h3><span class="en">Not found / stale</span><span class="vi" hidden>Chưa tìm thấy / đã cũ</span></h3>
+  <ul>
+    <li><strong><span class="en">Mom: </span><span class="vi" hidden>Mẹ: </span></strong><span class="en">no K⁺ result, no home BP ever, ferritin since 30 Jul, no TPO, no HPV test, no flow volume this period, stool logged 10/26 days, longest unbroken sleep not computable (form field drifted).</span><span class="vi" hidden>không có kết quả K⁺, chưa từng đo huyết áp ở nhà, ferritin từ 30/07, chưa TPO, chưa HPV, chưa ghi lượng máu kỳ này, phân chỉ ghi 10/26 ngày, khoảng ngủ liền dài nhất không tính được (ô ghi đổi thành “số lần thức giấc”).</span></li>
+    <li><strong><span class="en">Baby: </span><span class="vi" hidden>Bé: </span></strong><span class="en">no logs after 5 Dec, no sleep total (Nov–Dec), no solids/readiness notes, no verified weight after 7 Oct, head circumference never, milestone observations not recorded, influenza/MenACWY status unknown.</span><span class="vi" hidden>không nhật ký sau 05/12, không tổng giờ ngủ (tháng 11–12), không ghi ăn dặm/dấu hiệu sẵn sàng, không cân xác thực sau 07/10, vòng đầu chưa từng đo, mốc phát triển chưa ghi, trạng thái cúm/MenACWY chưa rõ.</span></li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="en">Sources — medical claims only (accessed 13 Dec 2026)</span><span class="vi" hidden>Nguồn — chỉ các khẳng định y khoa (truy cập 13/12/2026)</span></h3>
+  <p class="fn">
+  [1] <span class="en">Local method: partner-observed nightly log (CON-001) — trend signal only, not external evidence.</span><span class="vi" hidden>Phương pháp nội bộ: nhật ký đêm do người quan sát ghi (CON-001) — chỉ dùng xu hướng, không phải bằng chứng bên ngoài.</span><br>
+  [2] EMA Glycyrrhiza monograph <span class="badge bp">PARTIAL</span> — <a href="https://ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-glycyrrhiza-glabra-l-glycyrrhiza-inflata-bat-glycyrrhiza-uralensis-fisch-radix-revision-1_en.pdf">ema.europa.eu</a> · <span class="en">glycyrrhizin RCT 2024, +3.1 mmHg systolic in 2 wks (n=28)</span><span class="vi" hidden>thử nghiệm glycyrrhizin 2024, +3,1 mmHg huyết áp tâm thu sau 2 tuần (n=28)</span> <span class="badge bp">PARTIAL</span> — <a href="https://pubmed.ncbi.nlm.nih.gov/38246526/">pubmed 38246526</a><br>
+  [3] ASH iron thresholds 2026 <span class="badge bv">VERIFIED</span> — <a href="https://www.hematology.org/newsroom/press-releases/2026/ash-sets-new-standards-for-diagnosing-iron-deficiency">hematology.org</a> (≤30 ng/mL; ≤50 high-risk) · calcium–iron <span class="badge bp">PARTIAL</span> — <a href="https://pubmed.ncbi.nlm.nih.gov/21462112/">pubmed 21462112</a><br>
+  [4] Postpartum thyroiditis review 2021 <span class="badge bp">PARTIAL</span> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8346178/">PMC8346178</a><br>
+  [5] EPDS accuracy, BMJ 2020 <span class="badge bv">VERIFIED</span> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7656313/">PMC7656313</a><br>
+  [6] AASM/SRS adult sleep consensus 2015 <span class="badge bv">VERIFIED</span> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4442216/">PMC4442216</a><br>
+  [7] AASM infant sleep 4–12 mo, 12–16 h 2016 <span class="badge bv">VERIFIED</span> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308/">PMC4877308</a><br>
+  [8] Cleveland Clinic BI-RADS (upd. 2024-10-23) <span class="badge bv">VERIFIED</span> — <a href="https://my.clevelandclinic.org/health/articles/bi-rads-breast-imaging-reporting-and-data-system">my.clevelandclinic.org</a><br>
+  [9] MedlinePlus HDL (upd. 2026-08-03) <span class="badge bv">VERIFIED</span> — <a href="https://medlineplus.gov/hdlthegoodcholesterol.html">medlineplus.gov</a><br>
+  [10] USPSTF cervical screening (2018) <span class="badge bv">VERIFIED</span> — <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening">uspreventiveservicestaskforce.org</a><br>
+  [11] NHS heavy periods (rev. 2024-09-19) <span class="badge bv">VERIFIED</span> — <a href="https://www.nhs.uk/conditions/heavy-periods">nhs.uk</a><br>
+  [12] MedlinePlus black/tarry stools (2026-04-27) <span class="badge bv">VERIFIED</span> — <a href="https://medlineplus.gov/ency/article/003130.htm">medlineplus.gov</a><br>
+  [13] AAP HealthyChildren formula amount (upd. 2022-05-16) <span class="badge bv">VERIFIED</span> — <a href="https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Amount-and-Schedule-of-Formula-Feedings.aspx">healthychildren.org</a><br>
+  [14] AAP starting solids <span class="badge bv">VERIFIED</span> — <a href="https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/starting-solid-foods.aspx">healthychildren.org</a><br>
+  [15] AAP allergen introduction <span class="badge bv">VERIFIED</span> — <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/when-to-introduce-egg-peanut-butter-and-other-common-food-allergens-to-your-baby-food-allergy-prevention-tips.aspx">healthychildren.org</a><br>
+  [16] CDC milestones 6 mo / 9 mo (upd. 2026-05-16) <span class="badge bv">VERIFIED</span> — <a href="https://www.cdc.gov/act-early/milestones/6-months.html">cdc.gov 6-months</a> · <a href="https://www.cdc.gov/act-early/milestones/9-months.html">cdc.gov 9-months</a><br>
+  [17] Cochrane exercise for neck pain CD004250 (2015; evidence to May 2014) <span class="badge bv">VERIFIED</span> — <a href="https://cochrane.org/evidence/CD004250_exercise-neck-pain">cochrane.org</a><br>
+  <span class="note"><span class="en">Personal log/lab numbers above come from the family&rsquo;s own records (hb-mom / hb-baby briefs, 13 Dec 2026) — they are data, not medical evidence, so they carry no badge.</span><span class="vi" hidden>Số liệu nhật ký/xét nghiệm ở trên lấy từ hồ sơ gia đình (bản hb-mom / hb-baby, 13/12/2026) — đó là dữ liệu, không phải bằng chứng y khoa, nên không gắn nhãn.</span></span>
+  </p>
+</div>
+
+<p class="note"><span class="en">Weekly EPDS+GAD chart uses all 11 observer checks (8 Sep–5 Dec). Baby charts use v3.6 daily_summary to 5 Dec. Built from hb-mom.json + hb-baby.json — no hand-copied numbers in tiles/charts.</span><span class="vi" hidden>Biểu đồ EPDS+GAD dùng cả 11 lần chấm (08/09–05/12). Biểu đồ bé dùng dữ liệu hằng ngày v3.6 đến 05/12. Trang được dựng từ hb-mom.json + hb-baby.json — số trong ô và biểu đồ không chép tay.</span></p>
+
+</div>
+<script>
+(function(){
+  var en=document.getElementById('btnEN'), vi=document.getElementById('btnVI');
+  function set(lang){
+    document.documentElement.lang = lang;
+    var isVI = lang==='vi';
+    document.querySelectorAll('.en').forEach(function(el){ el.hidden = isVI; });
+    document.querySelectorAll('.vi').forEach(function(el){ el.hidden = !isVI; });
+    en.setAttribute('aria-pressed', String(!isVI));
+    vi.setAttribute('aria-pressed', String(isVI));
+    try{ localStorage.setItem('wb-lang', lang); }catch(e){}
+  }
+  en.addEventListener('click', function(){ set('en'); });
+  vi.addEventListener('click', function(){ set('vi'); });
+  var saved=null;
+  try{ saved=localStorage.getItem('wb-lang'); }catch(e){}
+  if(saved==='vi') set('vi');
+})();
+</script>
+</body>
+</html>
