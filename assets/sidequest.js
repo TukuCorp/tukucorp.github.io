@@ -1,63 +1,13 @@
-/* Sidequest: three GitHub accounts, one tah-allotrope contribution calendar, and three visual repo panes.
-   Repo data in repos.js; scripts/update_contributions.py refreshes the calendar in the same file. */
+/* Sidequest: one tah-allotrope contribution calendar and four visual repo panes.
+   Calendar data in repos.js; scripts/update_contributions.py refreshes it in the same file. */
 window.SIDEQUEST = (function () {
-  var D = window.REPOS, T = window.TAH;
-  var LANG = { HTML: '#e34c26', TypeScript: '#3178c6', JavaScript: '#e8d44d', Python: '#3572a5', C: '#8a8a8a' };
+  var T = window.TAH;
   var MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function color(l) { return LANG[l] || 'var(--muted)'; }
   function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-
-  /* How many repos of each language, largest first */
-  function languages(repos) {
-    var n = {};
-    repos.forEach(function (r) { var k = r.lang || 'other'; n[k] = (n[k] || 0) + 1; });
-    return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || a.localeCompare(b); })
-      .map(function (k) { return { lang: k, n: n[k] }; });
-  }
-
-  /* One thin bar per owner, split by language */
-  function langBar(repos, label) {
-    var x = 0, total = repos.length, out = '';
-    languages(repos).forEach(function (l) {
-      var w = l.n / total * 100;
-      out += '<rect x="' + x.toFixed(2) + '" y="0" width="' + w.toFixed(2) + '" height="4" fill="' + color(l.lang) + '"/>';
-      x += w;
-    });
-    return '<svg class="sq-lbar" viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="' + esc(label) + '">' + out + '</svg>';
-  }
-
-  /* Opening summary: totals, one square per repo grouped by account, languages, profiles */
-  function overview(t) {
-    var all = [];
-    D.accounts.forEach(function (a) { a.repos.forEach(function (r) { all.push(r); }); });
-    var counts = languages(all), nLang = counts.filter(function (l) { return l.lang !== 'other'; }).length;
-    var rows = D.accounts.map(function (a, i) {
-      var fill = ['v-accent-fill', 'v-done-fill', 'v-amber-fill'][i], squares = '';
-      a.repos.forEach(function (r, j) { squares += '<rect x="' + (j * 8.35).toFixed(2) + '" y="0" width="6.3" height="10" rx="2" class="' + fill + '"/>'; });
-      return '<div class="sq-ow"><span class="sq-ologin">' + esc(a.login) + '</span>' +
-        '<svg class="sq-units" viewBox="0 0 100 10" preserveAspectRatio="xMinYMid meet" role="img" aria-label="' + esc(a.login + ': ' + a.repos.length + ' ' + t('repos', 'kho')) + '">' + squares + '</svg>' +
-        '<span class="sq-on">' + a.repos.length + '</span></div>';
-    }).join('');
-    var langRows = counts.map(function (l) {
-      return '<span class="sq-lg"><i class="sq-dot" style="--c:' + color(l.lang) + '"></i>' +
-        (l.lang === 'other' ? t('other', 'khác') : esc(l.lang)) + ' <b>' + l.n + '</b></span>';
-    }).join('');
-    return '<div class="sq-kpis">' +
-      '<div class="sq-kpi"><b>' + D.total + '</b><span>' + esc(t('repos', 'kho')) + '</span></div>' +
-      '<div class="sq-kpi"><b>' + D.accounts.length + '</b><span>' + esc(t('accounts', 'tài khoản')) + '</span></div>' +
-      '<div class="sq-kpi"><b>' + nLang + '</b><span>' + esc(t('languages', 'ngôn ngữ')) + '</span></div></div>' +
-      '<div class="sq-chart">' + rows + '</div>' +
-      '<div class="sq-langs">' + langRows + '</div>' +
-      '<p class="viz-cap sq-cap">' + t('Public repositories only, fetched from the GitHub API on 2 Dec 2026. Forks and archived repos are marked.',
-        'Chỉ kho công khai, lấy từ API GitHub ngày 2 tháng 12 năm 2026. Kho fork và lưu trữ được đánh dấu.') + '</p>' +
-      '<div class="sq-profiles">' + D.accounts.map(function (a) {
-        return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.login) + ' ↗</a>';
-      }).join('') + '</div>';
-  }
 
   /* ---------------- tah-allotrope: GitHub-style contribution calendar ---------------- */
   function dayISO(weekStart, row) {
@@ -225,44 +175,87 @@ window.SIDEQUEST = (function () {
         'Một bản sao đã khử thông tin mật của năm agent lập trình: 24 kỹ năng tự viết, quét khoá bí mật trước mỗi lần đẩy mã.');
   }
 
-  /* freecad-blender: proportional seven-storey stack beside a real Blender render */
-  function freecad(t) {
-    var levels = [['Roof', 3.2], ['F5', 3.4], ['F4', 3.4], ['F3', 3.4], ['F2', 3.4], ['Mezz', 3.2], ['Ground', 3.8]];
-    var PPM = 6.0, bottom = 148, y = bottom, rows = '';
-    levels.slice().reverse().forEach(function (l, i) {
-      var h = l[1] * PPM;
-      y -= h;
-      var ground = l[0] === 'Ground';
-      rows += '<rect class="' + (ground ? 'v-box-accent' : 'v-box') + '" x="6" y="' + y.toFixed(2) + '" width="60" height="' + (h - 0.6).toFixed(2) + '" rx="1.5"/>' +
-        '<text class="sq-stk" x="10" y="' + (y + h / 2 + 2.2).toFixed(2) + '">' + l[0] + ' ' + l[1].toFixed(1) + '</text>';
-    });
-    return src('https://github.com/TukuCorp/freecad-blender', 'github.com/TukuCorp/freecad-blender') +
+  /* dss-grid: visual feeder schematic on the left, real voltage-vs-distance chart on the right */
+  function dssGrid(t) {
+    return src('https://github.com/TukuCorp/dss-grid', 'github.com/TukuCorp/dss-grid') +
       '<div class="viz sq-viz"><svg viewBox="0 0 360 208" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
-      esc(t('Seven-storey tube house: storey stack, exterior render and the spec-to-deliverable pipeline',
-        'Nhà ống bảy tầng: chồng tầng, phối cảnh ngoại thất và quy trình từ đặc tả đến hồ sơ')) + '">' +
-      '<defs><clipPath id="sq-f-clip"><rect x="146" y="16" width="206" height="122" rx="8"/></clipPath>' +
-      '<marker id="sq-f-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="v-accent-fill" d="M0 0L6 3L0 6z"/></marker></defs>' +
-      '<text class="sq-eyebrow" x="6" y="11">7 STOREYS</text>' + rows +
-      '<text class="sq-sub" x="6" y="160">4.0 × 25 m ' + esc(t('plot', 'lô đất')) + '</text>' +
-      '<text class="sq-sub" x="6" y="170">+20.60 m · 12 ' + esc(t('rendered views', 'phối cảnh')) + '</text>' +
-      '<image href="media/sq-freecad-aerial.jpg" x="146" y="16" width="206" height="122" preserveAspectRatio="xMidYMid slice" clip-path="url(#sq-f-clip)"/>' +
-      '<rect x="146" y="16" width="206" height="122" rx="8" fill="none" stroke="var(--line)"/>' +
-      '<rect x="146" y="118" width="206" height="20" fill="#08131f" opacity="0.74"/>' +
-      '<text class="sq-chip" x="154" y="131.5">exterior_aerial · Blender 4.1</text>' +
-      '<text class="sq-eyebrow" x="146" y="152">' + esc(t('JSON SPEC → BUILD → RENDER', 'ĐẶC TẢ JSON → DỰNG → KẾT XUẤT')) + '</text>' +
-      '<rect class="v-box" x="6" y="178" width="32" height="13" rx="2"/><text class="sq-pipe" x="22" y="187" text-anchor="middle">JSON</text>' +
-      '<path class="sq-rule" d="M39 184.5H45" marker-end="url(#sq-f-ar)"/>' +
-      '<rect class="v-box" x="46" y="178" width="46" height="13" rx="2"/><text class="sq-pipe" x="69" y="187" text-anchor="middle">compiler</text>' +
-      '<path class="sq-rule" d="M93 184.5H99" marker-end="url(#sq-f-ar)"/>' +
-      '<rect class="v-box" x="100" y="178" width="38" height="13" rx="2"/><text class="sq-pipe" x="119" y="187" text-anchor="middle">plans</text>' +
-      '<path class="sq-rule" d="M139 184.5H145" marker-end="url(#sq-f-ar)"/>' +
-      '<rect class="v-box" x="146" y="178" width="46" height="13" rx="2"/><text class="sq-pipe" x="169" y="187" text-anchor="middle">Blender 4.1</text>' +
-      '<path class="sq-rule" d="M193 184.5H199" marker-end="url(#sq-f-ar)"/>' +
-      '<rect class="v-box-accent" x="200" y="178" width="64" height="13" rx="2"/><text class="sq-pipe" x="232" y="187" text-anchor="middle">PDF + GLB</text>' +
+      esc(t('dss-grid: 22 kV feeder schematic and bus voltage profile across distance from source',
+        'dss-grid: sơ đồ tuyến dây 22 kV và biểu đồ điện áp theo khoảng cách từ nguồn')) + '">' +
+      '<defs><clipPath id="sq-d-clip"><rect x="116" y="14" width="238" height="142" rx="8"/></clipPath>' +
+      '<marker id="sq-d-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="v-accent-fill" d="M0 0L6 3L0 6z"/></marker></defs>' +
+      '<text class="sq-eyebrow" x="6" y="11">22 kV FEEDER</text>' +
+      '<rect class="v-box-accent" x="14" y="20" width="26" height="18" rx="3"/>' +
+      '<text class="sq-pipe" x="27" y="31.5" text-anchor="middle">SUB</text>' +
+      '<path class="sq-rule" d="M27 38V146"/>' +
+      '<path class="sq-rule" d="M27 60H76M27 98H88M27 134H68"/>' +
+      '<circle class="v-done-fill" cx="27" cy="60" r="3.2"/><circle class="v-done-fill" cx="52" cy="60" r="3.2"/><circle class="v-amber-fill" cx="76" cy="60" r="3.6"/>' +
+      '<circle class="v-done-fill" cx="27" cy="98" r="3.2"/><circle class="v-amber-fill" cx="58" cy="98" r="3.4"/><circle class="v-accent-fill" cx="88" cy="98" r="3.8"/>' +
+      '<circle class="v-done-fill" cx="27" cy="134" r="3.2"/><circle class="v-amber-fill" cx="68" cy="134" r="3.6"/>' +
+      '<text class="sq-sub" x="83" y="62.5">PV</text>' +
+      '<text class="sq-sub" x="95" y="100.5">PV</text>' +
+      '<text class="sq-sub" x="75" y="136.5">BESS</text>' +
+      '<line x1="8" y1="154" x2="104" y2="154" stroke="#d9534f" stroke-width="1.2" stroke-dasharray="3 2"/>' +
+      '<text class="sq-sub" x="8" y="164">0.95 p.u. limit</text>' +
+      '<image href="media/sq-dss-voltage.webp" x="116" y="14" width="238" height="142" preserveAspectRatio="xMidYMid slice" clip-path="url(#sq-d-clip)"/>' +
+      '<rect x="116" y="14" width="238" height="142" rx="8" fill="none" stroke="var(--line)"/>' +
+      '<rect x="116" y="136" width="238" height="20" fill="#08131f" opacity="0.78" clip-path="url(#sq-d-clip)"/>' +
+      '<text class="sq-chip" x="124" y="149.5">voltage_profile · OpenDSS HCA</text>' +
+      '<rect class="v-box" x="6" y="176" width="56" height="14" rx="2"/><text class="sq-pipe" x="34" y="185.5" text-anchor="middle">Master.dss</text>' +
+      '<path class="sq-rule" d="M63 183H71" marker-end="url(#sq-d-ar)"/>' +
+      '<rect class="v-box" x="73" y="176" width="54" height="14" rx="2"/><text class="sq-pipe" x="100" y="185.5" text-anchor="middle">OpenDSS</text>' +
+      '<path class="sq-rule" d="M128 183H136" marker-end="url(#sq-d-ar)"/>' +
+      '<rect class="v-box" x="138" y="176" width="60" height="14" rx="2"/><text class="sq-pipe" x="168" y="185.5" text-anchor="middle">5 HCA checks</text>' +
+      '<path class="sq-rule" d="M199 183H207" marker-end="url(#sq-d-ar)"/>' +
+      '<rect class="v-box-accent" x="209" y="176" width="76" height="14" rx="2"/><text class="sq-pipe" x="247" y="185.5" text-anchor="middle">HTML + PPTX</text>' +
       '</svg></div>' +
-      stats([['7', t('storeys', 'tầng')], ['4.0×25 m', t('plot', 'lô đất')], ['204', t('tests', 'kiểm thử')], ['12', t('renders', 'phối cảnh')]]) +
-      caption(t, 'One JSON spec, seven floors: plans, elevations, renders and a contractor PDF from a single build.',
-        'Một tệp JSON, bảy tầng: mặt bằng, mặt đứng, phối cảnh và hồ sơ PDF cho nhà thầu từ một lần build.');
+      stats([['20', t('CLI cmds', 'lệnh CLI')], ['15', t('sections', 'mục báo cáo')], ['5', t('criteria', 'tiêu chí')], ['20', t('MCP tools', 'công cụ MCP')]]) +
+      caption(t, 'OpenDSS hosting-capacity studies: feeder power flow to interactive report and deck.',
+        'Phân tích khả năng tiếp nhận điện mặt trời trên OpenDSS: từ lưới phân phối đến báo cáo và slide.');
+  }
+
+  /* motion-bits: visual storyboard gallery (v11 hero + filmstrip + 14-beat timeline) */
+  function motionBits(t) {
+    var beats = '', bx = 6;
+    for (var i = 0; i < 14; i++) {
+      var w = (i >= 7 && i <= 12) ? 26 : 21;
+      var cls = (i >= 9 && i <= 12) ? 'v-amber-fill' : (i >= 7 ? 'v-accent-fill' : 'v-track');
+      beats += '<rect class="' + cls + '" x="' + bx + '" y="162" width="' + (w - 2) + '" height="6" rx="1.5"/>';
+      bx += w;
+    }
+    return src('https://github.com/TukuCorp/motion-bits', 'github.com/TukuCorp/motion-bits') +
+      '<div class="viz sq-viz"><svg viewBox="0 0 360 208" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
+      esc(t('motion-bits: Tuong Gioi ink-wash teaser frames across v11 colour and v8 monochrome looks',
+        'motion-bits: khung hình phim ngắn thủy mặc Tưởng Giới bản v11 màu nhẹ và v8 đơn sắc')) + '">' +
+      '<defs>' +
+      '<clipPath id="sq-m-hero"><rect x="6" y="12" width="228" height="142" rx="8"/></clipPath>' +
+      '<clipPath id="sq-m-s1"><rect x="240" y="12" width="114" height="68" rx="6"/></clipPath>' +
+      '<clipPath id="sq-m-s2"><rect x="240" y="86" width="114" height="68" rx="6"/></clipPath>' +
+      '<marker id="sq-m-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="v-accent-fill" d="M0 0L6 3L0 6z"/></marker>' +
+      '</defs>' +
+      '<image href="media/sq-motion-sonthuy.webp" x="6" y="12" width="228" height="142" preserveAspectRatio="xMidYMid slice" clip-path="url(#sq-m-hero)"/>' +
+      '<rect x="6" y="12" width="228" height="142" rx="8" fill="none" stroke="var(--line)"/>' +
+      '<rect x="6" y="134" width="228" height="20" fill="#08131f" opacity="0.74" clip-path="url(#sq-m-hero)"/>' +
+      '<text class="sq-chip" x="14" y="147.5">Tưởng Giới v11 · ink + wash · 90s</text>' +
+      '<image href="media/sq-motion-kimquy.webp" x="240" y="12" width="114" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#sq-m-s1)"/>' +
+      '<rect x="240" y="12" width="114" height="68" rx="6" fill="none" stroke="var(--line)"/>' +
+      '<rect x="240" y="64" width="114" height="16" fill="#08131f" opacity="0.72" clip-path="url(#sq-m-s1)"/>' +
+      '<text class="sq-chip" x="246" y="74.5">Thần Kim Quy</text>' +
+      '<image href="media/sq-motion-v8.webp" x="240" y="86" width="114" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#sq-m-s2)"/>' +
+      '<rect x="240" y="86" width="114" height="68" rx="6" fill="none" stroke="var(--line)"/>' +
+      '<rect x="240" y="138" width="114" height="16" fill="#08131f" opacity="0.72" clip-path="url(#sq-m-s2)"/>' +
+      '<text class="sq-chip" x="246" y="148.5">v8 · monochrome</text>' +
+      beats +
+      '<rect class="v-box" x="6" y="176" width="44" height="14" rx="2"/><text class="sq-pipe" x="28" y="185.5" text-anchor="middle">14 beats</text>' +
+      '<path class="sq-rule" d="M51 183H59" marker-end="url(#sq-m-ar)"/>' +
+      '<rect class="v-box" x="61" y="176" width="66" height="14" rx="2"/><text class="sq-pipe" x="94" y="185.5" text-anchor="middle">Nano Banana</text>' +
+      '<path class="sq-rule" d="M128 183H136" marker-end="url(#sq-m-ar)"/>' +
+      '<rect class="v-box" x="138" y="176" width="50" height="14" rx="2"/><text class="sq-pipe" x="163" y="185.5" text-anchor="middle">Veo 3.1</text>' +
+      '<path class="sq-rule" d="M189 183H197" marker-end="url(#sq-m-ar)"/>' +
+      '<rect class="v-box-accent" x="199" y="176" width="76" height="14" rx="2"/><text class="sq-pipe" x="237" y="185.5" text-anchor="middle">1080p · −14 LUFS</text>' +
+      '</svg></div>' +
+      stats([['90s', t('v11 cut', 'bản v11')], ['14', t('beats', 'nhịp phim')], ['2', t('looks', 'phong cách')], ['−14', 'LUFS']]) +
+      caption(t, 'Agent-made ink-wash folklore shorts: keyframes, Veo motion, lục bát verse and −14 LUFS mix.',
+        'Phim ngắn thủy mặc do agent dựng: khung hình chính, chuyển động Veo, phụ đề lục bát và âm thanh −14 LUFS.');
   }
 
   /* reopt-pysam: DealConfig & Vietnam layer on the left, real strike-sweep chart on the right */
@@ -305,25 +298,25 @@ window.SIDEQUEST = (function () {
         'Hai chế độ phân tích từ một cấu hình: định cỡ PV+BESS tại chỗ, hoặc tài chính DPPA và tìm giá thực hiện cho dự án ngoài cơ sở.');
   }
 
-  var ov = { id: 'sq-overview', title: ['Overview', 'Tổng quan'], tag: String(D.total), weight: 1.8, body: overview };
+  var dg = { id: 'sq-dss-grid', title: ['dss-grid', 'dss-grid'], tag: '20 cmds', weight: 1.5, body: dssGrid };
   var tah = { id: 'sq-tah-allotrope', title: ['tah-allotrope', 'tah-allotrope'], tag: num(T.total), weight: 1.35, body: tahPane };
   var ts = { id: 'sq-tstack', title: ['tstack', 'tstack'], tag: '24 ' + 'skills', weight: 1.35, body: tstack };
-  var fc = { id: 'sq-freecad-blender', title: ['freecad-blender', 'freecad-blender'], tag: '7 ' + 'floors', weight: 1.5, body: freecad };
+  var mb = { id: 'sq-motion-bits', title: ['motion-bits', 'motion-bits'], tag: 'v11 · 90s', weight: 1.5, body: motionBits };
   var re = { id: 'sq-reopt-pysam', title: ['reopt-pysam', 'reopt-pysam'], tag: '2 ' + 'modes', weight: 1.4, body: reopt };
 
-  /* Five tilings; the heatmap and the three repo panes keep a wide slot wherever they sit */
-  var O = 'sq-overview', A = 'sq-tah-allotrope', S = 'sq-tstack', F = 'sq-freecad-blender', R = 'sq-reopt-pysam';
+  /* Five tilings; the heatmap and the four repo panes keep a wide slot wherever they sit */
+  var D = 'sq-dss-grid', A = 'sq-tah-allotrope', S = 'sq-tstack', M = 'sq-motion-bits', R = 'sq-reopt-pysam';
   var tilings = [
-    ['down', 0.45, ['right', 0.34, O, ['right', 0.5, F, R]], ['right', 0.5, A, S]],
-    ['down', 0.5, ['right', 0.5, O, A], ['right', 0.34, S, ['right', 0.5, F, R]]],
-    ['right', 0.46, ['down', 0.55, A, S], ['down', 0.5, O, ['down', 0.5, F, R]]],
-    ['right', 0.5, ['down', 0.5, O, F], ['down', 0.55, A, ['down', 0.5, S, R]]],
-    ['down', 0.55, ['right', 0.34, S, ['right', 0.5, A, O]], ['right', 0.5, F, R]]
+    ['down', 0.45, ['right', 0.34, D, ['right', 0.5, M, R]], ['right', 0.5, A, S]],
+    ['down', 0.5, ['right', 0.5, D, A], ['right', 0.34, S, ['right', 0.5, M, R]]],
+    ['right', 0.46, ['down', 0.55, A, S], ['down', 0.5, D, ['down', 0.5, M, R]]],
+    ['right', 0.5, ['down', 0.5, D, M], ['down', 0.55, A, ['down', 0.5, S, R]]],
+    ['down', 0.55, ['right', 0.34, S, ['right', 0.5, A, D]], ['right', 0.5, M, R]]
   ];
 
   return {
     id: 'sidequest', name: ['Sidequest', 'Sidequest'], years: '2026',
-    heroes: [O, A, S, F], tree: tilings[0], tilings: tilings,
-    panes: [ov, tah, ts, fc, re]
+    heroes: [D, A, S, M], tree: tilings[0], tilings: tilings,
+    panes: [dg, tah, ts, mb, re]
   };
 })();

@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else (ROOT / "index.html").as_uri()
 PHONE, DESKTOP = {"width": 393, "height": 852}, {"width": 1440, "height": 900}
-PANES = ["sq-overview", "sq-tah-allotrope", "sq-tstack", "sq-freecad-blender", "sq-reopt-pysam"]
+PANES = ["sq-dss-grid", "sq-tah-allotrope", "sq-tstack", "sq-motion-bits", "sq-reopt-pysam"]
 
 failures = []
 
@@ -92,10 +92,11 @@ def main():
             actual_layout = page.evaluate("document.documentElement.getAttribute('data-layout')")
             check(actual_layout == expected_layout, f"{label}: default layout is {actual_layout!r}, want {expected_layout!r}")
 
-            # The three repo panes: the real link, real numbers and real labels, one caption each
+            # The four repo panes: the real link, real numbers and real labels, one caption each
             repos = {
+                "sq-dss-grid": ("https://github.com/TukuCorp/dss-grid", ["22 kV FEEDER", "0.95 p.u.", "OpenDSS", "20", "15"]),
                 "sq-tstack": ("https://github.com/TukuCorp/tstack", ["24", "1,365", "112", "sync.py", "secret scan", "agy"]),
-                "sq-freecad-blender": ("https://github.com/TukuCorp/freecad-blender", ["7 STOREYS", "4.0 × 25 m", "+20.60", "Blender 4.1", "204"]),
+                "sq-motion-bits": ("https://github.com/TukuCorp/motion-bits", ["Tưởng Giới v11", "Thần Kim Quy", "v8 · monochrome", "90s", "14"]),
                 "sq-reopt-pysam": ("https://github.com/TukuCorp/reopt-pysam", ["DealConfig", "ONSITE · BTM", "OFFSITE · DPPA", "244", "VIETNAM LAYER"]),
             }
             for pid, (url, words) in repos.items():
@@ -107,9 +108,10 @@ def main():
                 caps = page.locator(f"#pane-{pid} .viz-cap")
                 check(caps.count() == 1, f"{label}: {pid} has {caps.count()} captions")
                 check(len(caps.inner_text()) < 190, f"{label}: {pid} caption is too long")
-            check(page.locator('#pane-sq-freecad-blender svg image').count() == 1, f"{label}: freecad render missing")
+            check(page.locator('#pane-sq-dss-grid svg image').count() == 1, f"{label}: dss-grid chart image missing")
+            check(page.locator('#pane-sq-motion-bits svg image').count() == 3, f"{label}: motion-bits frames missing")
             check(page.locator('#pane-sq-reopt-pysam svg image').count() == 1, f"{label}: reopt chart image missing")
-            outside = page.evaluate("""[...document.querySelectorAll('#pane-sq-tah-allotrope svg, #pane-sq-tstack svg, #pane-sq-freecad-blender svg, #pane-sq-reopt-pysam svg')]
+            outside = page.evaluate("""[...document.querySelectorAll('#pane-sq-tah-allotrope svg, #pane-sq-tstack svg, #pane-sq-dss-grid svg, #pane-sq-motion-bits svg, #pane-sq-reopt-pysam svg')]
                 .flatMap(svg => { const vb = svg.viewBox.baseVal; return [...svg.querySelectorAll('text')].flatMap(t => {
                     const b = t.getBBox(); return (b.x < -0.5 || b.y < -0.5 || b.x + b.width > vb.width + 0.5 || b.y + b.height > vb.height + 0.5) ? [t.textContent.trim()] : []; }) })""")
             check(not outside, f"{label}: text outside its diagram {outside[:3]}")
