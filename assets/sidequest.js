@@ -1,4 +1,4 @@
-/* Sidequest: one tah-allotrope contribution calendar and four visual repo panes.
+/* Sidequest: one tah-allotrope contribution calendar and five visual repo panes.
    Calendar data in repos.js; scripts/update_contributions.py refreshes it in the same file. */
 window.SIDEQUEST = (function () {
   var T = window.TAH;
@@ -298,25 +298,82 @@ window.SIDEQUEST = (function () {
         'Hai chế độ phân tích từ một cấu hình: định cỡ PV+BESS tại chỗ, hoặc tài chính DPPA và tìm giá thực hiện cho dự án ngoài cơ sở.');
   }
 
+  /* gta-2050: hub schematic (agent -> 7 MCP tools -> engines) over a real onsite-PPA example run and the evidence chain */
+  function gta(t) {
+    var tools = ['list_parts', 'start_run', 'get_run_result', 'render_report', '+ 3 more'];
+    var toolRows = tools.map(function (n, i) {
+      return '<text class="sq-pipe" x="94" y="' + (51 + i * 9.4).toFixed(1) + '">' + n + '</text>';
+    }).join('');
+    var built = [['pysam', 'finance', 41], ['reopt-api', 'sizing', 53], ['opendss-hca', 'feeder', 65]].map(function (r) {
+      return '<circle class="v-done-fill" cx="236" cy="' + (r[2] - 2.6) + '" r="2.8"/>' +
+        '<text class="sq-txt" x="244" y="' + r[2] + '">' + r[0] + '</text>' +
+        '<text class="sq-sub" x="346" y="' + r[2] + '" text-anchor="end">' + esc(t(r[1], r[1] === 'finance' ? 'tài chính' : r[1] === 'sizing' ? 'định cỡ' : 'lưới')) + '</text>';
+    }).join('');
+    function bar(y, label, pct, cls, txt) {
+      return '<text class="sq-lbl" x="14" y="' + (y + 7.5) + '">' + esc(label) + '</text>' +
+        '<rect class="v-track" x="84" y="' + y + '" width="200" height="9" rx="2"/>' +
+        '<rect class="' + cls + '" x="84" y="' + y + '" width="' + (pct / 10 * 200).toFixed(1) + '" height="9" rx="2"/>' +
+        '<text class="sq-num" x="346" y="' + (y + 7.5) + '" text-anchor="end">' + txt + '</text>';
+    }
+    return src('https://github.com/TukuCorp/gta-2050', 'github.com/TukuCorp/gta-2050') +
+      '<div class="viz sq-viz"><svg viewBox="0 0 360 208" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
+      esc(t('gta-2050: an AI agent calls seven MCP tools that run PySAM, REopt and OpenDSS, with an onsite solar PPA example and the evidence chain behind every run',
+        'gta-2050: agent AI gọi bảy công cụ MCP để chạy PySAM, REopt và OpenDSS, kèm ví dụ PPA điện mặt trời tại chỗ và chuỗi bằng chứng của mỗi lần chạy')) + '">' +
+      '<defs><marker id="sq-g-ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="v-accent-fill" d="M0 0L6 3L0 6z"/></marker></defs>' +
+      '<rect class="v-box" x="6" y="18" width="62" height="84" rx="7"/>' +
+      '<text class="sq-eyebrow" x="14" y="29">MCP CLIENT</text>' +
+      '<text class="sq-txt" x="14" y="43">' + esc(t('AI agent', 'Agent AI')) + '</text>' +
+      '<text class="sq-sub" x="14" y="56">' + esc(t('reads a', 'đọc một')) + '</text>' +
+      '<text class="sq-sub" x="14" y="66">' + esc(t('playbook,', 'playbook,')) + '</text>' +
+      '<text class="sq-sub" x="14" y="76">' + esc(t('chains runs', 'xâu chuỗi')) + '</text>' +
+      '<path class="sq-rule" d="M68 60H83" marker-end="url(#sq-g-ar)"/>' +
+      '<rect class="v-box-accent" x="86" y="18" width="112" height="84" rx="7"/>' +
+      '<text class="sq-txt" x="94" y="30">gta serve</text>' +
+      '<text class="sq-eyebrow" x="94" y="40">7 MCP TOOLS</text>' + toolRows +
+      '<path class="sq-rule" d="M198 60H211" marker-end="url(#sq-g-ar)"/>' +
+      '<rect class="v-box" x="214" y="18" width="140" height="84" rx="7"/>' +
+      '<text class="sq-eyebrow" x="222" y="29">BUILT-IN · NO DOCKER</text>' + built +
+      '<text class="sq-eyebrow" x="222" y="80">EXPERIMENTAL · v0.2</text>' +
+      '<circle class="v-amber-fill" cx="236" cy="90" r="2.8"/>' +
+      '<text class="sq-txt" x="244" y="92.6">pacta · trisk</text>' +
+      '<text class="sq-sub" x="346" y="92.6" text-anchor="end">Docker</text>' +
+      '<rect class="v-box" x="6" y="112" width="348" height="54" rx="6"/>' +
+      '<text class="sq-eyebrow" x="14" y="124">ONSITE-PPA RUN · SYNTHETIC INPUTS</text>' +
+      bar(130, 'PySAM IRR', 6.9, 'v-accent-fill', '6.9%') +
+      bar(146, t('8% target', 'mục tiêu 8%'), 8, 'v-amber-fill', '8.0%') +
+            '<rect class="v-box" x="6" y="176" width="50" height="14" rx="2"/><text class="sq-pipe" x="31" y="185.5" text-anchor="middle">run folder</text>' +
+      '<path class="sq-rule" d="M57 183H65" marker-end="url(#sq-g-ar)"/>' +
+      '<rect class="v-box" x="67" y="176" width="62" height="14" rx="2"/><text class="sq-pipe" x="98" y="185.5" text-anchor="middle">evidence.json</text>' +
+      '<path class="sq-rule" d="M130 183H138" marker-end="url(#sq-g-ar)"/>' +
+      '<rect class="v-box" x="140" y="176" width="48" height="14" rx="2"/><text class="sq-pipe" x="164" y="185.5" text-anchor="middle">RO-Crate</text>' +
+      '<path class="sq-rule" d="M189 183H197" marker-end="url(#sq-g-ar)"/>' +
+      '<rect class="v-box-accent" x="199" y="176" width="58" height="14" rx="2"/><text class="sq-pipe" x="228" y="185.5" text-anchor="middle">report.html</text>' +
+      '</svg></div>' +
+      stats([['7', t('MCP tools', 'công cụ MCP')], ['3', t('engines', 'công cụ tính')], ['3', t('playbooks', 'playbook')], ['27', t('ADRs', 'ADR')]]) +
+      caption(t, 'One MCP hub lets agents run PySAM, REopt and OpenDSS, leaving evidence for every run.',
+        'Một máy chủ MCP cho agent chạy PySAM, REopt và OpenDSS, mỗi lần chạy đều để lại bằng chứng.');
+  }
+
   var dg = { id: 'sq-dss-grid', title: ['dss-grid', 'dss-grid'], tag: '20 cmds', weight: 1.5, body: dssGrid };
   var tah = { id: 'sq-tah-allotrope', title: ['tah-allotrope', 'tah-allotrope'], tag: num(T.total), weight: 1.35, body: tahPane };
   var ts = { id: 'sq-tstack', title: ['tstack', 'tstack'], tag: '24 ' + 'skills', weight: 1.35, body: tstack };
   var mb = { id: 'sq-motion-bits', title: ['motion-bits', 'motion-bits'], tag: 'v11 · 90s', weight: 1.5, body: motionBits };
   var re = { id: 'sq-reopt-pysam', title: ['reopt-pysam', 'reopt-pysam'], tag: '2 ' + 'modes', weight: 1.4, body: reopt };
+  var gt = { id: 'sq-gta-2050', title: ['gta-2050', 'gta-2050'], tag: '7 tools', weight: 1.5, body: gta };
 
-  /* Five tilings; the heatmap and the four repo panes keep a wide slot wherever they sit */
-  var D = 'sq-dss-grid', A = 'sq-tah-allotrope', S = 'sq-tstack', M = 'sq-motion-bits', R = 'sq-reopt-pysam';
+  /* Five tilings of six panes; the heatmap and the repo panes keep a wide slot wherever they sit */
+  var D = 'sq-dss-grid', A = 'sq-tah-allotrope', S = 'sq-tstack', M = 'sq-motion-bits', R = 'sq-reopt-pysam', G = 'sq-gta-2050';
   var tilings = [
-    ['down', 0.45, ['right', 0.34, D, ['right', 0.5, M, R]], ['right', 0.5, A, S]],
-    ['down', 0.5, ['right', 0.5, D, A], ['right', 0.34, S, ['right', 0.5, M, R]]],
-    ['right', 0.46, ['down', 0.55, A, S], ['down', 0.5, D, ['down', 0.5, M, R]]],
-    ['right', 0.5, ['down', 0.5, D, M], ['down', 0.55, A, ['down', 0.5, S, R]]],
-    ['down', 0.55, ['right', 0.34, S, ['right', 0.5, A, D]], ['right', 0.5, M, R]]
+    ['down', 0.45, ['right', 0.34, D, ['right', 0.5, M, R]], ['right', 0.4, A, ['right', 0.5, S, G]]],
+    ['down', 0.6, ['right', 0.28, D, ['right', 0.62, A, S]], ['right', 0.33, G, ['right', 0.5, M, R]]],
+    ['right', 0.46, ['down', 0.55, A, ['down', 0.5, S, G]], ['down', 0.34, D, ['down', 0.5, M, R]]],
+    ['right', 0.5, ['down', 0.34, D, ['down', 0.5, M, R]], ['down', 0.55, A, ['right', 0.5, S, G]]],
+    ['down', 0.6, ['right', 0.28, S, ['right', 0.58, A, D]], ['right', 0.34, M, ['right', 0.5, R, G]]]
   ];
 
   return {
     id: 'sidequest', name: ['Sidequest', 'Sidequest'], years: '2026',
     heroes: [D, A, S, M], tree: tilings[0], tilings: tilings,
-    panes: [dg, tah, ts, mb, re]
+    panes: [dg, tah, ts, mb, re, gt]
   };
 })();

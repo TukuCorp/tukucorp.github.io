@@ -1,0 +1,35 @@
+{
+  "task": "Sidequest: add gta-2050 pane",
+  "claims": [
+    {
+      "id": "sidequest-six-panes",
+      "claim": "Sidequest renders six panes incl. sq-gta-2050 with repo link, real numbers, no overflow, text inside viewBox, desktop + phone",
+      "run": "python -X utf8 tests/check_sidequest.py",
+      "expect_output": "0 failure\\(s\\)"
+    },
+    {
+      "id": "pane-registry",
+      "claim": "every space's pane ids (incl. sq-gta-2050) are registered and rendered",
+      "run": "python -X utf8 tests/check_panes.py",
+      "expect_output": "0 failure\\(s\\)"
+    },
+    {
+      "id": "all-tilings-fit",
+      "claim": "all five reshape arrangements hold six panes without overflow or overlap in every layout",
+      "run": "python -X utf8 tests/check_shell.py",
+      "expect_output": "0 failure\\(s\\)",
+      "timeout": 1500
+    },
+    {
+      "id": "body-text-limit",
+      "claim": "gta-2050 pane stays under the site's 520-character body-text rule (check_site, ignoring the pre-existing phone-gap failure)",
+      "run": "python -X utf8 tests/check_site.py | grep -c 'sq-gta-2050' | grep -x 0"
+    },
+    {
+      "id": "real-facts",
+      "claim": "pane facts match the gta-2050 repo: 7 MCP tools, 3 playbooks, 27 ADRs, 3 built-in adapters",
+      "run": "test $(rg -c '@server.tool' C:/Users/tukum/Downloads/gta-2050/hub/server.py) = 7 && test $(ls C:/Users/tukum/Downloads/gta-2050/playbooks | wc -l) = 3 && test $(ls C:/Users/tukum/Downloads/gta-2050/docs/adr | rg -c '^00(0[1-9]|[12][0-9])-') = 27 && test $(ls C:/Users/tukum/Downloads/gta-2050/adapters | wc -l) = 5 && echo facts-ok",
+      "expect_output": "facts-ok"
+    }
+  ]
+}
